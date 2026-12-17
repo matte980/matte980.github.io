@@ -67,11 +67,26 @@
     });
   }
 
+  function setupScrollHint() {
+    const frame = document.querySelector('.work-frame');
+    const hint = document.querySelector('.scroll-hint');
+    if (!frame || !hint) return;
+
+    function updateScrollHint() {
+      hint.classList.toggle('is-hidden', frame.scrollTop > 20);
+    }
+
+    frame.addEventListener('scroll', updateScrollHint, { passive: true });
+    updateScrollHint();
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
+    document.addEventListener('DOMContentLoaded', setupScrollHint);
     document.addEventListener('DOMContentLoaded', restoreScrollState);
   } else {
     setupFadeNavigation();
+    setupScrollHint();
     restoreScrollState();
   }
 

@@ -867,6 +867,38 @@ body.fade-out {
   overflow-x: hidden;
 }
 
+.scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(240, 238, 235, 0.9);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-hint img {
+  width: 32px;
+  height: 32px;
+}
+
+.scroll-hint.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint {
+    transition: none;
+  }
+}
+
 .collab-section {
   width: min(100%, 1200px);
   padding: 0 2rem 2.5rem;
