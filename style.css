@@ -1588,7 +1588,7 @@ body.fade-out {
   opacity: 0.18;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   .slide--intro {
     padding: 2.2rem 2.2rem calc(1.2rem + 54px + 1rem);
   }
@@ -1939,8 +1939,9 @@ body.fade-out {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   .bio-frame {
+    height: 100dvh;
     padding: 0;
   }
 
@@ -1948,6 +1949,8 @@ body.fade-out {
     inset: 0;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .bio-header {
@@ -1955,23 +1958,27 @@ body.fade-out {
   }
 
   .bio-intro-row {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   .bio-intro-row .bio-portrait {
-    position: absolute;
-    top: 6.4rem;
-    right: 1.2rem;
+    position: relative;
+    top: auto;
+    right: auto;
     transform: none;
-    width: clamp(110px, 32vw, 145px);
-    aspect-ratio: 1.5;
+    width: min(100%, 22rem);
+    aspect-ratio: 4 / 3;
+    align-self: center;
   }
 
-  .bio-content {
+  html.has-site-sidebar .bio-content {
     display: flex;
-    flex: 1;
-    align-items: flex-end;
-    padding: 2rem 1.2rem 2rem;
+    flex: none;
+    min-height: auto;
+    align-items: flex-start;
+    padding: max(5rem, calc(env(safe-area-inset-top) + 4rem)) 1.2rem 2.5rem;
   }
 
   .bio-panel {
@@ -1980,7 +1987,7 @@ body.fade-out {
 
   .bio-sections-row {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 1.5rem;
   }
 
   .bio-title {
@@ -2493,7 +2500,7 @@ html.has-site-sidebar .scroll-hint {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   html.has-site-sidebar {
     --site-sidebar-width: 0px;
     --site-sidebar-top-space: 5rem;
@@ -2508,13 +2515,14 @@ html.has-site-sidebar .scroll-hint {
     padding: var(--site-sidebar-top-space) 2rem 2rem;
     box-shadow: 12px 0 40px rgba(0, 0, 0, 0.12);
     transform: translateX(-105%);
-    transition: transform 0.3s ease;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.4s;
     visibility: hidden;
   }
 
   html.site-nav-open .site-sidebar {
     transform: translateX(0);
     visibility: visible;
+    transition-delay: 0s, 0s;
   }
 
   .site-sidebar-brand {
@@ -2583,7 +2591,7 @@ html.has-site-sidebar .scroll-hint {
     background: rgba(0, 0, 0, 0.35);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s ease;
   }
 
   html.site-nav-open .site-sidebar-backdrop {
@@ -2599,11 +2607,16 @@ html.has-site-sidebar .scroll-hint {
   html.has-site-sidebar .border-frame {
     width: 100vw;
     margin-left: 0;
-    padding: 3.75rem 1rem 1rem;
+    padding: 1rem;
   }
 
   html.has-site-sidebar .hero-image {
-    inset: 3.75rem 1rem 1rem;
+    inset: 1rem;
+  }
+
+  .home-page .site-sidebar-toggle {
+    top: max(1.75rem, calc(1rem + env(safe-area-inset-top)));
+    left: max(1.75rem, calc(1rem + env(safe-area-inset-left)));
   }
 
   html.has-site-sidebar .gallery-frame,
@@ -2636,6 +2649,7 @@ html.has-site-sidebar .scroll-hint {
 }
 
 html.has-site-sidebar .text-index-frame {
+  position: relative;
   height: 100dvh;
   min-height: 100dvh;
   overflow: hidden;
@@ -2673,23 +2687,43 @@ html.has-site-sidebar .text-index-content .science-text-card-subtitle {
   display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   html.has-site-sidebar .text-index-content {
     flex-direction: column;
     align-items: flex-start;
-    padding: calc(var(--site-sidebar-top-space) + var(--site-sidebar-brand-font-size) + var(--site-sidebar-brand-font-size) + var(--site-sidebar-brand-bottom-gap)) 1.2rem 1rem;
+    justify-content: flex-start;
+    width: min(100%, 680px);
+    padding: max(4.75rem, calc(env(safe-area-inset-top) + 3.5rem)) 1.4rem 4.75rem;
     gap: 1.2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html.has-site-sidebar .text-index-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  html.has-site-sidebar .text-index-content > :first-child {
+    margin-top: auto;
+  }
+
+  html.has-site-sidebar .text-index-content > :last-child {
+    margin-bottom: auto;
   }
 
   html.has-site-sidebar .text-index-content .science-text-card-copy {
-    gap: 0.55rem;
-    font-size: clamp(0.75rem, 3.3vw, 0.88rem);
-    line-height: 1.2;
+    flex-shrink: 0;
+    gap: 0.85rem;
+    font-size: clamp(1.08rem, 4.7vw, 1.3rem);
+    line-height: 1.38;
   }
 
   html.has-site-sidebar .text-index-content .science-text-card-subtitle {
-    font-size: 0.56rem;
+    font-size: 0.68rem;
     letter-spacing: 0.1em;
+    line-height: 1.45;
   }
 
   html.has-site-sidebar .science-projects-cta {
@@ -2709,6 +2743,35 @@ html.has-site-sidebar .text-index-content .science-text-card-subtitle {
   }
 
   html.has-site-sidebar .science-projects-cta span {
+    font-size: 1rem;
+  }
+}
+
+.project-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .project-swipe-hint.is-visible {
+    position: absolute;
+    bottom: max(1.2rem, env(safe-area-inset-bottom));
+    left: 1.2rem;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(251, 251, 248, 0.9);
+    color: var(--text);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  .project-swipe-hint span {
     font-size: 1rem;
   }
 }

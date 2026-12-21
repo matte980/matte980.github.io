@@ -1,7 +1,55 @@
 (function() {
   const SCROLL_STATE_PREFIX = 'scroll-state:';
+  const MOBILE_QUERY = '(max-width: 700px), (max-height: 500px) and (pointer: coarse)';
   const root = document.documentElement;
   root.classList.add('has-site-sidebar');
+
+  function updateScrollIndicator(content, indicator, container, offset) {
+    const containerRect = container.getBoundingClientRect();
+    const contentRect = content.getBoundingClientRect();
+    const height = content.clientHeight;
+    const thumbHeight = Math.min(height, Math.max(20, height * height / content.scrollHeight));
+    const scrollRange = content.scrollHeight - height;
+    const thumbTop = scrollRange > 0 ? (height - thumbHeight) * content.scrollTop / scrollRange : 0;
+    const thumb = indicator.querySelector('span');
+
+    indicator.style.top = (contentRect.top - containerRect.top) + 'px';
+    indicator.style.left = (contentRect.right - containerRect.left + offset) + 'px';
+    indicator.style.height = height + 'px';
+    thumb.style.height = thumbHeight + 'px';
+    thumb.style.top = thumbTop + 'px';
+  }
+
+  function setupTextIndexScroll() {
+    const frame = document.querySelector('.text-index-frame');
+    const content = frame && frame.querySelector('.text-index-content');
+    const indicator = frame && frame.querySelector('.text-index-scroll-indicator');
+    if (!content || !indicator) return;
+
+    const mobileQuery = window.matchMedia(MOBILE_QUERY);
+    function update() {
+      const scrollable = mobileQuery.matches && content.scrollHeight > content.clientHeight + 1;
+      frame.classList.toggle('has-scrollable-intro', scrollable);
+      if (scrollable) {
+        content.setAttribute('tabindex', '0');
+        updateScrollIndicator(content, indicator, frame, -12);
+      } else {
+        content.removeAttribute('tabindex');
+      }
+    }
+
+    content.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    mobileQuery.addEventListener('change', update);
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(update);
+      observer.observe(content);
+      const copy = content.querySelector('.science-text-card-copy');
+      if (copy) observer.observe(copy);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    update();
+  }
 
   function getScrollableElement() {
     const candidates = document.querySelectorAll('.work-frame, .gallery-frame, .bio-shell');
@@ -213,7 +261,7 @@
     window.addEventListener('site-project-change', updateSidebarSelection);
 
     const closeButton = sidebar.querySelector('.site-sidebar-close');
-    const mobileQuery = window.matchMedia('(max-width: 700px)');
+    const mobileQuery = window.matchMedia(MOBILE_QUERY);
     const openProjectsButton = document.querySelector('[data-open-site-sidebar]');
 
     function setMenuOpen(isOpen) {
@@ -264,14 +312,17 @@
     document.addEventListener('DOMContentLoaded', setupSiteSidebar);
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
     document.addEventListener('DOMContentLoaded', setupScrollHint);
+    document.addEventListener('DOMContentLoaded', setupTextIndexScroll);
     document.addEventListener('DOMContentLoaded', restoreScrollState);
   } else {
     setupSiteSidebar();
     setupFadeNavigation();
     setupScrollHint();
+    setupTextIndexScroll();
     restoreScrollState();
   }
 
   window.navigateWithFade = navigateWithFade;
   window.setupFadeNavigation = setupFadeNavigation;
+  window.updateScrollIndicator = updateScrollIndicator;
 })();

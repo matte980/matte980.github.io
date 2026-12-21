@@ -42,6 +42,7 @@
     </div>
 
     <div class="slideshow" id="slideshow"></div>
+    <div class="project-swipe-hint" id="projectSwipeHint" aria-hidden="true">Swipe to explore the project <span>→</span></div>
     <div class="cursor-counter" id="cursorCounter" aria-hidden="true"></div>
 
   </div>
@@ -443,6 +444,7 @@
 
     const slideshowEl = document.getElementById('slideshow');
     const cursorCounterEl = document.getElementById('cursorCounter');
+    const projectSwipeHintEl = document.getElementById('projectSwipeHint');
 
     function escapeHtml(text) {
       return String(text)
@@ -603,19 +605,7 @@
       const indicator = intro && intro.querySelector('.intro-scroll-indicator');
       if (!content || !indicator) return;
 
-      const introRect = intro.getBoundingClientRect();
-      const contentRect = content.getBoundingClientRect();
-      const height = content.clientHeight;
-      const thumbHeight = Math.min(height, Math.max(20, height * height / content.scrollHeight));
-      const scrollRange = content.scrollHeight - height;
-      const thumbTop = scrollRange > 0 ? (height - thumbHeight) * content.scrollTop / scrollRange : 0;
-      const thumb = indicator.querySelector('span');
-
-      indicator.style.top = (contentRect.top - introRect.top) + 'px';
-      indicator.style.left = (contentRect.right - introRect.left + 8) + 'px';
-      indicator.style.height = height + 'px';
-      thumb.style.height = thumbHeight + 'px';
-      thumb.style.top = thumbTop + 'px';
+      window.updateScrollIndicator(content, indicator, intro, 8);
     }
 
     function updateIntroLayout() {
@@ -801,6 +791,9 @@
     }
 
     function updateCursorCounterText() {
+      if (projectSwipeHintEl) {
+        projectSwipeHintEl.classList.toggle('is-visible', index === 0 && slides.length > 1);
+      }
       if (!cursorCounterEl) return;
       const value = getCounterValue(index) + '/' + totalImagesCount;
       cursorCounterEl.innerHTML = ''
