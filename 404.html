@@ -34,5 +34,17 @@
       </footer>
     </div>
   </div>
+  <script>
+    (function() {
+      var path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      var destinations = {
+        '/habitat': '/habitare/',
+        '/foundarchives': '/gallery.html#habitare/stars',
+        '/commercial': '/'
+      };
+      var destination = destinations[path];
+      if (destination) window.location.replace(destination);
+    })();
+  </script>
 </body>
 </html>
