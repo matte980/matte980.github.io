@@ -9,6 +9,7 @@ from tkinter import filedialog, messagebox, ttk
 
 from PIL import Image, ImageTk
 
+from image_compression import FORMATS_BY_EXTENSION, compress_image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
@@ -505,7 +506,8 @@ class GalleryManager:
             "Conferma esportazione",
             "Tutte le foto attive verranno copiate nella cartella selezionata,\n"
             "rinominate in sequenza. Le immagini esistenti nella cartella verranno sostituite\n"
-            "dalle foto presenti nell'anteprima, indipendentemente dalla selezione.",
+            "dalle foto presenti nell'anteprima, indipendentemente dalla selezione.\n"
+            "Le immagini saranno ridotte a un massimo di 800 KB.",
         )
         if not confirm:
             return
@@ -517,7 +519,7 @@ class GalleryManager:
                 number = str(start + index).zfill(digits) if digits > 0 else str(start + index)
                 name = f"{prefix}{number}{extension}"
                 staged_path = staged / name
-                shutil.copy2(source, staged_path)
+                compress_image(source, staged_path, FORMATS_BY_EXTENSION[extension])
                 staged_files.append(staged_path)
 
             for existing in sorted(self.destination.iterdir()):

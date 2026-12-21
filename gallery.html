@@ -228,27 +228,18 @@
       habitare: {
         indexPage: 'habitare/',
         indexLabel: SITE_LABELS.habitare,
-        order: ['take-me-out', 'uomo-selvatico', 'stars', 'between-the-water-and-us'],
+        order: ['afterdark', 'uomo-selvatico', 'stars', 'between-the-water-and-us'],
         projects: {
-          'take-me-out': {
-            pageTitle: 'Take me out',
-            altLabel: 'Take me out',
-            altContext: 'Photograph from the Take me out nocturnal wildlife project',
-            basePath: 'images/habitare/TakeMeOut',
-            introTextPath: 'Intro/IntroTakeMeOut.txt',
-            introLabel: 'Take me out',
-            files: [
-              'N1_Laghetto2.png',
-              'N1_RetroArca.png',
-              'N2_Boschetto.png',
-              'N2_SentieroBiforco.png',
-              'N2_SentieroBiforco_.png',
-              'N3_BoschettoAlbero.png',
-              'N3_SentieroBiforco.png',
-              'N4_BoschettoCancello.png',
-              'N4_BoschettoSasso.png',
-              'N4_SentieroBiforco.png'
-            ]
+          afterdark: {
+            pageTitle: 'AfterDark',
+            altLabel: 'AfterDark',
+            altContext: 'Photograph from the AfterDark nocturnal wildlife project',
+            basePath: 'images/habitare/AfterDark',
+            introTextPath: 'Intro/IntroAfterDark.txt',
+            introLabel: 'AfterDark',
+            prefix: 'Ama_',
+            zeroPad: 2,
+            count: 15
           },
           'uomo-selvatico': {
             pageTitle: 'L\'è un òmen saivâdegh',
@@ -323,6 +314,10 @@
     } else {
       parsedSection = (params.get('section') || 'personal').toLowerCase();
       parsedSlug = (params.get('slug') || '').toLowerCase();
+    }
+
+    if (parsedSection === 'habitare' && parsedSlug === 'take-me-out') {
+      parsedSlug = 'afterdark';
     }
 
     const section = CATALOG[parsedSection] ? parsedSection : 'personal';
@@ -600,6 +595,45 @@
         + '</div>';
     }
 
+    function updateIntroLayout() {
+      const intro = slideshowEl.querySelector('.slide--intro');
+      const content = intro && intro.querySelector('.intro-slide-content');
+      if (!content) return;
+
+      const style = window.getComputedStyle(intro);
+      const availableHeight = intro.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      const availableWidth = intro.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (availableHeight <= 0 || availableWidth <= 0) return;
+
+      const scrollTop = content.scrollTop;
+      content.classList.remove('has-two-columns', 'is-scrollable');
+      intro.classList.remove('has-scrollable-intro');
+      content.removeAttribute('tabindex');
+      content.removeAttribute('role');
+      content.removeAttribute('aria-label');
+
+      if (content.scrollHeight > availableHeight && availableWidth >= 550) {
+        content.classList.add('has-two-columns');
+      }
+
+      if (content.scrollHeight > availableHeight) {
+        content.classList.add('is-scrollable');
+        intro.classList.add('has-scrollable-intro');
+        content.setAttribute('tabindex', '0');
+        content.setAttribute('role', 'region');
+        content.setAttribute('aria-label', 'Project introduction');
+        content.scrollTop = scrollTop;
+      }
+    }
+
+    window.addEventListener('resize', updateIntroLayout);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateIntroLayout).observe(slideshowEl);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateIntroLayout);
+    }
+
     function buildSlides(p) {
       const fragments = [
         '<div class="nav-zone nav-left" id="prevZone" aria-label="Previous picture"></div>',
@@ -637,6 +671,7 @@
         });
 
         slideshowEl.innerHTML = fragments.join('');
+        updateIntroLayout();
         return {
           validImagesCount: validImages.length,
           hasIntro: hasIntro
@@ -843,6 +878,7 @@
     let suppressClickUntil = 0;
 
     slideshowEl.addEventListener('click', function(e) {
+      if (e.target.closest('.intro-slide-content.is-scrollable')) return;
       if (Date.now() < suppressClickUntil) {
         e.preventDefault();
         return;
@@ -856,6 +892,10 @@
     });
 
     slideshowEl.addEventListener('mousemove', function(e) {
+      if (e.target.closest('.intro-slide-content.is-scrollable')) {
+        if (cursorCounterEl) cursorCounterEl.classList.remove('is-visible');
+        return;
+      }
       positionCursorCounter(e);
     });
 
@@ -877,11 +917,6 @@
       }
     });
 
-    let wheelDeltaSum = 0;
-    let lastWheelNavAt = 0;
-    const WHEEL_THRESHOLD = 55;
-    const WHEEL_COOLDOWN_MS = 600;
-
     let touchStartX = 0;
     let touchStartY = 0;
     let touchLastX = 0;
@@ -895,28 +930,9 @@
     const SWIPE_MAX_MS = 700;
 
     slideshowEl.addEventListener('wheel', function(e) {
-      // On macOS trackpad, pinch zoom emits wheel events with ctrlKey=true.
-      // Ignore them so zoom gestures do not change slide.
-      if (e.ctrlKey) return;
-
-      const now = Date.now();
-      if (now - lastWheelNavAt < WHEEL_COOLDOWN_MS) return;
-
-      const absX = Math.abs(e.deltaX);
-      const absY = Math.abs(e.deltaY);
-      const mainDelta = absX > absY ? e.deltaX : e.deltaY;
-
-      wheelDeltaSum += mainDelta;
-      if (Math.abs(wheelDeltaSum) < WHEEL_THRESHOLD) return;
-
-      if (slides.length > 1) {
-        if (wheelDeltaSum > 0) goTo(index + 1);
-        else goTo(index - 1);
-      }
-
-      wheelDeltaSum = 0;
-      lastWheelNavAt = now;
-      e.preventDefault();
+      if (e.target.closest('.intro-slide-content.is-scrollable')
+          && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
+      if (!e.ctrlKey) e.preventDefault();
     }, { passive: false });
 
     slideshowEl.addEventListener('touchstart', function(e) {

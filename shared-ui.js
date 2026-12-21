@@ -120,7 +120,7 @@
       '<div class="site-sidebar-section" data-sidebar-group="habitare">',
       '<a href="/habitare/" data-sidebar-section="habitare" aria-controls="habitareProjects" aria-expanded="false">Habitāre</a>',
       '<div class="site-sidebar-projects" id="habitareProjects" role="group" aria-label="Habitāre projects">',
-      '<a href="/gallery.html#habitare/take-me-out" data-sidebar-project="habitare/take-me-out">Take me out</a>',
+      '<a href="/gallery.html#habitare/afterdark" data-sidebar-project="habitare/afterdark">AfterDark</a>',
       '<a href="/gallery.html#habitare/uomo-selvatico" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
       '<a href="/gallery.html#habitare/stars" data-sidebar-project="habitare/stars">Stars</a>',
       '<a href="/gallery.html#habitare/between-the-water-and-us" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',

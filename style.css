@@ -1471,6 +1471,28 @@ body.fade-out {
   z-index: 1;
 }
 
+.intro-slide-content.has-two-columns {
+  width: min(1100px, 100%);
+}
+
+.intro-slide-content.has-two-columns .intro-slide-text {
+  column-count: 2;
+  column-gap: 3rem;
+}
+
+.slide--intro.active.has-scrollable-intro {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.intro-slide-content.is-scrollable {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  cursor: auto;
+}
+
 .intro-slide-label {
   font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 450;
