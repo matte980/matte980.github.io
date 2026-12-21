@@ -1,5 +1,7 @@
 (function() {
   const SCROLL_STATE_PREFIX = 'scroll-state:';
+  const root = document.documentElement;
+  root.classList.add('has-site-sidebar');
 
   function getScrollableElement() {
     const candidates = document.querySelectorAll('.work-frame, .gallery-frame, .bio-shell');
@@ -62,6 +64,18 @@
       const url = new URL(href, window.location.href);
       if (url.origin !== window.location.origin || url.href === window.location.href) return;
 
+      if (link.matches('[data-sidebar-project]') && url.pathname === '/gallery.html') {
+        const targetParts = link.getAttribute('data-sidebar-project').split('/');
+        const currentParts = window.location.hash.replace(/^#\/?/, '').split('/');
+        if (targetParts.length === 2 && targetParts[0] === currentParts[0]) {
+          event.preventDefault();
+          window.dispatchEvent(new CustomEvent('site-project-request', {
+            detail: { slug: targetParts[1] }
+          }));
+          return;
+        }
+      }
+
       event.preventDefault();
       navigateWithFade(url.href);
     });
@@ -80,11 +94,168 @@
     updateScrollHint();
   }
 
+  function setupSiteSidebar() {
+    if (!document.body || document.querySelector('.site-sidebar')) return;
+
+    const sidebar = document.createElement('aside');
+    sidebar.className = 'site-sidebar';
+    sidebar.id = 'siteSidebar';
+    sidebar.setAttribute('aria-label', 'Site navigation');
+    sidebar.innerHTML = [
+      '<button class="site-sidebar-close" type="button" aria-label="Close navigation">×</button>',
+      '<a class="site-sidebar-brand" href="/" aria-label="Matteo Monzali, home"><span class="site-sidebar-brand-first">Matteo</span><span class="site-sidebar-brand-last">Monzali</span></a>',
+      '<nav class="site-sidebar-nav" aria-label="Main navigation">',
+      '<div class="site-sidebar-section" data-sidebar-group="science">',
+      '<a href="/science/" data-sidebar-section="science" aria-controls="scienceProjects" aria-expanded="false">Science</a>',
+      '<div class="site-sidebar-projects" id="scienceProjects" role="group" aria-label="Science projects">',
+      '<a href="/gallery.html#work/lupo" data-sidebar-project="work/lupo">The Wolf (ongoing)</a>',
+      '<a href="/gallery.html#work/infn" data-sidebar-project="work/infn">INFN Firenze</a>',
+      '<a href="/gallery.html#work/cern" data-sidebar-project="work/cern">CERN</a>',
+      '<a href="/gallery.html#work/infn-legnaro" data-sidebar-project="work/infn-legnaro">INFN Legnaro</a>',
+      '<a href="/gallery.html#work/opd" data-sidebar-project="work/opd">Opificio delle Pietre Dure</a>',
+      '<a href="/gallery.html#work/virgo" data-sidebar-project="work/virgo">EGO VIRGO</a>',
+      '<a href="/gallery.html#work/pasturs" data-sidebar-project="work/pasturs">PASTURS</a>',
+      '</div>',
+      '</div>',
+      '<div class="site-sidebar-section" data-sidebar-group="habitare">',
+      '<a href="/habitare/" data-sidebar-section="habitare" aria-controls="habitareProjects" aria-expanded="false">Habitāre</a>',
+      '<div class="site-sidebar-projects" id="habitareProjects" role="group" aria-label="Habitāre projects">',
+      '<a href="/gallery.html#habitare/take-me-out" data-sidebar-project="habitare/take-me-out">Take me out</a>',
+      '<a href="/gallery.html#habitare/uomo-selvatico" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
+      '<a href="/gallery.html#habitare/between-the-water-and-us" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
+      '</div>',
+      '</div>',
+      '<a href="/bio/" data-sidebar-section="bio">Bio</a>',
+      '</nav>',
+      '<footer class="site-sidebar-footer">',
+      '<a class="site-sidebar-events" href="/Docs/Portfolio_MatteoMonzali.pdf" target="_blank" rel="noopener">Events</a>',
+      '<div class="site-sidebar-contacts">',
+      '<a href="tel:+393893429929">+39 389 3429929</a>',
+      '<a href="mailto:matteo.monzali@gmail.com">matteo.monzali@gmail.com</a>',
+      '</div>',
+      '<p class="site-sidebar-vat">P. IVA 07418380486</p>',
+      '<p class="site-sidebar-copyright">© 2026</p>',
+      '</footer>'
+    ].join('');
+
+    const toggle = document.createElement('button');
+    toggle.className = 'site-sidebar-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', sidebar.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation');
+    toggle.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+
+    const backdrop = document.createElement('button');
+    backdrop.className = 'site-sidebar-backdrop';
+    backdrop.type = 'button';
+    backdrop.setAttribute('aria-label', 'Close navigation');
+
+    document.body.prepend(backdrop, sidebar, toggle);
+
+    function updateSidebarSelection() {
+      const pathname = window.location.pathname.replace(/\/+$/, '/') || '/';
+      const hashParts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      let activeSection = '';
+      let activeProject = '';
+      let isSectionIndex = false;
+
+      if (pathname === '/science/') {
+        activeSection = 'science';
+        isSectionIndex = true;
+      } else if (pathname === '/habitare/') {
+        activeSection = 'habitare';
+        isSectionIndex = true;
+      } else if (pathname === '/gallery.html' && hashParts.length > 1) {
+        if (hashParts[0] === 'work') activeSection = 'science';
+        if (hashParts[0] === 'habitare') activeSection = 'habitare';
+        activeProject = hashParts[0] + '/' + hashParts[1];
+      } else if (pathname === '/bio/') {
+        activeSection = 'bio';
+      }
+
+      sidebar.querySelectorAll('.site-sidebar-section').forEach(function(sectionEl) {
+        const sectionName = sectionEl.getAttribute('data-sidebar-group');
+        const isExpanded = sectionName === activeSection;
+        const sectionLink = sectionEl.querySelector('[data-sidebar-section]');
+
+        sectionEl.classList.toggle('is-expanded', isExpanded);
+        sectionLink.setAttribute('aria-expanded', String(isExpanded));
+        sectionLink.removeAttribute('aria-current');
+        if (isExpanded && isSectionIndex) sectionLink.setAttribute('aria-current', 'page');
+      });
+
+      sidebar.querySelectorAll('[data-sidebar-section="bio"]').forEach(function(link) {
+        link.removeAttribute('aria-current');
+        if (activeSection === 'bio') link.setAttribute('aria-current', 'page');
+      });
+
+      sidebar.querySelectorAll('[data-sidebar-project]').forEach(function(link) {
+        link.removeAttribute('aria-current');
+        if (link.getAttribute('data-sidebar-project') === activeProject) {
+          link.setAttribute('aria-current', 'page');
+        }
+      });
+    }
+
+    updateSidebarSelection();
+    window.addEventListener('site-project-change', updateSidebarSelection);
+
+    const closeButton = sidebar.querySelector('.site-sidebar-close');
+    const mobileQuery = window.matchMedia('(max-width: 700px)');
+    const openProjectsButton = document.querySelector('[data-open-site-sidebar]');
+
+    function setMenuOpen(isOpen) {
+      const mobileOpen = mobileQuery.matches && isOpen;
+      root.classList.toggle('site-nav-open', mobileOpen);
+      sidebar.setAttribute('aria-hidden', String(mobileQuery.matches && !mobileOpen));
+      sidebar.inert = mobileQuery.matches && !mobileOpen;
+      toggle.setAttribute('aria-expanded', String(mobileOpen));
+      toggle.setAttribute('aria-label', mobileOpen ? 'Close navigation' : 'Open navigation');
+      if (openProjectsButton) openProjectsButton.setAttribute('aria-expanded', String(mobileOpen));
+    }
+
+    toggle.addEventListener('click', function() {
+      setMenuOpen(!root.classList.contains('site-nav-open'));
+    });
+    if (openProjectsButton) {
+      openProjectsButton.setAttribute('aria-controls', sidebar.id);
+      openProjectsButton.addEventListener('click', function() {
+        setMenuOpen(true);
+      });
+    }
+    closeButton.addEventListener('click', function() {
+      setMenuOpen(false);
+      toggle.focus();
+    });
+    backdrop.addEventListener('click', function() {
+      setMenuOpen(false);
+      toggle.focus();
+    });
+    sidebar.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        setMenuOpen(false);
+      });
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && root.classList.contains('site-nav-open')) {
+        setMenuOpen(false);
+        toggle.focus();
+      }
+    });
+    mobileQuery.addEventListener('change', function() {
+      setMenuOpen(false);
+    });
+    setMenuOpen(false);
+  }
+
   if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupSiteSidebar);
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
     document.addEventListener('DOMContentLoaded', setupScrollHint);
     document.addEventListener('DOMContentLoaded', restoreScrollState);
   } else {
+    setupSiteSidebar();
     setupFadeNavigation();
     setupScrollHint();
     restoreScrollState();

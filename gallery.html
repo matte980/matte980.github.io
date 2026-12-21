@@ -94,13 +94,14 @@
       work: {
         indexPage: 'science/',
         indexLabel: SITE_LABELS.work,
+        imageDirectory: 'Science',
         order: ['lupo', 'infn', 'cern', 'infn-legnaro', 'opd', 'virgo', 'pasturs'],
         projects: {
           worknote: {
             pageTitle: 'Work Note',
             altLabel: 'Work Note',
-            folder: 'WorkNote',
-            basePath: 'images/work/WorkNote',
+            folder: 'Work Note',
+            basePath: 'images/Science/Work Note',
             introTextFile: 'IntroWorkNote.txt',
             introTextPath: 'Intro/IntroWorkNote.txt',
             introLabel: 'Work Note',
@@ -109,7 +110,7 @@
           infn: {
             pageTitle: 'INFN Firenze',
             altLabel: 'INFN Firenze',
-            folder: 'INFN',
+            folder: 'INFN Firenze',
             introTextFile: 'IntroINFN.txt',
             introTextPath: 'Intro/IntroINFN.txt',
             introLabel: 'INFN Firenze',
@@ -130,8 +131,8 @@
           'infn-legnaro': {
             pageTitle: 'INFN Legnaro',
             altLabel: 'INFN Legnaro',
-            folder: 'INFN_Legnaro',
-            basePath: 'images/work/INFN_Legnaro',
+            folder: 'INFN Legnaro',
+            basePath: 'images/Science/INFN Legnaro',
             introTextFile: 'IntroINFN_Legnaro.txt',
             introTextPath: 'Intro/IntroINFN_Legnaro.txt',
             introLabel: 'INFN Legnaro',
@@ -152,7 +153,7 @@
           virgo: {
             pageTitle: 'EGO VIRGO',
             altLabel: 'EGO VIRGO',
-            folder: 'VIRGO',
+            folder: 'EGO VIRGO',
             introTextFile: 'IntroVIRGO.txt',
             introTextPath: 'Intro/IntroVIRGO.txt',
             introLabel: 'EGO VIRGO',
@@ -162,7 +163,7 @@
           opd: {
             pageTitle: 'OPD',
             altLabel: 'Opificio delle Pietre Dure',
-            folder: 'OPD',
+            folder: 'Opificio delle Pietre Dure',
             introTextFile: 'IntroOPD.txt',
             introTextPath: 'Intro/IntroOPD.txt',
             introLabel: 'Opificio delle Pietre Dure',
@@ -173,8 +174,8 @@
           lupo: {
             pageTitle: 'The wolf',
             altLabel: 'The wolf',
-            folder: 'Lupo',
-            basePath: 'images/work/Lupo',
+            folder: 'The Wolf',
+            basePath: 'images/Science/The Wolf',
             introTextFile: 'IntroLupo.txt',
             introTextPath: 'Intro/IntroLupo.txt',
             introLabel: 'The wolf',
@@ -215,7 +216,7 @@
           'take-me-out': {
             pageTitle: 'Take me out',
             altLabel: 'Take me out',
-            basePath: 'images/habitat/TakeMeOut',
+            basePath: 'images/habitare/TakeMeOut',
             introTextPath: 'Intro/IntroTakeMeOut.txt',
             introLabel: 'Take me out',
             files: [
@@ -234,7 +235,7 @@
           'uomo-selvatico': {
             pageTitle: 'L\'è un òmen saivâdegh',
             altLabel: 'L\'è un òmen saivâdegh',
-            basePath: 'images/habitat/UomoSelvatico',
+            basePath: 'images/habitare/UomoSelvatico',
             introTextPath: 'Intro/IntroUomoSelvatico.txt',
             introLabel: 'L\'è un òmen saivâdegh',
             prefix: 'UomoSelvatico_',
@@ -244,7 +245,7 @@
           'between-the-water-and-us': {
             pageTitle: 'Between the Water and Us',
             altLabel: 'Between the Water and Us',
-            basePath: 'images/habitat/Between the Water and Us',
+            basePath: 'images/habitare/Between the Water and Us',
             introTextPath: 'Intro/IntroBetweenTheWaterAndUs.txt',
             introLabel: 'Between the Water and Us',
             prefix: 'Arno_',
@@ -402,8 +403,12 @@
         .replace(/'/g, '&#039;');
     }
 
+    function getImageBasePath(p) {
+      return p.basePath || ('images/' + (sectionConfig.imageDirectory || section) + '/' + p.folder);
+    }
+
     function resolveCandidates(p) {
-      const imageBasePath = p.basePath || ('images/' + section + '/' + p.folder);
+      const imageBasePath = getImageBasePath(p);
 
       if (Array.isArray(p.files) && p.files.length > 0) {
         return p.files.map(function(name, idx) {
@@ -496,7 +501,7 @@
       };
     }
 
-    function renderIntroSlide(labelValue, textValue, backgroundSrc) {
+    function renderIntroSlide(labelValue, textValue) {
       if (!textValue) return '';
 
       const parsed = parseIntroTextContent(textValue);
@@ -507,16 +512,13 @@
       const textMarkup = parsed.text
         ? '<p class="intro-slide-text">' + escapeHtml(parsed.text) + '</p>'
         : '';
-      const bgLayer = backgroundSrc
-        ? '<div class="intro-slide-bg" aria-hidden="true"><img src="' + backgroundSrc + '" alt=""></div>'
-        : '';
       return '<div class="slide slide--intro active" data-intro-slide="true">'
-        + bgLayer
         + '<div class="intro-slide-content">'
         + '<p class="intro-slide-label">' + label + '</p>'
         + subtitleMarkup
         + textMarkup
         + '</div>'
+        + '<div class="intro-slide-arrow" aria-hidden="true"><img src="images/Res/Arrow-Forward.svg" alt=""></div>'
         + '</div>';
     }
 
@@ -526,7 +528,7 @@
         '<div class="nav-zone nav-right" id="nextZone" aria-label="Next picture"></div>'
       ];
 
-      const imageBasePath = p.basePath || ('images/' + section + '/' + p.folder);
+      const imageBasePath = getImageBasePath(p);
       const candidates = resolveCandidates(p);
       return Promise.all([
         Promise.all(candidates.map(checkImageExists)),
@@ -535,8 +537,7 @@
         const existing = results[0];
         const resolvedIntroText = results[1];
         const validImages = existing.filter(function(item) { return item !== null; });
-        const introBackgroundSrc = validImages.length > 0 ? validImages[0].src : '';
-        const introSlideMarkup = renderIntroSlide(p.introLabel, resolvedIntroText, introBackgroundSrc);
+        const introSlideMarkup = renderIntroSlide(p.introLabel, resolvedIntroText);
         const hasIntro = introSlideMarkup !== '';
 
         if (validImages.length === 0 && !hasIntro) {
@@ -715,6 +716,12 @@
       return true;
     }
 
+    window.addEventListener('site-project-request', function(event) {
+      const requestedSlug = event.detail && event.detail.slug;
+      if (typeof requestedSlug !== 'string' || !sectionConfig.projects[requestedSlug] || requestedSlug === slug) return;
+      loadProject(requestedSlug, 'start');
+    });
+
     function goTo(n) {
       if (slides.length === 0) return;
       const crossingForward = n >= slides.length;
@@ -892,6 +899,7 @@
 
       const newCanonicalHash = '#' + section + '/' + slug;
       history.replaceState(null, '', window.location.pathname + newCanonicalHash);
+      window.dispatchEvent(new Event('site-project-change'));
       document.title = project.pageTitle + ' | Matteo Monzali';
       if (projectTitleEl) projectTitleEl.textContent = project.introLabel || project.pageTitle;
       updateAdjacentTitles();
