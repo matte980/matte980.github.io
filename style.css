@@ -350,20 +350,6 @@ body.fade-out {
   width: min(100%, 1200px);
 }
 
-.commercial-gallery {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  width: min(100%, 1000px);
-  padding: 1.5rem 2rem 3rem;
-}
-
-.commercial-gallery img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 .gallery-grid--scattered {
   width: min(100%, 1360px);

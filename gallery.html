@@ -228,7 +228,7 @@
       habitare: {
         indexPage: 'habitare/',
         indexLabel: SITE_LABELS.habitare,
-        order: ['take-me-out', 'uomo-selvatico', 'between-the-water-and-us'],
+        order: ['take-me-out', 'uomo-selvatico', 'stars', 'between-the-water-and-us'],
         projects: {
           'take-me-out': {
             pageTitle: 'Take me out',
@@ -262,29 +262,10 @@
             zeroPad: 2,
             count: 25
           },
-          'between-the-water-and-us': {
-            pageTitle: 'Between the Water and Us',
-            altLabel: 'Between the Water and Us',
-            altContext: 'Photograph of the Arno riverbank in Florence',
-            basePath: 'images/habitare/Between the Water and Us',
-            introTextPath: 'Intro/IntroBetweenTheWaterAndUs.txt',
-            introLabel: 'Between the Water and Us',
-            locationCreated: 'Arno riverbank, Florence, Italy',
-            prefix: 'Arno_',
-            zeroPad: 2,
-            count: 25
-          }
-        }
-      },
-      research: {
-        indexPage: 'foundarchives/',
-        indexLabel: SITE_LABELS.research,
-        projects: {
           stars: {
             pageTitle: 'Stars',
             altLabel: 'Stars',
             altContext: 'Reconstructed archival image from the fictional Stars project',
-            folder: 'Stars',
             basePath: 'images/AI/Stars',
             introTextFile: 'IntroStars.txt',
             introTextPath: 'Intro/IntroStars.txt',
@@ -313,20 +294,17 @@
               'Stars20.png'
             ]
           },
-          arctic: {
-            pageTitle: 'Arctic',
-            altLabel: 'Arctic',
-            altContext: 'Reconstructed archival image from the fictional Arctic expedition project',
-            folder: 'Arctic',
-            basePath: 'images/AI/Arctic',
-            introTextFile: 'IntroArctic.txt',
-            introTextPath: 'Intro/IntroArctic.txt',
-            introLabel: 'Arctic',
-            files: [
-              'Arctic1.png',
-              'Arctic2.png',
-              'Arctic3.png'
-            ]
+          'between-the-water-and-us': {
+            pageTitle: 'Between the Water and Us',
+            altLabel: 'Between the Water and Us',
+            altContext: 'Photograph of the Arno riverbank in Florence',
+            basePath: 'images/habitare/Between the Water and Us',
+            introTextPath: 'Intro/IntroBetweenTheWaterAndUs.txt',
+            introLabel: 'Between the Water and Us',
+            locationCreated: 'Arno riverbank, Florence, Italy',
+            prefix: 'Arno_',
+            zeroPad: 2,
+            count: 25
           }
         }
       }
@@ -384,7 +362,7 @@
       const sectionDescriptions = {
         personal: 'Personal documentary and environmental photography by Matteo Monzali.',
         work: 'Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.',
-        research: 'Research-driven and experimental visual projects by Matteo Monzali.'
+        habitare: 'Photography projects by Matteo Monzali exploring coexistence between people, animals and landscapes.'
       };
       const sourceDescription = typeof introText === 'string'
         ? introText.replace(/\s+/g, ' ').trim()
