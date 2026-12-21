@@ -2755,11 +2755,8 @@ html.has-site-sidebar .text-index-content .science-text-card-subtitle {
 }
 
 @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
-  .project-swipe-hint.is-visible {
-    position: absolute;
-    bottom: max(1.2rem, env(safe-area-inset-bottom));
-    left: 1.2rem;
-    z-index: 5;
+  .project-swipe-hint--inline,
+  .project-swipe-hint--overlay.is-visible {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
@@ -2772,6 +2769,17 @@ html.has-site-sidebar .text-index-content .science-text-card-subtitle {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     pointer-events: none;
+  }
+
+  .project-swipe-hint--inline {
+    margin-top: 1.2rem;
+  }
+
+  .project-swipe-hint--overlay.is-visible {
+    position: absolute;
+    bottom: max(1.2rem, env(safe-area-inset-bottom));
+    left: 1.2rem;
+    z-index: 5;
   }
 
   .project-swipe-hint span {

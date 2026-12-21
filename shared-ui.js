@@ -112,6 +112,7 @@
 
     document.body.dataset.fadeNavigationBound = 'true';
     document.body.addEventListener('click', function(event) {
+      if (event.defaultPrevented) return;
       const link = event.target.closest('a');
       if (!link) return;
 
@@ -268,6 +269,13 @@
     const mobileQuery = window.matchMedia(MOBILE_QUERY);
     const openProjectsButton = document.querySelector('[data-open-site-sidebar]');
 
+    function updateSectionRoles() {
+      sidebar.querySelectorAll('.site-sidebar-section > [data-sidebar-section]').forEach(function(link) {
+        if (mobileQuery.matches) link.setAttribute('role', 'button');
+        else link.removeAttribute('role');
+      });
+    }
+
     function setMenuOpen(isOpen) {
       const mobileOpen = mobileQuery.matches && isOpen;
       root.classList.toggle('site-nav-open', mobileOpen);
@@ -296,8 +304,25 @@
       toggle.focus();
     });
     sidebar.querySelectorAll('a').forEach(function(link) {
-      link.addEventListener('click', function() {
+      link.addEventListener('click', function(event) {
+        if (mobileQuery.matches && link.matches('.site-sidebar-section > [data-sidebar-section]')) {
+          event.preventDefault();
+          const section = link.closest('.site-sidebar-section');
+          const expanded = !section.classList.contains('is-expanded');
+          sidebar.querySelectorAll('.site-sidebar-section').forEach(function(item) {
+            const isExpanded = item === section && expanded;
+            item.classList.toggle('is-expanded', isExpanded);
+            item.querySelector('[data-sidebar-section]').setAttribute('aria-expanded', String(isExpanded));
+          });
+          return;
+        }
         setMenuOpen(false);
+      });
+      link.addEventListener('keydown', function(event) {
+        if (mobileQuery.matches && link.matches('.site-sidebar-section > [data-sidebar-section]') && event.key === ' ') {
+          event.preventDefault();
+          link.click();
+        }
       });
     });
     document.addEventListener('keydown', function(event) {
@@ -308,7 +333,10 @@
     });
     mobileQuery.addEventListener('change', function() {
       setMenuOpen(false);
+      updateSectionRoles();
+      updateSidebarSelection();
     });
+    updateSectionRoles();
     setMenuOpen(false);
   }
 

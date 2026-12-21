@@ -42,7 +42,7 @@
     </div>
 
     <div class="slideshow" id="slideshow"></div>
-    <div class="project-swipe-hint" id="projectSwipeHint" aria-hidden="true">Swipe to explore the project <span>→</span></div>
+    <div class="project-swipe-hint project-swipe-hint--overlay" id="projectSwipeHint" aria-hidden="true">Swipe to explore the project <span>→</span></div>
     <div class="cursor-counter" id="cursorCounter" aria-hidden="true"></div>
 
   </div>
@@ -577,7 +577,7 @@
       };
     }
 
-    function renderIntroSlide(labelValue, textValue) {
+    function renderIntroSlide(labelValue, textValue, hasImages) {
       if (!textValue) return '';
 
       const parsed = parseIntroTextContent(textValue);
@@ -593,6 +593,7 @@
         + '<p class="intro-slide-label">' + label + '</p>'
         + subtitleMarkup
         + textMarkup
+        + (hasImages ? '<p class="project-swipe-hint project-swipe-hint--inline" aria-hidden="true">Swipe to explore the project <span>→</span></p>' : '')
         + '</div>'
         + '<div class="intro-scroll-indicator" aria-hidden="true"><span></span></div>'
         + '<div class="intro-slide-arrow" aria-hidden="true"><img src="images/Res/Arrow-Forward.svg" alt=""></div>'
@@ -670,7 +671,7 @@
         const existing = results[0];
         const resolvedIntroText = results[1];
         const validImages = existing.filter(function(item) { return item !== null; });
-        const introSlideMarkup = renderIntroSlide(p.introLabel, resolvedIntroText);
+        const introSlideMarkup = renderIntroSlide(p.introLabel, resolvedIntroText, validImages.length > 0);
         const hasIntro = introSlideMarkup !== '';
         updateSeoMeta(p, resolvedIntroText);
 
@@ -792,7 +793,7 @@
 
     function updateCursorCounterText() {
       if (projectSwipeHintEl) {
-        projectSwipeHintEl.classList.toggle('is-visible', index === 0 && slides.length > 1);
+        projectSwipeHintEl.classList.toggle('is-visible', index === 0 && slides.length > 1 && !hasIntroSlide);
       }
       if (!cursorCounterEl) return;
       const value = getCounterValue(index) + '/' + totalImagesCount;
