@@ -228,15 +228,15 @@
       habitare: {
         indexPage: 'habitare/',
         indexLabel: SITE_LABELS.habitare,
-        order: ['afterdark', 'uomo-selvatico', 'stars', 'between-the-water-and-us'],
+        order: ['afterdark', 'uomo-selvatico', 'proof-of-existence', 'between-the-water-and-us'],
         projects: {
           afterdark: {
-            pageTitle: 'AfterDark',
-            altLabel: 'AfterDark',
-            altContext: 'Photograph from the AfterDark nocturnal wildlife project',
+            pageTitle: 'After Dark',
+            altLabel: 'After Dark',
+            altContext: 'Photograph from the After Dark nocturnal wildlife project',
             basePath: 'images/habitare/AfterDark',
             introTextPath: 'Intro/IntroAfterDark.txt',
-            introLabel: 'AfterDark',
+            introLabel: 'After Dark',
             prefix: 'Ama_',
             zeroPad: 2,
             count: 15
@@ -253,36 +253,33 @@
             zeroPad: 2,
             count: 25
           },
-          stars: {
-            pageTitle: 'Stars',
-            altLabel: 'Stars',
-            altContext: 'Reconstructed archival image from the fictional Stars project',
-            basePath: 'images/AI/Stars',
-            introTextFile: 'IntroStars.txt',
-            introTextPath: 'Intro/IntroStars.txt',
-            introLabel: 'Stars',
+          'proof-of-existence': {
+            pageTitle: 'Proof of Existence',
+            altLabel: 'Proof of Existence',
+            altContext: 'Reconstructed archival image from the fictional Proof of Existence project',
+            basePath: 'images/AI/ProofOfExistence',
+            introTextFile: 'IntroProofOfExistence.txt',
+            introTextPath: 'Intro/IntroProofOfExistence.txt',
+            introLabel: 'Proof of Existence',
             files: [
-              'Stars1.png',
-              'Stars2.png',
-              'Stars3.png',
-              'Stars4.png',
-              'Stars5.png',
-              'Stars6.png',
-              'Stars7.png',
-              'Stars8.png',
-              'Stars8a.png',
-              'Stars9.png',
-              'Stars9a.png',
-              'Stars10.png',
-              'Stars11.png',
-              'Stars11a.png',
-              'Stars11b.png',
-              'Stars12.png',
-              'Stars12a.png',
-              'Stars13.png',
-              'Stars15.png',
-              'Stars16.png',
-              'Stars20.png'
+              'ProofOfExistence_01.png',
+              'ProofOfExistence_02.png',
+              'ProofOfExistence_03.png',
+              'ProofOfExistence_04.png',
+              'ProofOfExistence_05.png',
+              'ProofOfExistence_06.png',
+              'ProofOfExistence_07.png',
+              'ProofOfExistence_08.png',
+              'ProofOfExistence_09.png',
+              'ProofOfExistence_10.png',
+              'ProofOfExistence_11.png',
+              'ProofOfExistence_12.png',
+              'ProofOfExistence_13.png',
+              'ProofOfExistence_14.png',
+              'ProofOfExistence_15.png',
+              'ProofOfExistence_16.png',
+              'ProofOfExistence_17.png',
+              'ProofOfExistence_18.png'
             ]
           },
           'between-the-water-and-us': {
@@ -318,6 +315,10 @@
 
     if (parsedSection === 'habitare' && parsedSlug === 'take-me-out') {
       parsedSlug = 'afterdark';
+    }
+    if ((parsedSection === 'habitare' || parsedSection === 'research') && parsedSlug === 'stars') {
+      parsedSection = 'habitare';
+      parsedSlug = 'proof-of-existence';
     }
 
     const section = CATALOG[parsedSection] ? parsedSection : 'personal';
@@ -591,8 +592,30 @@
         + subtitleMarkup
         + textMarkup
         + '</div>'
+        + '<div class="intro-scroll-indicator" aria-hidden="true"><span></span></div>'
         + '<div class="intro-slide-arrow" aria-hidden="true"><img src="images/Res/Arrow-Forward.svg" alt=""></div>'
         + '</div>';
+    }
+
+    function updateIntroScrollIndicator() {
+      const intro = slideshowEl.querySelector('.slide--intro');
+      const content = intro && intro.querySelector('.intro-slide-content.is-scrollable');
+      const indicator = intro && intro.querySelector('.intro-scroll-indicator');
+      if (!content || !indicator) return;
+
+      const introRect = intro.getBoundingClientRect();
+      const contentRect = content.getBoundingClientRect();
+      const height = content.clientHeight;
+      const thumbHeight = Math.min(height, Math.max(20, height * height / content.scrollHeight));
+      const scrollRange = content.scrollHeight - height;
+      const thumbTop = scrollRange > 0 ? (height - thumbHeight) * content.scrollTop / scrollRange : 0;
+      const thumb = indicator.querySelector('span');
+
+      indicator.style.top = (contentRect.top - introRect.top) + 'px';
+      indicator.style.left = (contentRect.right - introRect.left + 8) + 'px';
+      indicator.style.height = height + 'px';
+      thumb.style.height = thumbHeight + 'px';
+      thumb.style.top = thumbTop + 'px';
     }
 
     function updateIntroLayout() {
@@ -600,20 +623,26 @@
       const content = intro && intro.querySelector('.intro-slide-content');
       if (!content) return;
 
-      const style = window.getComputedStyle(intro);
-      const availableHeight = intro.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-      const availableWidth = intro.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      if (availableHeight <= 0 || availableWidth <= 0) return;
-
       const scrollTop = content.scrollTop;
       content.classList.remove('has-two-columns', 'is-scrollable');
-      intro.classList.remove('has-scrollable-intro');
+      intro.classList.remove('has-scrollable-intro', 'has-wide-intro');
       content.removeAttribute('tabindex');
       content.removeAttribute('role');
       content.removeAttribute('aria-label');
 
-      if (content.scrollHeight > availableHeight && availableWidth >= 550) {
-        content.classList.add('has-two-columns');
+      const style = window.getComputedStyle(intro);
+      const availableHeight = intro.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      if (availableHeight <= 0 || intro.clientWidth <= 0) return;
+
+      if (content.scrollHeight > availableHeight) {
+        intro.classList.add('has-wide-intro');
+        const wideStyle = window.getComputedStyle(intro);
+        const availableWidth = intro.clientWidth - parseFloat(wideStyle.paddingLeft) - parseFloat(wideStyle.paddingRight);
+        if (availableWidth >= 550) {
+          content.classList.add('has-two-columns');
+        } else {
+          intro.classList.remove('has-wide-intro');
+        }
       }
 
       if (content.scrollHeight > availableHeight) {
@@ -623,6 +652,7 @@
         content.setAttribute('role', 'region');
         content.setAttribute('aria-label', 'Project introduction');
         content.scrollTop = scrollTop;
+        updateIntroScrollIndicator();
       }
     }
 
@@ -672,6 +702,10 @@
 
         slideshowEl.innerHTML = fragments.join('');
         updateIntroLayout();
+        const introContent = slideshowEl.querySelector('.intro-slide-content');
+        if (introContent) {
+          introContent.addEventListener('scroll', updateIntroScrollIndicator, { passive: true });
+        }
         return {
           validImagesCount: validImages.length,
           hasIntro: hasIntro
@@ -833,7 +867,11 @@
 
     window.addEventListener('site-project-request', function(event) {
       const requestedSlug = event.detail && event.detail.slug;
-      if (typeof requestedSlug !== 'string' || !sectionConfig.projects[requestedSlug] || requestedSlug === slug) return;
+      if (typeof requestedSlug !== 'string' || !sectionConfig.projects[requestedSlug]) return;
+      if (requestedSlug === slug) {
+        goTo(0);
+        return;
+      }
       loadProject(requestedSlug, 'start');
     });
 

@@ -46,6 +46,15 @@
     saveScrollState();
     document.body.classList.add('fade-out');
     setTimeout(function() {
+      const target = new URL(targetUrl, window.location.href);
+      if (target.origin === window.location.origin
+          && target.pathname === window.location.pathname
+          && target.search === window.location.search
+          && target.hash !== window.location.hash) {
+        window.location.assign(target.href);
+        window.location.reload();
+        return;
+      }
       window.location.href = targetUrl;
     }, 300);
   }
@@ -62,7 +71,7 @@
       if (!href || href.startsWith('#') || href.startsWith('mailto:') || link.target === '_blank') return;
 
       const url = new URL(href, window.location.href);
-      if (url.origin !== window.location.origin || url.href === window.location.href) return;
+      if (url.origin !== window.location.origin) return;
 
       if (link.matches('[data-sidebar-project]') && url.pathname === '/gallery.html') {
         const targetParts = link.getAttribute('data-sidebar-project').split('/');
@@ -76,6 +85,7 @@
         }
       }
 
+      if (url.href === window.location.href) return;
       event.preventDefault();
       navigateWithFade(url.href);
     });
@@ -120,9 +130,9 @@
       '<div class="site-sidebar-section" data-sidebar-group="habitare">',
       '<a href="/habitare/" data-sidebar-section="habitare" aria-controls="habitareProjects" aria-expanded="false">Habitāre</a>',
       '<div class="site-sidebar-projects" id="habitareProjects" role="group" aria-label="Habitāre projects">',
-      '<a href="/gallery.html#habitare/afterdark" data-sidebar-project="habitare/afterdark">AfterDark</a>',
+      '<a href="/gallery.html#habitare/afterdark" data-sidebar-project="habitare/afterdark">After Dark</a>',
       '<a href="/gallery.html#habitare/uomo-selvatico" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
-      '<a href="/gallery.html#habitare/stars" data-sidebar-project="habitare/stars">Stars</a>',
+      '<a href="/gallery.html#habitare/proof-of-existence" data-sidebar-project="habitare/proof-of-existence">Proof of Existence</a>',
       '<a href="/gallery.html#habitare/between-the-water-and-us" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
       '</div>',
       '</div>',

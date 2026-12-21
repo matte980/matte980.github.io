@@ -1459,8 +1459,12 @@ body.fade-out {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.2rem;
+  padding: 2.2rem max(2.2rem, calc(clamp(1rem, 3vw, 2.5rem) + 64px + 1rem));
   overflow: hidden;
+}
+
+.slide--intro.has-wide-intro {
+  padding-left: 2.2rem;
 }
 
 .intro-slide-content {
@@ -1489,8 +1493,34 @@ body.fade-out {
   max-height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: none;
   pointer-events: auto;
   cursor: auto;
+}
+
+.intro-slide-content.is-scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.intro-scroll-indicator {
+  display: none;
+  position: absolute;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(26, 26, 24, 0.06);
+  pointer-events: none;
+}
+
+.has-scrollable-intro .intro-scroll-indicator {
+  display: block;
+}
+
+.intro-scroll-indicator span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-radius: inherit;
+  background: rgba(26, 26, 24, 0.28);
 }
 
 .intro-slide-label {
@@ -1551,6 +1581,10 @@ body.fade-out {
 }
 
 @media (max-width: 700px) {
+  .slide--intro {
+    padding: 2.2rem 2.2rem calc(1.2rem + 54px + 1rem);
+  }
+
   .intro-slide-arrow {
     top: auto;
     right: 1.2rem;
