@@ -488,6 +488,32 @@
       });
     }
 
+    async function loadCandidates(p) {
+      const imageBasePath = getImageBasePath(p);
+      try {
+        const response = await fetch(imageBasePath + '/gallery-order.txt', { cache: 'no-store' });
+        if (response.ok) {
+          const text = await response.text();
+          const names = text.split(/\r?\n/)
+            .map(function(line) { return line.trim(); })
+            .filter(function(line) {
+              return line && !line.startsWith('#');
+            });
+          if (names.length > 0) {
+            return names.map(function(name, idx) {
+              return {
+                src: imageBasePath + '/' + name,
+                alt: (p.altContext || p.altLabel + ' project') + ', photograph ' + (idx + 1)
+              };
+            });
+          }
+        }
+      } catch (error) {
+        console.warn('Unable to read gallery order:', imageBasePath + '/gallery-order.txt', error);
+      }
+      return resolveCandidates(p);
+    }
+
     function checkImageExists(candidate) {
       return fetch(candidate.src, { method: 'HEAD' })
         .then(function(response) {
@@ -581,9 +607,10 @@
       ];
 
       const imageBasePath = getImageBasePath(p);
-      const candidates = resolveCandidates(p);
       return Promise.all([
-        Promise.all(candidates.map(checkImageExists)),
+        loadCandidates(p).then(function(candidates) {
+          return Promise.all(candidates.map(checkImageExists));
+        }),
         resolveIntroText(p, imageBasePath)
       ]).then(function(results) {
         const existing = results[0];
