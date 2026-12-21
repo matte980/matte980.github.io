@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project | Matteo Monzali</title>
-<meta id="meta-description" name="description" content="Selected photography projects by Matteo Monzali.">
+<title>Photography Projects | Matteo Monzali</title>
+<meta id="meta-description" name="description" content="Photographic project galleries by Matteo Monzali, spanning science, environmental work and visual archives.">
 <meta name="robots" content="index,follow">
 <link id="meta-canonical" rel="canonical" href="https://matteomonzali.com/gallery.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matteo Monzali">
 <meta id="meta-og-title" property="og:title" content="Projects | Matteo Monzali">
-<meta id="meta-og-description" property="og:description" content="Selected photography projects by Matteo Monzali.">
+<meta id="meta-og-description" property="og:description" content="Photographic project galleries by Matteo Monzali, spanning science, environmental work and visual archives.">
 <meta id="meta-og-url" property="og:url" content="https://matteomonzali.com/gallery.html">
 <meta id="meta-og-image" property="og:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta id="meta-twitter-title" name="twitter:title" content="Projects | Matteo Monzali">
-<meta id="meta-twitter-description" name="twitter:description" content="Selected photography projects by Matteo Monzali.">
+<meta id="meta-twitter-description" name="twitter:description" content="Photographic project galleries by Matteo Monzali, spanning science, environmental work and visual archives.">
 <meta id="meta-twitter-image" name="twitter:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <link rel="icon" type="image/png" href="images/Res/website-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -28,10 +28,10 @@
   <div class="project-frame">
 
     <div class="project-header">
-      <a class="gallery-nav-link gallery-nav-link--left" href="humannature/" data-site-label="personal" data-site-label-prefix="←&nbsp;"></a>
+      <a class="gallery-nav-link gallery-nav-link--left" href="./" data-site-label="personal" data-site-label-prefix="←&nbsp;"></a>
       <div class="project-title-group" id="projectTitleGroup">
         <span class="project-title-adjacent project-title-adjacent--prev" id="projectTitlePrev"></span>
-        <span class="gallery-nav-link project-title" id="projectTitle"></span>
+        <h1 class="gallery-nav-link project-title" id="projectTitle"></h1>
         <span class="project-title-adjacent project-title-adjacent--next" id="projectTitleNext"></span>
       </div>
       <div class="gallery-nav-combo gallery-nav-link--right">
@@ -51,7 +51,7 @@
 
     const CATALOG = {
       personal: {
-        indexPage: 'humannature/',
+        indexPage: './',
         indexLabel: SITE_LABELS.personal,
         projects: {
           mare: {
@@ -110,20 +110,25 @@
           infn: {
             pageTitle: 'INFN Firenze',
             altLabel: 'INFN Firenze',
+            altContext: 'Photograph from the INFN Firenze nuclear physics laboratories',
             folder: 'INFN Firenze',
             introTextFile: 'IntroINFN.txt',
             introTextPath: 'Intro/IntroINFN.txt',
             introLabel: 'INFN Firenze',
+            locationCreated: 'Florence, Italy',
             prefix: 'INFN',
             count: 14
           },
           cern: {
             pageTitle: 'CERN',
             altLabel: 'CERN',
+            altContext: "Photograph inside CERN's particle physics laboratory in Geneva",
             folder: 'CERN',
             introTextFile: 'IntroCERN.txt',
             introTextPath: 'Intro/IntroCERN.txt',
             introLabel: 'CERN',
+            locationCreated: 'Geneva, Switzerland',
+            temporalCoverage: 'May 2025',
             prefix: 'CERN_',
             zeroPad: 2,
             count: 14
@@ -131,11 +136,14 @@
           'infn-legnaro': {
             pageTitle: 'INFN Legnaro',
             altLabel: 'INFN Legnaro',
+            altContext: 'Photograph from the INFN Legnaro particle accelerator laboratories',
             folder: 'INFN Legnaro',
             basePath: 'images/Science/INFN Legnaro',
             introTextFile: 'IntroINFN_Legnaro.txt',
             introTextPath: 'Intro/IntroINFN_Legnaro.txt',
             introLabel: 'INFN Legnaro',
+            locationCreated: 'Legnaro, Italy',
+            temporalCoverage: '2025',
             prefix: 'INFN_Legnaro_',
             zeroPad: 2,
             count: 22
@@ -143,42 +151,51 @@
           pasturs: {
             pageTitle: 'PASTURS',
             altLabel: 'PASTURS',
+            altContext: 'Photograph from the PASTURS shepherding project in Foreste Casentinesi National Park',
             folder: 'PASTURS',
             introTextFile: 'IntroPASTURS.txt',
             introTextPath: 'Intro/IntroPASTURS.txt',
             introLabel: 'PASTURS PROJECT',
+            locationCreated: 'Foreste Casentinesi National Park, Italy',
+            contributor: 'Foreste Casentinesi National Park',
             prefix: 'PASTURS',
             count: 13
           },
           virgo: {
             pageTitle: 'EGO VIRGO',
             altLabel: 'EGO VIRGO',
+            altContext: 'Photograph inside the Virgo gravitational-wave detector near Pisa',
             folder: 'EGO VIRGO',
             introTextFile: 'IntroVIRGO.txt',
             introTextPath: 'Intro/IntroVIRGO.txt',
             introLabel: 'EGO VIRGO',
+            locationCreated: 'Cascina, near Pisa, Italy',
             prefix: 'Virgo',
             count: 13
           },
           opd: {
             pageTitle: 'OPD',
             altLabel: 'Opificio delle Pietre Dure',
+            altContext: 'Photograph from the Opificio delle Pietre Dure restoration project in Florence',
             folder: 'Opificio delle Pietre Dure',
             introTextFile: 'IntroOPD.txt',
             introTextPath: 'Intro/IntroOPD.txt',
             introLabel: 'Opificio delle Pietre Dure',
+            locationCreated: 'Florence, Italy',
             prefix: 'OPD_',
             zeroPad: 2,
             count: 24
           },
           lupo: {
-            pageTitle: 'The wolf',
-            altLabel: 'The wolf',
+            pageTitle: 'The Wolf',
+            altLabel: 'The Wolf',
+            altContext: 'Photograph from an ongoing project on wolves in Casentino',
             folder: 'The Wolf',
             basePath: 'images/Science/The Wolf',
             introTextFile: 'IntroLupo.txt',
             introTextPath: 'Intro/IntroLupo.txt',
-            introLabel: 'The wolf',
+            introLabel: 'The Wolf',
+            locationCreated: 'Foreste Casentinesi National Park, Casentino, Italy',
             files: [
               'Lupo_01.jpg',
               'Lupo_02.jpg',
@@ -216,6 +233,7 @@
           'take-me-out': {
             pageTitle: 'Take me out',
             altLabel: 'Take me out',
+            altContext: 'Photograph from the Take me out nocturnal wildlife project',
             basePath: 'images/habitare/TakeMeOut',
             introTextPath: 'Intro/IntroTakeMeOut.txt',
             introLabel: 'Take me out',
@@ -235,9 +253,11 @@
           'uomo-selvatico': {
             pageTitle: 'L\'è un òmen saivâdegh',
             altLabel: 'L\'è un òmen saivâdegh',
+            altContext: 'Photograph from a project on the Uomo Selvatico in Lizzano in Belvedere',
             basePath: 'images/habitare/UomoSelvatico',
             introTextPath: 'Intro/IntroUomoSelvatico.txt',
             introLabel: 'L\'è un òmen saivâdegh',
+            locationCreated: 'Lizzano in Belvedere, Tuscan-Emilian Apennines, Italy',
             prefix: 'UomoSelvatico_',
             zeroPad: 2,
             count: 25
@@ -245,9 +265,11 @@
           'between-the-water-and-us': {
             pageTitle: 'Between the Water and Us',
             altLabel: 'Between the Water and Us',
+            altContext: 'Photograph of the Arno riverbank in Florence',
             basePath: 'images/habitare/Between the Water and Us',
             introTextPath: 'Intro/IntroBetweenTheWaterAndUs.txt',
             introLabel: 'Between the Water and Us',
+            locationCreated: 'Arno riverbank, Florence, Italy',
             prefix: 'Arno_',
             zeroPad: 2,
             count: 25
@@ -261,6 +283,7 @@
           stars: {
             pageTitle: 'Stars',
             altLabel: 'Stars',
+            altContext: 'Reconstructed archival image from the fictional Stars project',
             folder: 'Stars',
             basePath: 'images/AI/Stars',
             introTextFile: 'IntroStars.txt',
@@ -293,6 +316,7 @@
           arctic: {
             pageTitle: 'Arctic',
             altLabel: 'Arctic',
+            altContext: 'Reconstructed archival image from the fictional Arctic expedition project',
             folder: 'Arctic',
             basePath: 'images/AI/Arctic',
             introTextFile: 'IntroArctic.txt',
@@ -355,14 +379,23 @@
       if (el) el.setAttribute('href', value);
     }
 
-    function updateSeoMeta(p) {
+    function updateSeoMeta(p, introText) {
       const title = p.pageTitle + ' | Matteo Monzali';
       const sectionDescriptions = {
         personal: 'Personal documentary and environmental photography by Matteo Monzali.',
-        work: 'Commissioned science and documentary photography by Matteo Monzali.',
+        work: 'Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.',
         research: 'Research-driven and experimental visual projects by Matteo Monzali.'
       };
-      const description = p.pageTitle + ' - ' + (sectionDescriptions[section] || 'Photography project by Matteo Monzali.');
+      const sourceDescription = typeof introText === 'string'
+        ? introText.replace(/\s+/g, ' ').trim()
+        : '';
+      const fallbackDescription = p.pageTitle + ' - ' + (sectionDescriptions[section] || 'Photography project by Matteo Monzali.');
+      let description = sourceDescription || fallbackDescription;
+      if (description.length > 160) {
+        const excerpt = description.slice(0, 157);
+        const lastSpace = excerpt.lastIndexOf(' ');
+        description = (lastSpace > 0 ? excerpt.slice(0, lastSpace) : excerpt) + '…';
+      }
       const preview = resolveCandidates(p)[0];
       const fallbackUrl = absoluteUrl(window.location.pathname.replace(/^\//, ''));
       const pageUrl = window.location.hash ? fallbackUrl + window.location.hash : fallbackUrl;
@@ -377,6 +410,49 @@
       setMeta('meta-twitter-title', title);
       setMeta('meta-twitter-description', description);
       setMeta('meta-twitter-image', previewUrl);
+      updateProjectStructuredData(p, sourceDescription, pageUrl, previewUrl);
+    }
+
+    function updateProjectStructuredData(p, description, pageUrl, previewUrl) {
+      const existingSchema = document.getElementById('project-structured-data');
+      if (!description) {
+        if (existingSchema) existingSchema.remove();
+        return;
+      }
+
+      const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        '@id': pageUrl,
+        name: p.pageTitle,
+        description: description,
+        url: pageUrl,
+        creator: { '@id': 'https://matteomonzali.com/bio/#person' }
+      };
+      if (resolveCandidates(p).length > 0) {
+        schema.image = {
+          '@type': 'ImageObject',
+          contentUrl: previewUrl
+        };
+      }
+      if (p.locationCreated) {
+        schema.locationCreated = {
+          '@type': 'Place',
+          name: p.locationCreated
+        };
+      }
+      if (p.temporalCoverage) schema.temporalCoverage = p.temporalCoverage;
+      if (p.contributor) {
+        schema.contributor = {
+          '@type': 'Organization',
+          name: p.contributor
+        };
+      }
+      const script = existingSchema || document.createElement('script');
+      script.id = 'project-structured-data';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(schema);
+      if (!existingSchema) document.head.appendChild(script);
     }
 
     updateSeoMeta(project);
@@ -414,7 +490,7 @@
         return p.files.map(function(name, idx) {
           return {
             src: imageBasePath + '/' + name,
-            alt: p.altLabel + ' ' + (idx + 1)
+            alt: (p.altContext || p.altLabel + ' project') + ', photograph ' + (idx + 1)
           };
         });
       }
@@ -429,22 +505,20 @@
           : String(n);
         return {
           src: imageBasePath + '/' + p.prefix + formattedIndex + '.jpg',
-          alt: p.altLabel + ' ' + n
+          alt: (p.altContext || p.altLabel + ' project') + ', photograph ' + n
         };
       });
     }
 
     function checkImageExists(candidate) {
-      return new Promise(function(resolve) {
-        const probe = new Image();
-        probe.onload = function() {
-          resolve(candidate);
-        };
-        probe.onerror = function() {
-          resolve(null);
-        };
-        probe.src = candidate.src;
-      });
+      return fetch(candidate.src, { method: 'HEAD' })
+        .then(function(response) {
+          return response.ok ? candidate : null;
+        })
+        .catch(function(error) {
+          console.warn('Unable to check gallery image:', candidate.src, error);
+          return null;
+        });
     }
 
     function resolveIntroText(p, imageBasePath) {
@@ -539,6 +613,7 @@
         const validImages = existing.filter(function(item) { return item !== null; });
         const introSlideMarkup = renderIntroSlide(p.introLabel, resolvedIntroText);
         const hasIntro = introSlideMarkup !== '';
+        updateSeoMeta(p, resolvedIntroText);
 
         if (validImages.length === 0 && !hasIntro) {
           slideshowEl.innerHTML = '<div class="slide active"><p>No images found.</p></div>';
@@ -552,7 +627,7 @@
         validImages.forEach(function(image, idx) {
           const isActive = !hasIntro && idx === 0 ? ' active' : '';
           fragments.push(
-            '<div class="slide' + isActive + '"><img src="' + image.src + '" alt="' + image.alt + '"></div>'
+            '<div class="slide' + isActive + '"><img data-src="' + image.src + '" alt="' + escapeHtml(image.alt) + '" loading="lazy" decoding="async"></div>'
           );
         });
 
@@ -722,6 +797,22 @@
       loadProject(requestedSlug, 'start');
     });
 
+    function loadSlideImage(slide) {
+      const image = slide && slide.querySelector('img[data-src]');
+      if (!image) return;
+      image.src = image.dataset.src;
+      image.removeAttribute('data-src');
+    }
+
+    function prepareNearbySlideImages() {
+      if (slides.length === 0) return;
+      loadSlideImage(slides[index]);
+      if (slides.length > 1) {
+        loadSlideImage(slides[(index + 1) % slides.length]);
+        loadSlideImage(slides[(index - 1 + slides.length) % slides.length]);
+      }
+    }
+
     function goTo(n) {
       if (slides.length === 0) return;
       const crossingForward = n >= slides.length;
@@ -733,6 +824,7 @@
       slides[index].classList.remove('active');
       index = (n + slides.length) % slides.length;
       slides[index].classList.add('active');
+      prepareNearbySlideImages();
       updateCursorCounterText();
       if (cursorCounterEl && cursorCounterEl.classList.contains('is-visible')) {
         scheduleContrastUpdate(lastPointerX, lastPointerY);
@@ -920,6 +1012,7 @@
         slides.forEach(function(slideEl) { slideEl.classList.remove('active'); });
         index = entryEdge === 'end' ? slides.length - 1 : 0;
         slides[index].classList.add('active');
+        prepareNearbySlideImages();
         updateCursorCounterText();
         attachNavZoneListeners();
       });

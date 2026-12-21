@@ -240,6 +240,18 @@ body.fade-out {
 
 /* ─── GALLERY PAGES ─── */
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .gallery-frame {
   min-height: 100dvh;
   margin: 0;
@@ -1307,6 +1319,7 @@ body.fade-out {
 }
 
 .project-title {
+  margin: 0;
   justify-self: center;
   text-align: center;
   white-space: nowrap;

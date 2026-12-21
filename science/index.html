@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-site-title="work" data-site-title-suffix=" | Matteo Monzali"></title>
-<meta name="description" content="Commissioned science and documentary photography by Matteo Monzali, from CERN and INFN to environmental field projects.">
+<title>Science | Matteo Monzali</title>
+<meta name="description" content="Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://matteomonzali.com/science/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matteo Monzali">
 <meta property="og:title" content="Science | Matteo Monzali">
-<meta property="og:description" content="Commissioned science and documentary photography by Matteo Monzali, from CERN and INFN to environmental field projects.">
+<meta property="og:description" content="Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.">
 <meta property="og:url" content="https://matteomonzali.com/science/">
 <meta property="og:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Science | Matteo Monzali">
-<meta name="twitter:description" content="Commissioned science and documentary photography by Matteo Monzali, from CERN and INFN to environmental field projects.">
+<meta name="twitter:description" content="Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.">
 <meta name="twitter:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <link rel="icon" type="image/png" href="../images/Res/website-icon.png">
 <link rel="stylesheet" href="../style.css">
@@ -37,7 +37,10 @@
     </div>
 
     <main class="text-index-content" aria-label="Science introduction">
-      <div class="science-text-card-copy"></div>
+      <div class="science-text-card-copy">
+        <span class="science-text-card-subtitle">After my academic career, I have retained a passion for science and research, that I want to communicate through stories and images.</span>
+        <span class="science-text-card-text">The works I love to follow are about the relationship between nature and us, could it be inside a laboratory, out in the field, or inside a large structure such as CERN.<br><br>Whether I'm in particle physics and accelerator laboratories or amongst the trees of a national park, looking for wolves, my aim is to show the work of researchers and the issues they study from a visual perspective.<br><br>I believe photography is an essential tool for science communication, reaching the audience where maybe data alone cannot.</span>
+      </div>
       <button class="science-projects-cta" type="button" data-open-site-sidebar aria-controls="siteSidebar" aria-expanded="false">
         Explore projects <span aria-hidden="true">→</span>
       </button>
@@ -45,44 +48,7 @@
   </div>
 
   <script>
-    function renderStructuredTextCard(element, rawText) {
-      if (!element || typeof rawText !== 'string') return;
-
-      const normalized = rawText.replace(/\r\n/g, '\n').trim();
-      if (!normalized) return;
-
-      const paragraphs = normalized
-        .split(/\n\s*\n/)
-        .map(function(paragraph) {
-          return paragraph.replace(/\s+/g, ' ').trim();
-        })
-        .filter(function(paragraph) {
-          return paragraph.length > 0;
-        });
-
-      if (paragraphs.length === 0) return;
-
-      const subtitle = paragraphs.length > 1 ? '<span class="science-text-card-subtitle">' + paragraphs[0].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span>' : '';
-      const body = '<span class="science-text-card-text">' + (paragraphs.length > 1 ? paragraphs.slice(1).join('\n\n') : paragraphs[0]).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n\n/g, '<br><br>') + '</span>';
-      element.innerHTML = subtitle + body;
-    }
-
     document.addEventListener('DOMContentLoaded', function() {
-      const workNoteEl = document.querySelector('.science-text-card-copy');
-      if (workNoteEl) {
-        fetch('../Intro/IntroWorkNote.txt', { cache: 'no-store' })
-          .then(function(response) {
-            if (!response.ok) return null;
-            return response.text();
-          })
-          .then(function(content) {
-            renderStructuredTextCard(workNoteEl, content || '');
-          })
-          .catch(function() {
-            // Keep fallback text already present in the markup.
-          });
-      }
-
       document.addEventListener('keydown', function(e) {
         if (e.key !== 'Escape') return;
         e.preventDefault();

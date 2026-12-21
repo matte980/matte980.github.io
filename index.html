@@ -3,31 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-site-title="brand" data-site-title-prefix=""></title>
-<meta name="description" content="Matteo Monzali photographer: personal and commissioned projects between nature, science and visual storytelling.">
+<title>Matteo Monzali | Photographer and Visual Artist</title>
+<meta name="description" content="Matteo Monzali is an independent photographer and visual artist based in Florence, Italy, exploring the relationship between people and the natural environment.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://matteomonzali.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matteo Monzali">
-<meta property="og:title" content="Matteo Monzali">
-<meta property="og:description" content="Matteo Monzali photographer: personal and commissioned projects between nature, science and visual storytelling.">
+<meta property="og:title" content="Matteo Monzali | Photographer and Visual Artist">
+<meta property="og:description" content="Matteo Monzali is an independent photographer and visual artist based in Florence, Italy, exploring the relationship between people and the natural environment.">
 <meta property="og:url" content="https://matteomonzali.com/">
 <meta property="og:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matteo Monzali">
-<meta name="twitter:description" content="Matteo Monzali photographer: personal and commissioned projects between nature, science and visual storytelling.">
+<meta name="twitter:title" content="Matteo Monzali | Photographer and Visual Artist">
+<meta name="twitter:description" content="Matteo Monzali is an independent photographer and visual artist based in Florence, Italy, exploring the relationship between people and the natural environment.">
 <meta name="twitter:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <link rel="icon" type="image/png" href="images/Res/website-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="site-data.js"></script>
 <script src="shared-ui.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Matteo Monzali",
+  "url": "https://matteomonzali.com/",
+  "author": {
+    "@id": "https://matteomonzali.com/bio/#person"
+  }
+}
+</script>
 </head>
 <body>
 
   <div class="border-frame">
     <div class="hero-image">
-      <img src="images/Hero/Hero_0.jpg" alt="cover">
+      <img src="images/Hero/Hero_0.jpg" alt="Photograph from the INFN Firenze project" fetchpriority="high" decoding="async">
       <button class="hero-gallery-control hero-gallery-control--previous" type="button" aria-label="Previous image"></button>
       <button class="hero-gallery-control hero-gallery-control--next" type="button" aria-label="Next image"></button>
       <div class="cursor-counter hero-cursor-indicator is-on-image" aria-hidden="true">
@@ -38,6 +49,7 @@
     </div>
 
     <div class="hero-content">
+      <h1 class="visually-hidden">Matteo Monzali — Photographer and Visual Artist</h1>
       <a class="site-name" href="bio/" data-site-label="brand"></a>
       <nav>
         <ul class="nav-links">
@@ -69,6 +81,14 @@
         'work/virgo',
         'work/lupo'
       ];
+      var heroProjectLabels = [
+        'INFN Firenze',
+        'The Wolf',
+        'EGO VIRGO',
+        'The Wolf',
+        'EGO VIRGO',
+        'The Wolf'
+      ];
       var totalHeroImages = heroProjectTargets.length;
       var currentIndex = 0;
       var sideZoneWidth = parseFloat(window.getComputedStyle(heroFrame).getPropertyValue('--hero-gallery-side-width')) / 100 || 0.3;
@@ -76,6 +96,7 @@
       function showRelativeImage(offset) {
         currentIndex = (currentIndex + offset + totalHeroImages) % totalHeroImages;
         heroImg.src = 'images/Hero/Hero_' + currentIndex + '.jpg';
+        heroImg.alt = 'Photograph from the ' + heroProjectLabels[currentIndex] + ' project';
       }
 
       previousButton.addEventListener('click', function() {

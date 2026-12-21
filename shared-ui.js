@@ -125,6 +125,7 @@
       '<a href="/gallery.html#habitare/between-the-water-and-us" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
       '</div>',
       '</div>',
+      '<a href="/foundarchives/" data-sidebar-section="research">Found Archives</a>',
       '<a href="/bio/" data-sidebar-section="bio">Bio</a>',
       '</nav>',
       '<footer class="site-sidebar-footer">',
@@ -166,6 +167,8 @@
       } else if (pathname === '/habitare/') {
         activeSection = 'habitare';
         isSectionIndex = true;
+      } else if (pathname === '/foundarchives/') {
+        activeSection = 'research';
       } else if (pathname === '/gallery.html' && hashParts.length > 1) {
         if (hashParts[0] === 'work') activeSection = 'science';
         if (hashParts[0] === 'habitare') activeSection = 'habitare';
@@ -188,6 +191,11 @@
       sidebar.querySelectorAll('[data-sidebar-section="bio"]').forEach(function(link) {
         link.removeAttribute('aria-current');
         if (activeSection === 'bio') link.setAttribute('aria-current', 'page');
+      });
+
+      sidebar.querySelectorAll('[data-sidebar-section="research"]').forEach(function(link) {
+        link.removeAttribute('aria-current');
+        if (activeSection === 'research') link.setAttribute('aria-current', 'page');
       });
 
       sidebar.querySelectorAll('[data-sidebar-project]').forEach(function(link) {
