@@ -2334,7 +2334,7 @@ html.has-site-sidebar {
 .site-sidebar-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.55rem;
+  gap: 0.3rem 0.55rem;
   margin-top: auto;
   padding-top: 1.75rem;
   color: #77786f;
@@ -2361,11 +2361,13 @@ html.has-site-sidebar {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.15rem;
+  gap: 0.3rem;
 }
 
-.site-sidebar-events {
+.site-sidebar-events,
+.site-sidebar-socials {
   grid-column: 1 / -1;
+  margin-bottom: 0.25rem;
 }
 
 .site-sidebar-contacts a {
