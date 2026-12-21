@@ -87,6 +87,7 @@ body.fade-out {
   border: 0;
   background: transparent;
   cursor: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hero-gallery-control--previous {
