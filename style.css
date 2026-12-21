@@ -1434,6 +1434,7 @@ body.fade-out {
   inset: 0;
   opacity: 0;
   transition: opacity .75s ease;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1441,7 +1442,14 @@ body.fade-out {
 
 .slide.active {
   opacity: 1;
+  z-index: 2;
+}
+
+.slide.is-underlay {
+  opacity: 1;
   z-index: 1;
+  transition: none;
+  pointer-events: none;
 }
 
 .slide img {
@@ -2302,9 +2310,6 @@ html.has-site-sidebar {
   position: relative;
   color: #171816;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
 }
 
 .site-sidebar-nav .site-sidebar-projects a[aria-current="page"]::before {

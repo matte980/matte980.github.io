@@ -899,8 +899,12 @@
         return;
       }
       if (slides.length <= 1) return;
+      const nextIndex = (n + slides.length) % slides.length;
+      if (nextIndex === index) return;
+      slides.forEach(function(slide) { slide.classList.remove('is-underlay'); });
+      slides[index].classList.add('is-underlay');
       slides[index].classList.remove('active');
-      index = (n + slides.length) % slides.length;
+      index = nextIndex;
       slides[index].classList.add('active');
       prepareNearbySlideImages();
       updateCursorCounterText();
