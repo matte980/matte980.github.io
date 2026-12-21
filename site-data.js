@@ -2,7 +2,6 @@ window.SITE_NAV = {
   brand: 'Matteo Monzali',
   personal: 'Human nature',
   work: 'Science',
-  habitat: 'Habitāre',
   habitare: 'Habitāre',
   commercial: 'Commercial',
   research: 'Found Archives'

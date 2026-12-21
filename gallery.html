@@ -207,15 +207,15 @@
           }
         }
       },
-      habitat: {
-        indexPage: 'habitat/',
-        indexLabel: SITE_LABELS.habitat,
+      habitare: {
+        indexPage: 'habitare/',
+        indexLabel: SITE_LABELS.habitare,
         order: ['take-me-out', 'uomo-selvatico', 'between-the-water-and-us'],
         projects: {
           'take-me-out': {
             pageTitle: 'Take me out',
             altLabel: 'Take me out',
-            basePath: 'images/Habitat/TakeMeOut',
+            basePath: 'images/habitat/TakeMeOut',
             introTextPath: 'Intro/IntroTakeMeOut.txt',
             introLabel: 'Take me out',
             files: [
@@ -234,7 +234,7 @@
           'uomo-selvatico': {
             pageTitle: 'L\'è un òmen saivâdegh',
             altLabel: 'L\'è un òmen saivâdegh',
-            basePath: 'images/Habitat/UomoSelvatico',
+            basePath: 'images/habitat/UomoSelvatico',
             introTextPath: 'Intro/IntroUomoSelvatico.txt',
             introLabel: 'L\'è un òmen saivâdegh',
             prefix: 'UomoSelvatico_',
@@ -244,7 +244,7 @@
           'between-the-water-and-us': {
             pageTitle: 'Between the Water and Us',
             altLabel: 'Between the Water and Us',
-            basePath: 'images/Habitat/Between the Water and Us',
+            basePath: 'images/habitat/Between the Water and Us',
             introTextPath: 'Intro/IntroBetweenTheWaterAndUs.txt',
             introLabel: 'Between the Water and Us',
             prefix: 'Arno_',
@@ -306,8 +306,6 @@
         }
       }
     };
-
-    CATALOG.habitare = CATALOG.habitat;
 
     const params = new URLSearchParams(window.location.search);
     const hashRoute = window.location.hash.replace(/^#\/?/, '');

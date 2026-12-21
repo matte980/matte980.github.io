@@ -36,7 +36,7 @@
       <nav>
         <ul class="nav-links">
           <li><a href="science/" data-site-label="work"></a></li>
-          <li><a href="habitat/" data-site-label="habitat"></a></li>
+          <li><a href="habitare/" data-site-label="habitare"></a></li>
           <li class="nav-separator" aria-hidden="true">|</li>
           <li class="nav-events"><a href="Docs/Portfolio_MatteoMonzali.pdf" target="_blank" rel="noopener">Events</a></li>
           <!--<li><a href="ai.html">AI</a></li>-->
@@ -64,6 +64,7 @@
       var nextIndex = 1;
 
       function swapHeroImage() {
+        clickZone.classList.add('is-discovered');
         heroImg.src = 'images/Hero/Hero_' + nextIndex + '.jpg';
         nextIndex = (nextIndex + 1) % totalHeroImages;
       }
