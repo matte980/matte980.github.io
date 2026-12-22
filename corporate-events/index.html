@@ -1,0 +1,48 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate &amp; Events | Matteo Monzali</title>
+<meta name="description" content="Corporate and event photography by Matteo Monzali.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://matteomonzali.com/corporate-events/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matteo Monzali">
+<meta property="og:title" content="Corporate &amp; Events | Matteo Monzali">
+<meta property="og:description" content="Corporate and event photography by Matteo Monzali.">
+<meta property="og:url" content="https://matteomonzali.com/corporate-events/">
+<meta property="og:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corporate &amp; Events | Matteo Monzali">
+<meta name="twitter:description" content="Corporate and event photography by Matteo Monzali.">
+<meta name="twitter:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
+<link rel="icon" type="image/png" href="../images/Res/website-icon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../shared-ui.js"></script>
+</head>
+<body class="corporate-page">
+  <main class="corporate-gallery">
+    <h1>Corporate &amp; Events</h1>
+    <div class="corporate-gallery-images">
+      {% assign has_photographs = false %}
+      {% assign image_extensions = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' %}
+      {% assign files = site.static_files | sort: 'path' %}
+      {% for photo in files %}
+        {% assign extension = photo.extname | downcase %}
+        {% if photo.path contains '/images/Events/' and image_extensions contains extension %}
+          {% assign has_photographs = true %}
+          <img src="{{ photo.path | relative_url | uri_escape | escape }}" alt="Corporate and events photograph" loading="lazy" decoding="async">
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% unless has_photographs %}
+      <p class="corporate-gallery-status">Photographs coming soon.</p>
+    {% endunless %}
+  </main>
+</body>
+</html>

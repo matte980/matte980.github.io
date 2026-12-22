@@ -2405,6 +2405,45 @@ html.has-site-sidebar .border-frame {
   padding: clamp(1.25rem, 3vw, 3rem);
 }
 
+.corporate-page {
+  height: auto;
+}
+
+.corporate-gallery {
+  width: min(100%, 1200px);
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+
+html.has-site-sidebar .corporate-gallery {
+  width: calc(100% - var(--site-sidebar-width));
+  max-width: 1200px;
+  margin-left: var(--site-sidebar-width);
+}
+
+.corporate-gallery h1 {
+  margin-bottom: 2rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.corporate-gallery-images {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.corporate-gallery-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.corporate-gallery-status {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
 html.has-site-sidebar .hero-image {
   inset: clamp(1.25rem, 3vw, 3rem);
 }
@@ -2583,6 +2622,12 @@ html.has-site-sidebar .scroll-hint {
     width: 100vw;
     margin-left: 0;
     padding: 1rem;
+  }
+
+  html.has-site-sidebar .corporate-gallery {
+    width: 100%;
+    margin-left: 0;
+    padding: 5rem 1rem 1rem;
   }
 
   html.has-site-sidebar .hero-image {
