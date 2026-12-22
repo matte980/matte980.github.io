@@ -43,6 +43,10 @@ body.fade-out {
 
 /* ─── LANDING ─── */
 
+.home-page {
+  height: auto;
+}
+
 .border-frame {
   --home-font-weight: 350;
   width: 100vw;
@@ -58,7 +62,6 @@ body.fade-out {
 }
 
 .hero-image {
-  --hero-gallery-side-width: 30%;
   position: absolute;
   inset: 0;
   padding: 0;
@@ -66,46 +69,49 @@ body.fade-out {
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-tap-highlight-color: transparent;
 }
-
 
 .hero-image img {
   width: 100%;
   height: 100%;
   opacity: 0.95;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   filter: brightness(0.75);
 }
 
-.hero-gallery-control {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 1;
-  width: var(--hero-gallery-side-width);
-  border: 0;
-  background: transparent;
-  cursor: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.hero-gallery-control--previous {
-  left: 0;
-}
-
-.hero-gallery-control--next {
-  right: 0;
-}
-
-.hero-gallery-control:focus-visible {
+.hero-image:focus-visible {
   outline: 1px solid rgba(255, 255, 255, 0.8);
   outline-offset: -8px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .hero-image {
-    cursor: none;
+.hero-scroll-hint {
+  position: absolute;
+  bottom: clamp(1.25rem, 3vw, 3rem);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--text-soft);
+  font-size: 1.4rem;
+  text-decoration: none;
+  transform: translateX(-50%);
+}
+
+.hero-scroll-hint span {
+  animation: heroScrollHint 1.8s ease-in-out infinite;
+}
+
+@keyframes heroScrollHint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-hint span {
+    animation: none;
   }
 }
 
@@ -1658,43 +1664,6 @@ body.fade-out {
   opacity: 1;
 }
 
-.cursor-counter.hero-cursor-indicator {
-  display: grid;
-  place-items: center;
-  gap: 0;
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-.hero-cursor-indicator .cursor-arrow {
-  position: absolute;
-  width: auto;
-  margin: 0;
-  transform: scale(0.75);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.hero-cursor-indicator.is-left .cursor-arrow--left,
-.hero-cursor-indicator.is-right .cursor-arrow--right {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.hero-cursor-dot {
-  width: 0.24rem;
-  height: 0.24rem;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.hero-cursor-indicator.is-center .hero-cursor-dot {
-  opacity: 1;
-  transform: scale(1);
-}
-
 .bio-frame {
   --bio-portrait-width: clamp(230px, 30vw, 400px);
   min-height: 100dvh;
@@ -2368,7 +2337,10 @@ html.has-site-sidebar {
 .site-sidebar-events,
 .site-sidebar-socials {
   grid-column: 1 / -1;
-  margin-bottom: 0.25rem;
+}
+
+.site-sidebar-socials {
+  margin-bottom: 1rem;
 }
 
 .site-sidebar-contacts a {
@@ -2400,7 +2372,9 @@ html.has-site-sidebar {
 
 .site-sidebar-events {
   width: fit-content;
+  margin-bottom: 3rem;
   color: inherit;
+  font-size: 0.75rem;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -2433,6 +2407,10 @@ html.has-site-sidebar .border-frame {
 
 html.has-site-sidebar .hero-image {
   inset: clamp(1.25rem, 3vw, 3rem);
+}
+
+html.has-site-sidebar .border-frame--first .hero-image {
+  bottom: calc(clamp(1.25rem, 3vw, 3rem) + 2.75rem);
 }
 
 html.has-site-sidebar .hero-content {
@@ -2495,12 +2473,6 @@ html.has-site-sidebar .not-found-frame {
 
 html.has-site-sidebar .scroll-hint {
   left: calc(var(--site-sidebar-width) + (100vw - var(--site-sidebar-width)) / 2);
-}
-
-@media (hover: none) {
-  .hero-gallery-control {
-    cursor: pointer;
-  }
 }
 
 @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
@@ -2615,6 +2587,14 @@ html.has-site-sidebar .scroll-hint {
 
   html.has-site-sidebar .hero-image {
     inset: 1rem;
+  }
+
+  html.has-site-sidebar .border-frame--first .hero-image {
+    bottom: 3.75rem;
+  }
+
+  .hero-scroll-hint {
+    bottom: 1rem;
   }
 
   .home-page .site-sidebar-toggle {

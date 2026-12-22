@@ -36,17 +36,10 @@
 </head>
 <body class="home-page">
 
-  <div class="border-frame">
-    <div class="hero-image">
+  <div class="border-frame border-frame--first">
+    <a class="hero-image" href="gallery.html#work/infn">
       <img src="images/Hero/Hero_0.jpg" alt="Photograph from the INFN Firenze project" fetchpriority="high" decoding="async">
-      <button class="hero-gallery-control hero-gallery-control--previous" type="button" aria-label="Previous image"></button>
-      <button class="hero-gallery-control hero-gallery-control--next" type="button" aria-label="Next image"></button>
-      <div class="cursor-counter hero-cursor-indicator is-on-image" aria-hidden="true">
-        <span class="cursor-arrow cursor-arrow--left">←</span>
-        <span class="hero-cursor-dot"></span>
-        <span class="cursor-arrow cursor-arrow--right">→</span>
-      </div>
-    </div>
+    </a>
 
     <div class="hero-content">
       <h1 class="visually-hidden">Matteo Monzali — Photographer and Visual Artist</h1>
@@ -56,92 +49,41 @@
           <li><a href="science/" data-site-label="work"></a></li>
           <li><a href="habitare/" data-site-label="habitare"></a></li>
           <li class="nav-separator" aria-hidden="true">|</li>
-          <li class="nav-events"><a href="Docs/Portfolio_MatteoMonzali.pdf" target="_blank" rel="noopener">Events</a></li>
+          <li class="nav-events"><a href="Docs/Portfolio_MatteoMonzali.pdf" target="_blank" rel="noopener">Corporate &amp; Events</a></li>
           <!--<li><a href="ai.html">AI</a></li>-->
         </ul>
       </nav>
     </div>
 
+    <a class="hero-scroll-hint" href="#hero-2" aria-label="Scroll to the next photograph">
+      <span aria-hidden="true">↓</span>
+    </a>
   </div>
 
-  <script>
-    (function() {
-      var heroImg = document.querySelector('.hero-image img');
-      var heroFrame = document.querySelector('.hero-image');
-      var previousButton = document.querySelector('.hero-gallery-control--previous');
-      var nextButton = document.querySelector('.hero-gallery-control--next');
-      var cursorIndicator = document.querySelector('.hero-cursor-indicator');
-      if (!heroImg || !heroFrame || !previousButton || !nextButton || !cursorIndicator) return;
-
-      var heroProjectTargets = [
-        'work/infn',
-        'work/lupo',
-        'work/virgo',
-        'work/lupo',
-        'work/virgo',
-        'work/lupo'
-      ];
-      var heroProjectLabels = [
-        'INFN Firenze',
-        'The Wolf',
-        'EGO VIRGO',
-        'The Wolf',
-        'EGO VIRGO',
-        'The Wolf'
-      ];
-      var totalHeroImages = heroProjectTargets.length;
-      var currentIndex = 0;
-      var sideZoneWidth = parseFloat(window.getComputedStyle(heroFrame).getPropertyValue('--hero-gallery-side-width')) / 100 || 0.3;
-
-      function showRelativeImage(offset) {
-        currentIndex = (currentIndex + offset + totalHeroImages) % totalHeroImages;
-        heroImg.src = 'images/Hero/Hero_' + currentIndex + '.jpg';
-        heroImg.alt = 'Photograph from the ' + heroProjectLabels[currentIndex] + ' project';
-      }
-
-      previousButton.addEventListener('click', function() {
-        showRelativeImage(-1);
-      });
-      nextButton.addEventListener('click', function() {
-        showRelativeImage(1);
-      });
-
-      heroFrame.addEventListener('click', function(event) {
-        var rect = heroFrame.getBoundingClientRect();
-        var relativeX = (event.clientX - rect.left) / rect.width;
-        if (relativeX <= sideZoneWidth || relativeX >= 1 - sideZoneWidth) return;
-
-        window.location.href = 'gallery.html#' + heroProjectTargets[currentIndex];
-      });
-
-      function hideCursorIndicator() {
-        cursorIndicator.classList.remove('is-visible', 'is-left', 'is-center', 'is-right');
-      }
-
-      heroFrame.addEventListener('pointermove', function(event) {
-        if (event.pointerType === 'touch') {
-          hideCursorIndicator();
-          return;
-        }
-
-        var rect = heroFrame.getBoundingClientRect();
-        var relativeX = (event.clientX - rect.left) / rect.width;
-        var direction = relativeX < sideZoneWidth
-          ? 'left'
-          : relativeX > 1 - sideZoneWidth
-            ? 'right'
-            : 'center';
-
-        cursorIndicator.style.left = event.clientX + 'px';
-        cursorIndicator.style.top = event.clientY + 'px';
-        cursorIndicator.classList.toggle('is-left', direction === 'left');
-        cursorIndicator.classList.toggle('is-center', direction === 'center');
-        cursorIndicator.classList.toggle('is-right', direction === 'right');
-        cursorIndicator.classList.add('is-visible');
-      });
-
-      heroFrame.addEventListener('pointerleave', hideCursorIndicator);
-    })();
-  </script>
+  <div class="border-frame" id="hero-2">
+    <a class="hero-image" href="gallery.html#work/lupo">
+      <img src="images/Hero/Hero_1.jpg" alt="Photograph from The Wolf project" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="border-frame">
+    <a class="hero-image" href="gallery.html#work/virgo">
+      <img src="images/Hero/Hero_2.jpg" alt="Photograph from the EGO VIRGO project" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="border-frame">
+    <a class="hero-image" href="gallery.html#work/lupo">
+      <img src="images/Hero/Hero_3.jpg" alt="Photograph from The Wolf project" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="border-frame">
+    <a class="hero-image" href="gallery.html#work/virgo">
+      <img src="images/Hero/Hero_4.jpg" alt="Photograph from the EGO VIRGO project" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="border-frame">
+    <a class="hero-image" href="gallery.html#work/lupo">
+      <img src="images/Hero/Hero_5.jpg" alt="Photograph from The Wolf project" loading="lazy" decoding="async">
+    </a>
+  </div>
 </body>
 </html>
