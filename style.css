@@ -1291,11 +1291,13 @@ body.fade-out {
 }
 
 .project-frame {
+  height: 100dvh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg);
   position: relative;
+  overflow: hidden;
 }
 
 .project-header {
@@ -1437,18 +1439,27 @@ body.fade-out {
   position: relative;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  cursor: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
   background: var(--bg);
 }
 
+.slideshow::-webkit-scrollbar {
+  display: none;
+}
+
 .slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .75s ease;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   background: var(--bg);
   display: flex;
   align-items: center;
@@ -1457,14 +1468,6 @@ body.fade-out {
 
 .slide.active {
   opacity: 1;
-  z-index: 2;
-}
-
-.slide.is-underlay {
-  opacity: 1;
-  z-index: 1;
-  transition: none;
-  pointer-events: none;
 }
 
 .slide img {
@@ -1477,8 +1480,6 @@ body.fade-out {
 }
 
 .slide--intro {
-  position: absolute;
-  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1515,10 +1516,9 @@ body.fade-out {
 .intro-slide-content.is-scrollable {
   max-height: 100%;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: auto;
   scrollbar-width: none;
   pointer-events: auto;
-  cursor: auto;
 }
 
 .intro-slide-content.is-scrollable::-webkit-scrollbar {
@@ -1577,9 +1577,9 @@ body.fade-out {
 
 .intro-slide-arrow {
   position: absolute;
-  top: 50%;
-  right: clamp(1rem, 3vw, 2.5rem);
-  transform: translateY(-50%);
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
   width: 64px;
   height: 64px;
   display: flex;
@@ -1609,10 +1609,9 @@ body.fade-out {
   }
 
   .intro-slide-arrow {
-    top: auto;
-    right: 1.2rem;
     bottom: 1.2rem;
-    transform: none;
+    left: 50%;
+    transform: translateX(-50%);
     width: 54px;
     height: 54px;
   }
@@ -1652,6 +1651,15 @@ body.fade-out {
   display: inline-block;
 }
 
+.cursor-project-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+.cursor-project-label:empty {
+  display: none;
+}
+
 .cursor-arrow {
   display: inline-block;
   width: 1ch;
@@ -1660,15 +1668,15 @@ body.fade-out {
   transition: opacity 0.12s ease;
 }
 
-.cursor-arrow--left {
+.cursor-arrow--up {
   margin-right: 0.18rem;
 }
 
-.cursor-counter.is-left .cursor-arrow--left {
+.cursor-counter.is-up .cursor-arrow--up {
   opacity: 1;
 }
 
-.cursor-counter.is-right .cursor-arrow--right {
+.cursor-counter.is-down .cursor-arrow--down {
   opacity: 1;
 }
 
@@ -1982,27 +1990,6 @@ body.fade-out {
     width: 40px;
     height: 40px;
   }
-}
-
-.nav-zone {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  cursor: none;
-}
-
-.nav-left {
-  left: 0;
-}
-
-.nav-right {
-  right: 0;
 }
 
 .not-found-page {
@@ -2764,7 +2751,101 @@ html.has-site-sidebar .text-index-content .science-text-card-subtitle {
   display: none;
 }
 
+.project-index-list {
+  width: 100%;
+}
+
+.project-index-frame {
+  --home-font-weight: 350;
+}
+
+html.has-site-sidebar .project-index-frame {
+  width: calc(100vw - var(--site-sidebar-width));
+  margin-left: var(--site-sidebar-width);
+}
+
+.project-index-link img {
+  object-fit: contain;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.project-index-link {
+  overflow: hidden;
+  clip-path: inset(var(--project-image-offset-y, 0px) var(--project-image-offset-x, 0px));
+}
+
+.project-index-link:hover img,
+.project-index-link:focus-visible img {
+  transform: scale(1.015);
+  filter: brightness(0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-index-link img {
+    transition: none;
+  }
+
+  .project-index-link:hover img,
+  .project-index-link:focus-visible img {
+    transform: none;
+  }
+}
+
+.project-index-label,
+.project-index-arrow {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--project-image-offset-y, 0px) + clamp(1.25rem, 3vw, 3rem));
+  color: rgba(255, 255, 255, 0.95);
+  font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: var(--home-font-weight);
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7), 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+.project-index-label {
+  left: calc(var(--project-image-offset-x, 0px) + clamp(1.25rem, 3vw, 3rem));
+  max-width: calc(var(--project-image-width, 100%) - 7rem);
+  font-size: 1rem;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
+  transition: letter-spacing 0.3s ease;
+}
+
+.project-index-arrow {
+  right: calc(var(--project-image-offset-x, 0px) + clamp(1.25rem, 3vw, 3rem));
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.project-index-link:hover .project-index-label,
+.project-index-link:focus-visible .project-index-label {
+  letter-spacing: 0.34em;
+}
+
+.project-index-link:hover .project-index-arrow,
+.project-index-link:focus-visible .project-index-arrow {
+  transform: translateX(0.35rem);
+}
+
+.project-index-link:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.8);
+  outline-offset: -8px;
+}
+
 @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  .project-index-label {
+    max-width: calc(var(--project-image-width, 100%) - 5rem);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  .project-index-arrow {
+    font-size: 1.25rem;
+  }
+
   html.has-site-sidebar .text-index-content {
     flex-direction: column;
     align-items: flex-start;
@@ -2826,6 +2907,12 @@ html.has-site-sidebar .text-index-content .science-text-card-subtitle {
 
 .project-swipe-hint {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideshow {
+    scroll-behavior: auto;
+  }
 }
 
 @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {

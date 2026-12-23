@@ -41,8 +41,8 @@
       </div>
     </div>
 
-    <div class="slideshow" id="slideshow"></div>
-    <div class="project-swipe-hint project-swipe-hint--overlay" id="projectSwipeHint" aria-hidden="true">Swipe to explore the project <span>→</span></div>
+    <div class="slideshow" id="slideshow" tabindex="0" role="region" aria-label="Project photographs"></div>
+    <div class="project-swipe-hint project-swipe-hint--overlay" id="projectSwipeHint" aria-hidden="true">Scroll to explore the project <span>↓</span></div>
     <div class="cursor-counter" id="cursorCounter" aria-hidden="true"></div>
 
   </div>
@@ -593,10 +593,10 @@
         + '<p class="intro-slide-label">' + label + '</p>'
         + subtitleMarkup
         + textMarkup
-        + (hasImages ? '<p class="project-swipe-hint project-swipe-hint--inline" aria-hidden="true">Swipe to explore the project <span>→</span></p>' : '')
+        + (hasImages ? '<p class="project-swipe-hint project-swipe-hint--inline" aria-hidden="true">Scroll to explore the project <span>↓</span></p>' : '')
         + '</div>'
         + '<div class="intro-scroll-indicator" aria-hidden="true"><span></span></div>'
-        + '<div class="intro-slide-arrow" aria-hidden="true"><img src="images/Res/Arrow-Forward.svg" alt=""></div>'
+        + '<div class="intro-slide-arrow" aria-hidden="true"><img src="images/Res/Arrow-Downward.svg" alt=""></div>'
         + '</div>';
     }
 
@@ -656,10 +656,7 @@
     }
 
     function buildSlides(p) {
-      const fragments = [
-        '<div class="nav-zone nav-left" id="prevZone" aria-label="Previous picture"></div>',
-        '<div class="nav-zone nav-right" id="nextZone" aria-label="Next picture"></div>'
-      ];
+      const fragments = [];
 
       const imageBasePath = getImageBasePath(p);
       return Promise.all([
@@ -708,7 +705,8 @@
     let index = 0;
     let hasIntroSlide = false;
     let totalImagesCount = 0;
-    let cursorPointsRight = true;
+    let cursorPointsDown = true;
+    let previousSlideScrollTop = 0;
     let lastPointerX = 0;
     let lastPointerY = 0;
     let contrastUpdatePending = false;
@@ -797,12 +795,20 @@
       }
       if (!cursorCounterEl) return;
       const value = getCounterValue(index) + '/' + totalImagesCount;
+      const previousProjectLabel = projectOrder.length > 1 && index === 0 && !cursorPointsDown
+        ? 'PREVIOUS PROJECT'
+        : '';
+      const nextProjectLabel = projectOrder.length > 1 && index === slides.length - 1 && cursorPointsDown
+        ? 'NEXT PROJECT'
+        : '';
       cursorCounterEl.innerHTML = ''
-        + '<span class="cursor-arrow cursor-arrow--left" aria-hidden="true">\u2190</span>'
+        + '<span class="cursor-project-label cursor-project-label--previous">' + previousProjectLabel + '</span>'
+        + '<span class="cursor-arrow cursor-arrow--up" aria-hidden="true">\u2191</span>'
         + '<span class="cursor-counter-value">' + value + '</span>'
-        + '<span class="cursor-arrow cursor-arrow--right" aria-hidden="true">\u2192</span>';
-      cursorCounterEl.classList.toggle('is-right', cursorPointsRight);
-      cursorCounterEl.classList.toggle('is-left', !cursorPointsRight);
+        + '<span class="cursor-arrow cursor-arrow--down" aria-hidden="true">\u2193</span>'
+        + '<span class="cursor-project-label cursor-project-label--next">' + nextProjectLabel + '</span>';
+      cursorCounterEl.classList.toggle('is-down', cursorPointsDown);
+      cursorCounterEl.classList.toggle('is-up', !cursorPointsDown);
     }
 
     function positionCursorCounter(event) {
@@ -811,14 +817,16 @@
       const rect = slideshowEl.getBoundingClientRect();
       const x = event.clientX;
       const y = event.clientY;
-      const isOnRightHalf = x >= (rect.left + rect.width / 2);
-      cursorPointsRight = isOnRightHalf;
+      const isOnBottomHalf = y >= (rect.top + rect.height / 2);
+      cursorPointsDown = isOnBottomHalf;
 
       cursorCounterEl.style.left = x + 'px';
       cursorCounterEl.style.top = y + 'px';
       updateCursorCounterText();
       scheduleContrastUpdate(x, y);
       cursorCounterEl.classList.add('is-visible');
+      cursorCounterEl.classList.toggle('is-down', cursorPointsDown);
+      cursorCounterEl.classList.toggle('is-up', !cursorPointsDown);
     }
 
     const projectOrder = Array.isArray(sectionConfig.order)
@@ -895,11 +903,35 @@
       if (slides.length <= 1) return;
       const nextIndex = (n + slides.length) % slides.length;
       if (nextIndex === index) return;
-      slides.forEach(function(slide) { slide.classList.remove('is-underlay'); });
-      slides[index].classList.add('is-underlay');
-      slides[index].classList.remove('active');
+      loadSlideImage(slides[nextIndex]);
+      slideshowEl.scrollTo({
+        top: slides[nextIndex].offsetTop,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
+
+    function syncSlideIndexWithScroll() {
+      if (slides.length === 0 || slideshowEl.clientHeight === 0) return;
+      const scrollTop = slideshowEl.scrollTop;
+      if (scrollTop !== previousSlideScrollTop) {
+        cursorPointsDown = scrollTop > previousSlideScrollTop;
+        previousSlideScrollTop = scrollTop;
+      }
+      const nextIndex = Math.min(
+        slides.length - 1,
+        Math.max(0, Math.round(scrollTop / slideshowEl.clientHeight))
+      );
+      if (nextIndex === index) {
+        if (cursorCounterEl && cursorCounterEl.classList.contains('is-visible')) {
+          updateCursorCounterText();
+        }
+        return;
+      }
+
       index = nextIndex;
-      slides[index].classList.add('active');
+      slides.forEach(function(slide, slideIndex) {
+        slide.classList.toggle('active', slideIndex === index);
+      });
       prepareNearbySlideImages();
       updateCursorCounterText();
       if (cursorCounterEl && cursorCounterEl.classList.contains('is-visible')) {
@@ -907,23 +939,18 @@
       }
     }
 
+    slideshowEl.addEventListener('scroll', syncSlideIndexWithScroll, { passive: true });
+
     function goBackToSection() {
       window.navigateWithFade(sectionConfig.indexPage);
     }
 
-    let suppressClickUntil = 0;
-
     slideshowEl.addEventListener('click', function(e) {
       if (e.target.closest('.intro-slide-content.is-scrollable')) return;
-      if (Date.now() < suppressClickUntil) {
-        e.preventDefault();
-        return;
-      }
-
       if (slides.length <= 1) return;
       const rect = this.getBoundingClientRect();
-      const half = rect.left + rect.width / 2;
-      if (e.clientX > half) goTo(index + 1);
+      const half = rect.top + rect.height / 2;
+      if (e.clientY > half) goTo(index + 1);
       else goTo(index - 1);
     });
 
@@ -945,102 +972,20 @@
     });
 
     document.addEventListener('keydown', function(e) {
-      if (slides.length > 1 && e.key === 'ArrowRight') goTo(index + 1);
-      if (slides.length > 1 && e.key === 'ArrowLeft') goTo(index - 1);
+      if (e.target.closest && e.target.closest('.intro-slide-content.is-scrollable')) return;
+      if (slides.length > 1 && (e.key === 'ArrowDown' || e.key === 'PageDown')) {
+        e.preventDefault();
+        goTo(index + 1);
+      }
+      if (slides.length > 1 && (e.key === 'ArrowUp' || e.key === 'PageUp')) {
+        e.preventDefault();
+        goTo(index - 1);
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         goBackToSection();
       }
     });
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchLastX = 0;
-    let touchLastY = 0;
-    let touchStartAt = 0;
-    let isTouchTracking = false;
-
-    const SWIPE_MIN_X = 42;
-    const SWIPE_MAX_Y = 70;
-    const SWIPE_AXIS_RATIO = 1.25;
-    const SWIPE_MAX_MS = 700;
-
-    slideshowEl.addEventListener('wheel', function(e) {
-      if (e.target.closest('.intro-slide-content.is-scrollable')
-          && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
-      if (!e.ctrlKey) e.preventDefault();
-    }, { passive: false });
-
-    slideshowEl.addEventListener('touchstart', function(e) {
-      if (slides.length <= 1) return;
-      if (!e.touches || e.touches.length !== 1) return;
-
-      const touch = e.touches[0];
-      touchStartX = touch.clientX;
-      touchStartY = touch.clientY;
-      touchLastX = touch.clientX;
-      touchLastY = touch.clientY;
-      touchStartAt = Date.now();
-      isTouchTracking = true;
-    }, { passive: true });
-
-    slideshowEl.addEventListener('touchmove', function(e) {
-      if (!isTouchTracking) return;
-      if (!e.touches || e.touches.length !== 1) return;
-
-      touchLastX = e.touches[0].clientX;
-      touchLastY = e.touches[0].clientY;
-    }, { passive: true });
-
-    slideshowEl.addEventListener('touchend', function(e) {
-      if (!isTouchTracking) return;
-      isTouchTracking = false;
-
-      const endedTouch = e.changedTouches && e.changedTouches[0];
-      const endX = endedTouch ? endedTouch.clientX : touchLastX;
-      const endY = endedTouch ? endedTouch.clientY : touchLastY;
-      const dx = endX - touchStartX;
-      const dy = endY - touchStartY;
-      const absX = Math.abs(dx);
-      const absY = Math.abs(dy);
-      const elapsed = Date.now() - touchStartAt;
-
-      const isHorizontalSwipe = elapsed <= SWIPE_MAX_MS
-        && absX >= SWIPE_MIN_X
-        && absY <= SWIPE_MAX_Y
-        && absX > absY * SWIPE_AXIS_RATIO;
-
-      if (!isHorizontalSwipe) return;
-
-      if (dx < 0) goTo(index + 1);
-      else goTo(index - 1);
-
-      suppressClickUntil = Date.now() + 450;
-      e.preventDefault();
-    }, { passive: false });
-
-    slideshowEl.addEventListener('touchcancel', function() {
-      isTouchTracking = false;
-    });
-
-    function attachNavZoneListeners() {
-      const prevZone = document.getElementById('prevZone');
-      const nextZone = document.getElementById('nextZone');
-
-      if (prevZone) {
-        prevZone.addEventListener('click', function(e) {
-          e.stopPropagation();
-          goTo(index - 1);
-        });
-      }
-
-      if (nextZone) {
-        nextZone.addEventListener('click', function(e) {
-          e.stopPropagation();
-          goTo(index + 1);
-        });
-      }
-    }
 
     function loadProject(newSlug, entryEdge) {
       slug = newSlug;
@@ -1069,9 +1014,10 @@
         slides.forEach(function(slideEl) { slideEl.classList.remove('active'); });
         index = entryEdge === 'end' ? slides.length - 1 : 0;
         slides[index].classList.add('active');
+        slideshowEl.scrollTop = slides[index].offsetTop;
+        previousSlideScrollTop = slideshowEl.scrollTop;
         prepareNearbySlideImages();
         updateCursorCounterText();
-        attachNavZoneListeners();
       });
     }
 

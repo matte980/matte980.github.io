@@ -52,7 +52,7 @@
   }
 
   function getScrollableElement() {
-    const candidates = document.querySelectorAll('.work-frame, .gallery-frame, .bio-shell');
+    const candidates = document.querySelectorAll('.slideshow, .work-frame, .gallery-frame, .bio-shell');
     for (let i = 0; i < candidates.length; i += 1) {
       const el = candidates[i];
       const style = window.getComputedStyle(el);
@@ -151,6 +151,42 @@
 
     frame.addEventListener('scroll', updateScrollHint, { passive: true });
     updateScrollHint();
+  }
+
+  function setupProjectIndexCards() {
+    const cards = Array.from(document.querySelectorAll('.project-index-link'));
+    if (!cards.length) return;
+
+    function updateCardImageBounds(card) {
+      const image = card.querySelector('img');
+      if (!image || !image.naturalWidth || !image.naturalHeight) return;
+
+      const width = card.clientWidth;
+      const height = card.clientHeight;
+      if (!width || !height) return;
+
+      const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+      const imageWidth = image.naturalWidth * scale;
+      const imageHeight = image.naturalHeight * scale;
+      card.style.setProperty('--project-image-offset-x', (width - imageWidth) / 2 + 'px');
+      card.style.setProperty('--project-image-offset-y', (height - imageHeight) / 2 + 'px');
+      card.style.setProperty('--project-image-width', imageWidth + 'px');
+    }
+
+    function updateAllCardImageBounds() {
+      cards.forEach(updateCardImageBounds);
+    }
+
+    cards.forEach(function(card) {
+      const image = card.querySelector('img');
+      if (!image) return;
+      image.addEventListener('load', function() {
+        updateCardImageBounds(card);
+      });
+      if (image.complete) updateCardImageBounds(card);
+    });
+
+    window.addEventListener('resize', updateAllCardImageBounds);
   }
 
   function setupSiteSidebar() {
@@ -365,12 +401,14 @@
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
     document.addEventListener('DOMContentLoaded', setupScrollHint);
     document.addEventListener('DOMContentLoaded', setupTextIndexScroll);
+    document.addEventListener('DOMContentLoaded', setupProjectIndexCards);
     document.addEventListener('DOMContentLoaded', restoreScrollState);
   } else {
     setupSiteSidebar();
     setupFadeNavigation();
     setupScrollHint();
     setupTextIndexScroll();
+    setupProjectIndexCards();
     restoreScrollState();
   }
 
