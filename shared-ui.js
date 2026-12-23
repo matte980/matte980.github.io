@@ -224,7 +224,7 @@
       '<a href="/bio/" data-sidebar-section="bio">Bio</a>',
       '</nav>',
       '<footer class="site-sidebar-footer">',
-      '<a class="site-sidebar-events" href="/corporate-events/">Corporate &amp; Events</a>',
+      '<a class="site-sidebar-events" href="/Docs/Portfolio_MatteoMonzali.pdf">Corporate &amp; Events</a>',
       '<div class="bio-socials site-sidebar-socials">',
       '<a class="bio-social-link" href="https://www.instagram.com/matte.monza/" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="/images/Res/Instagram.png" alt=""></a>',
       '<a class="bio-social-link" href="https://www.linkedin.com/in/matteo-monzali/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/images/Res/Linkedin.svg" alt=""></a>',
