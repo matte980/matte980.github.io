@@ -210,12 +210,28 @@
     toggle.setAttribute('aria-label', 'Open navigation');
     toggle.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
 
+    const mobileHeader = document.createElement('header');
+    mobileHeader.className = 'site-mobile-header';
+
+    const mobileBrand = document.createElement('a');
+    mobileBrand.className = 'site-mobile-brand';
+    mobileBrand.href = '/';
+    const mobileBrandParts = window.SITE_NAV.brand.split(' ');
+    const mobileBrandFirst = document.createElement('span');
+    mobileBrandFirst.className = 'site-mobile-brand-first';
+    mobileBrandFirst.textContent = mobileBrandParts.shift();
+    const mobileBrandLast = document.createElement('span');
+    mobileBrandLast.className = 'site-mobile-brand-last';
+    mobileBrandLast.textContent = mobileBrandParts.join(' ');
+    mobileBrand.append(mobileBrandFirst, document.createTextNode(' '), mobileBrandLast);
+    mobileHeader.append(mobileBrand, toggle);
+
     const backdrop = document.createElement('button');
     backdrop.className = 'site-sidebar-backdrop';
     backdrop.type = 'button';
     backdrop.setAttribute('aria-label', 'Close navigation');
 
-    document.body.prepend(backdrop, sidebar, toggle);
+    document.body.prepend(backdrop, sidebar, mobileHeader);
 
     function updateSidebarSelection() {
       const pathname = window.location.pathname.replace(/\/+$/, '/') || '/';
