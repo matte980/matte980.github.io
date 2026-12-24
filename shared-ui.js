@@ -1,5 +1,4 @@
 (function() {
-  const SCROLL_STATE_PREFIX = 'scroll-state:';
   const OPEN_MENU_KEY = 'open-sidebar-on-page:';
   const MOBILE_QUERY = '(max-width: 700px), (max-height: 500px) and (pointer: coarse)';
   const root = document.documentElement;
@@ -70,47 +69,7 @@
     return document.scrollingElement || document.documentElement;
   }
 
-  function getScrollStorageKey() {
-    return SCROLL_STATE_PREFIX + window.location.pathname;
-  }
-
-  function saveScrollState() {
-    const target = getScrollableElement();
-    if (!target) return;
-    sessionStorage.setItem(getScrollStorageKey(), JSON.stringify({
-      top: target.scrollTop || 0,
-      root: target === document.body ? 'body' : target === document.documentElement ? 'html' : null
-    }));
-  }
-
-  function restoreScrollState() {
-    const rawValue = sessionStorage.getItem(getScrollStorageKey());
-    if (rawValue === null) return;
-
-    sessionStorage.removeItem(getScrollStorageKey());
-    let savedState;
-    try {
-      savedState = JSON.parse(rawValue);
-    } catch (error) {
-      console.error('Unable to restore scroll position:', error);
-      return;
-    }
-    const savedTop = typeof savedState === 'number' ? savedState : savedState && savedState.top;
-    if (!Number.isFinite(savedTop) || savedTop <= 0) return;
-
-    const target = savedState.root === 'body' ? document.body
-      : savedState.root === 'html' ? document.documentElement
-      : getScrollableElement();
-    if (!target) return;
-
-    target.scrollTop = savedTop;
-    requestAnimationFrame(function() {
-      target.scrollTop = savedTop;
-    });
-  }
-
   function navigateWithFade(targetUrl) {
-    saveScrollState();
     document.body.classList.add('fade-out');
     setTimeout(function() {
       const target = new URL(targetUrl, window.location.href);
@@ -429,14 +388,12 @@
     document.addEventListener('DOMContentLoaded', setupScrollHint);
     document.addEventListener('DOMContentLoaded', setupTextIndexScroll);
     document.addEventListener('DOMContentLoaded', setupProjectImageBounds);
-    document.addEventListener('DOMContentLoaded', restoreScrollState);
   } else {
     setupSiteSidebar();
     setupFadeNavigation();
     setupScrollHint();
     setupTextIndexScroll();
     setupProjectImageBounds();
-    restoreScrollState();
   }
 
   window.navigateWithFade = navigateWithFade;
