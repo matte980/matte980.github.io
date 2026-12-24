@@ -172,8 +172,8 @@
     updateScrollHint();
   }
 
-  function setupProjectIndexCards() {
-    const cards = Array.from(document.querySelectorAll('.project-index-link'));
+  function setupProjectImageBounds() {
+    const cards = Array.from(document.querySelectorAll('.project-index-link, .home-page .hero-image'));
     if (!cards.length) return;
 
     function updateCardImageBounds(card) {
@@ -428,14 +428,14 @@
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
     document.addEventListener('DOMContentLoaded', setupScrollHint);
     document.addEventListener('DOMContentLoaded', setupTextIndexScroll);
-    document.addEventListener('DOMContentLoaded', setupProjectIndexCards);
+    document.addEventListener('DOMContentLoaded', setupProjectImageBounds);
     document.addEventListener('DOMContentLoaded', restoreScrollState);
   } else {
     setupSiteSidebar();
     setupFadeNavigation();
     setupScrollHint();
     setupTextIndexScroll();
-    setupProjectIndexCards();
+    setupProjectImageBounds();
     restoreScrollState();
   }
 
