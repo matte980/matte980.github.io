@@ -1,5 +1,6 @@
 (function() {
   const SCROLL_STATE_PREFIX = 'scroll-state:';
+  const OPEN_MENU_KEY = 'open-sidebar-on-page:';
   const MOBILE_QUERY = '(max-width: 700px), (max-height: 500px) and (pointer: coarse)';
   const root = document.documentElement;
   root.classList.add('has-site-sidebar');
@@ -60,6 +61,12 @@
         && el.scrollHeight > el.clientHeight + 1;
       if (canScroll) return el;
     }
+    const bodyStyle = window.getComputedStyle(document.body);
+    if (document.body.scrollTop > 0
+        || ((bodyStyle.overflowY === 'auto' || bodyStyle.overflowY === 'scroll')
+          && document.body.scrollHeight > document.body.clientHeight + 1)) {
+      return document.body;
+    }
     return document.scrollingElement || document.documentElement;
   }
 
@@ -70,18 +77,30 @@
   function saveScrollState() {
     const target = getScrollableElement();
     if (!target) return;
-    sessionStorage.setItem(getScrollStorageKey(), String(target.scrollTop || 0));
+    sessionStorage.setItem(getScrollStorageKey(), JSON.stringify({
+      top: target.scrollTop || 0,
+      root: target === document.body ? 'body' : target === document.documentElement ? 'html' : null
+    }));
   }
 
   function restoreScrollState() {
     const rawValue = sessionStorage.getItem(getScrollStorageKey());
     if (rawValue === null) return;
 
-    const savedTop = Number(rawValue);
     sessionStorage.removeItem(getScrollStorageKey());
+    let savedState;
+    try {
+      savedState = JSON.parse(rawValue);
+    } catch (error) {
+      console.error('Unable to restore scroll position:', error);
+      return;
+    }
+    const savedTop = typeof savedState === 'number' ? savedState : savedState && savedState.top;
     if (!Number.isFinite(savedTop) || savedTop <= 0) return;
 
-    const target = getScrollableElement();
+    const target = savedState.root === 'body' ? document.body
+      : savedState.root === 'html' ? document.documentElement
+      : getScrollableElement();
     if (!target) return;
 
     target.scrollTop = savedTop;
@@ -224,7 +243,7 @@
       '<a href="/bio/" data-sidebar-section="bio">Bio</a>',
       '</nav>',
       '<footer class="site-sidebar-footer">',
-      '<a class="site-sidebar-events" href="/Docs/Portfolio_MatteoMonzali.pdf">Corporate &amp; Events</a>',
+      '<a class="site-sidebar-events" href="/corporate-events/">Corporate &amp; Events</a>',
       '<div class="bio-socials site-sidebar-socials">',
       '<a class="bio-social-link" href="https://www.instagram.com/matte.monza/" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="/images/Res/Instagram.png" alt=""></a>',
       '<a class="bio-social-link" href="https://www.linkedin.com/in/matteo-monzali/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/images/Res/Linkedin.svg" alt=""></a>',
@@ -325,12 +344,24 @@
     const mobileQuery = window.matchMedia(MOBILE_QUERY);
     const openProjectsButton = document.querySelector('[data-open-site-sidebar]');
 
-    function updateSectionRoles() {
-      sidebar.querySelectorAll('.site-sidebar-section > [data-sidebar-section]').forEach(function(link) {
-        if (mobileQuery.matches) link.setAttribute('role', 'button');
-        else link.removeAttribute('role');
-      });
-    }
+    sidebar.addEventListener('wheel', function(event) {
+      if (mobileQuery.matches || event.ctrlKey || event.metaKey || event.shiftKey
+          || event.deltaY === 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+      const target = getScrollableElement();
+      if (!target) return;
+      event.preventDefault();
+
+      if (target.classList.contains('slideshow')) {
+        target.dispatchEvent(new CustomEvent('site-sidebar-wheel', {
+          detail: { deltaX: event.deltaX, deltaY: event.deltaY, deltaMode: event.deltaMode }
+        }));
+        return;
+      }
+
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? target.clientHeight : 1;
+      target.scrollBy({ top: event.deltaY * unit, behavior: 'instant' });
+    }, { passive: false });
 
     function setMenuOpen(isOpen) {
       const mobileOpen = mobileQuery.matches && isOpen;
@@ -362,23 +393,19 @@
     sidebar.querySelectorAll('a').forEach(function(link) {
       link.addEventListener('click', function(event) {
         if (mobileQuery.matches && link.matches('.site-sidebar-section > [data-sidebar-section]')) {
-          event.preventDefault();
           const section = link.closest('.site-sidebar-section');
-          const expanded = !section.classList.contains('is-expanded');
           sidebar.querySelectorAll('.site-sidebar-section').forEach(function(item) {
-            const isExpanded = item === section && expanded;
+            const isExpanded = item === section;
             item.classList.toggle('is-expanded', isExpanded);
             item.querySelector('[data-sidebar-section]').setAttribute('aria-expanded', String(isExpanded));
           });
+          const target = new URL(link.href);
+          if (target.href !== window.location.href) {
+            sessionStorage.setItem(OPEN_MENU_KEY, target.pathname);
+          }
           return;
         }
         setMenuOpen(false);
-      });
-      link.addEventListener('keydown', function(event) {
-        if (mobileQuery.matches && link.matches('.site-sidebar-section > [data-sidebar-section]') && event.key === ' ') {
-          event.preventDefault();
-          link.click();
-        }
       });
     });
     document.addEventListener('keydown', function(event) {
@@ -389,11 +416,11 @@
     });
     mobileQuery.addEventListener('change', function() {
       setMenuOpen(false);
-      updateSectionRoles();
       updateSidebarSelection();
     });
-    updateSectionRoles();
-    setMenuOpen(false);
+    const reopenMenu = sessionStorage.getItem(OPEN_MENU_KEY) === window.location.pathname;
+    sessionStorage.removeItem(OPEN_MENU_KEY);
+    setMenuOpen(reopenMenu);
   }
 
   if (document.readyState === 'loading') {

@@ -42,7 +42,6 @@
     </div>
 
     <div class="slideshow" id="slideshow" tabindex="0" role="region" aria-label="Project photographs"></div>
-    <div class="project-swipe-hint project-swipe-hint--overlay" id="projectSwipeHint" aria-hidden="true">Scroll to explore the project <span>↓</span></div>
     <div class="cursor-counter" id="cursorCounter" aria-hidden="true"></div>
 
   </div>
@@ -444,7 +443,6 @@
 
     const slideshowEl = document.getElementById('slideshow');
     const cursorCounterEl = document.getElementById('cursorCounter');
-    const projectSwipeHintEl = document.getElementById('projectSwipeHint');
 
     function escapeHtml(text) {
       return String(text)
@@ -593,15 +591,18 @@
         + '<p class="intro-slide-label">' + label + '</p>'
         + subtitleMarkup
         + textMarkup
-        + (hasImages ? '<p class="project-swipe-hint project-swipe-hint--inline" aria-hidden="true">Scroll to explore the project <span>↓</span></p>' : '')
         + '</div>'
         + '<div class="intro-scroll-indicator" aria-hidden="true"><span></span></div>'
-        + '<div class="intro-slide-arrow" aria-hidden="true"><img src="images/Res/Arrow-Downward.svg" alt=""></div>'
+        + (hasImages ? renderProjectScrollHint() : '')
         + '</div>';
     }
 
-    function updateIntroScrollIndicator() {
-      const intro = slideshowEl.querySelector('.slide--intro');
+    function renderProjectScrollHint() {
+      return '<button class="hero-scroll-hint project-scroll-hint" type="button" aria-label="Scroll to the next photograph"><span aria-hidden="true">↓</span></button>';
+    }
+
+    function updateIntroScrollIndicator(intro) {
+      intro = intro || slideshowEl.querySelector('.slide--intro');
       const content = intro && intro.querySelector('.intro-slide-content.is-scrollable');
       const indicator = intro && intro.querySelector('.intro-scroll-indicator');
       if (!content || !indicator) return;
@@ -609,8 +610,7 @@
       window.updateScrollIndicator(content, indicator, intro, 8);
     }
 
-    function updateIntroLayout() {
-      const intro = slideshowEl.querySelector('.slide--intro');
+    function updateIntroLayoutForSlide(intro) {
       const content = intro && intro.querySelector('.intro-slide-content');
       if (!content) return;
 
@@ -643,8 +643,13 @@
         content.setAttribute('role', 'region');
         content.setAttribute('aria-label', 'Project introduction');
         content.scrollTop = scrollTop;
-        updateIntroScrollIndicator();
+        updateIntroScrollIndicator(intro);
       }
+    }
+
+    function updateIntroLayout() {
+      slideshowEl.querySelectorAll('.slide--intro').forEach(updateIntroLayoutForSlide);
+      updateNextProjectHintPosition();
     }
 
     window.addEventListener('resize', updateIntroLayout);
@@ -654,6 +659,9 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(updateIntroLayout);
     }
+
+    let projectLoadId = 0;
+    let projectLoading = false;
 
     function buildSlides(p) {
       const fragments = [];
@@ -670,46 +678,42 @@
         const validImages = existing.filter(function(item) { return item !== null; });
         const introSlideMarkup = renderIntroSlide(p.introLabel, resolvedIntroText, validImages.length > 0);
         const hasIntro = introSlideMarkup !== '';
-        updateSeoMeta(p, resolvedIntroText);
-
         if (validImages.length === 0 && !hasIntro) {
-          slideshowEl.innerHTML = '<div class="slide active"><p>No images found.</p></div>';
-          return { validImagesCount: 0, hasIntro: false };
-        }
-
-        if (hasIntro) {
+          fragments.push('<div class="slide active"><p>No images found.</p></div>');
+        } else if (hasIntro) {
           fragments.push(introSlideMarkup);
         }
 
         validImages.forEach(function(image, idx) {
           const isActive = !hasIntro && idx === 0 ? ' active' : '';
           fragments.push(
-            '<div class="slide' + isActive + '"><img data-src="' + image.src + '" alt="' + escapeHtml(image.alt) + '" loading="lazy" decoding="async"></div>'
+            '<div class="slide' + isActive + '"><img data-src="' + image.src + '" alt="' + escapeHtml(image.alt) + '" loading="lazy" decoding="async">'
+              + (!hasIntro && idx === 0 && validImages.length > 1 ? renderProjectScrollHint() : '')
+              + '</div>'
           );
         });
 
-        slideshowEl.innerHTML = fragments.join('');
-        updateIntroLayout();
-        const introContent = slideshowEl.querySelector('.intro-slide-content');
-        if (introContent) {
-          introContent.addEventListener('scroll', updateIntroScrollIndicator, { passive: true });
-        }
+        const template = document.createElement('template');
+        template.innerHTML = fragments.join('');
         return {
+          slides: Array.from(template.content.children),
           validImagesCount: validImages.length,
-          hasIntro: hasIntro
+          hasIntro: hasIntro,
+          introText: resolvedIntroText
         };
       });
     }
 
     let slides = [];
     let index = 0;
+    let targetSlideIndex = null;
     let hasIntroSlide = false;
     let totalImagesCount = 0;
     let cursorPointsDown = true;
-    let previousSlideScrollTop = 0;
     let lastPointerX = 0;
     let lastPointerY = 0;
     let contrastUpdatePending = false;
+    let adjacentSlides = {};
 
     const colorProbeCanvas = document.createElement('canvas');
     colorProbeCanvas.width = 1;
@@ -790,9 +794,6 @@
     }
 
     function updateCursorCounterText() {
-      if (projectSwipeHintEl) {
-        projectSwipeHintEl.classList.toggle('is-visible', index === 0 && slides.length > 1 && !hasIntroSlide);
-      }
       if (!cursorCounterEl) return;
       const value = getCounterValue(index) + '/' + totalImagesCount;
       const previousProjectLabel = projectOrder.length > 1 && index === 0 && !cursorPointsDown
@@ -802,31 +803,29 @@
         ? 'NEXT PROJECT'
         : '';
       cursorCounterEl.innerHTML = ''
-        + '<span class="cursor-project-label cursor-project-label--previous">' + previousProjectLabel + '</span>'
-        + '<span class="cursor-arrow cursor-arrow--up" aria-hidden="true">\u2191</span>'
+        + '<svg class="cursor-arrow" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 20V3" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 8 8 2l5.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         + '<span class="cursor-counter-value">' + value + '</span>'
-        + '<span class="cursor-arrow cursor-arrow--down" aria-hidden="true">\u2193</span>'
-        + '<span class="cursor-project-label cursor-project-label--next">' + nextProjectLabel + '</span>';
+        + '<span class="cursor-project-label">' + (previousProjectLabel || nextProjectLabel) + '</span>';
       cursorCounterEl.classList.toggle('is-down', cursorPointsDown);
-      cursorCounterEl.classList.toggle('is-up', !cursorPointsDown);
+    }
+
+    function isInBottomHalf(y) {
+      const rect = slideshowEl.getBoundingClientRect();
+      return y >= rect.top + rect.height / 2;
     }
 
     function positionCursorCounter(event) {
       if (!cursorCounterEl || slides.length === 0) return;
 
-      const rect = slideshowEl.getBoundingClientRect();
       const x = event.clientX;
       const y = event.clientY;
-      const isOnBottomHalf = y >= (rect.top + rect.height / 2);
-      cursorPointsDown = isOnBottomHalf;
+      cursorPointsDown = isInBottomHalf(y);
 
       cursorCounterEl.style.left = x + 'px';
       cursorCounterEl.style.top = y + 'px';
       updateCursorCounterText();
       scheduleContrastUpdate(x, y);
       cursorCounterEl.classList.add('is-visible');
-      cursorCounterEl.classList.toggle('is-down', cursorPointsDown);
-      cursorCounterEl.classList.toggle('is-up', !cursorPointsDown);
     }
 
     const projectOrder = Array.isArray(sectionConfig.order)
@@ -857,13 +856,13 @@
     }
 
     function switchProject(direction, entryEdge) {
-      if (projectOrder.length < 2) return false;
+      if (projectLoading || projectOrder.length < 2) return false;
       const currentOrderIndex = projectOrder.indexOf(slug);
       const baseIndex = currentOrderIndex === -1 ? 0 : currentOrderIndex;
       const nextOrderIndex = (baseIndex + direction + projectOrder.length) % projectOrder.length;
       const nextSlug = projectOrder[nextOrderIndex];
       if (!nextSlug || nextSlug === slug) return false;
-      loadProject(nextSlug, entryEdge || (direction > 0 ? 'start' : 'end'));
+      loadProject(nextSlug, entryEdge || (direction > 0 ? 'start' : 'end'), direction);
       return true;
     }
 
@@ -893,16 +892,51 @@
       }
     }
 
+    function updateNextProjectHintPosition() {
+      const lastSlide = slides[slides.length - 1];
+      const image = lastSlide && lastSlide.querySelector('img');
+      if (!image || !lastSlide.querySelector('.next-project-hint')
+          || !image.naturalWidth || !image.naturalHeight) return;
+
+      const imageRect = image.getBoundingClientRect();
+      const slideRect = lastSlide.getBoundingClientRect();
+      const fittedHeight = Math.min(imageRect.height, imageRect.width * image.naturalHeight / image.naturalWidth);
+      const imageBottom = imageRect.top + (imageRect.height + fittedHeight) / 2;
+      lastSlide.style.setProperty('--next-project-hint-offset', Math.max(0, slideRect.bottom - imageBottom) + 'px');
+    }
+
+    function addNextProjectHint() {
+      const lastSlide = slides[slides.length - 1];
+      const image = lastSlide && lastSlide.querySelector('img');
+      if (projectOrder.length < 2 || !projectTitleNextEl || !image) return;
+
+      const hint = document.createElement('div');
+      hint.className = 'next-project-hint';
+      hint.innerHTML = '<span class="next-project-hint-label">Next project <span aria-hidden="true">↓</span></span>'
+        + '<span class="next-project-hint-name"></span>';
+      hint.querySelector('.next-project-hint-name').textContent = projectTitleNextEl.textContent;
+      lastSlide.appendChild(hint);
+      image.addEventListener('load', updateNextProjectHintPosition, { once: true });
+      updateNextProjectHintPosition();
+    }
+
     function goTo(n) {
-      if (slides.length === 0) return;
+      if (projectLoading || slides.length === 0) return;
       const crossingForward = n >= slides.length;
       const crossingBackward = n < 0;
-      if ((crossingForward || crossingBackward) && switchProject(crossingBackward ? -1 : 1)) {
+      const adjacent = adjacentSlides[crossingBackward ? -1 : 1];
+      if ((crossingForward || crossingBackward) && adjacent) {
+        targetSlideIndex = null;
+        slideshowEl.scrollTo({
+          top: adjacent.element.offsetTop,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
         return;
       }
       if (slides.length <= 1) return;
       const nextIndex = (n + slides.length) % slides.length;
-      if (nextIndex === index) return;
+      if (nextIndex === index && targetSlideIndex === null) return;
+      targetSlideIndex = nextIndex;
       loadSlideImage(slides[nextIndex]);
       slideshowEl.scrollTo({
         top: slides[nextIndex].offsetTop,
@@ -913,13 +947,30 @@
     function syncSlideIndexWithScroll() {
       if (slides.length === 0 || slideshowEl.clientHeight === 0) return;
       const scrollTop = slideshowEl.scrollTop;
-      if (scrollTop !== previousSlideScrollTop) {
-        cursorPointsDown = scrollTop > previousSlideScrollTop;
-        previousSlideScrollTop = scrollTop;
+      const position = scrollTop / slideshowEl.clientHeight;
+      const distanceFromSlide = Math.abs(position - Math.round(position));
+      slideshowEl.style.setProperty(
+        '--gallery-transition-scale',
+        String(1 - 0.02 * Math.sin(Math.PI * distanceFromSlide))
+      );
+      if (projectLoading) return;
+      const previous = adjacentSlides[-1];
+      const next = adjacentSlides[1];
+      if (previous && scrollTop <= previous.element.offsetTop + 1) {
+        if (previous.state) enterAdjacentProject(previous, 'end');
+        return;
+      }
+      if (next && scrollTop >= next.element.offsetTop - 1) {
+        if (next.state) enterAdjacentProject(next, 'start');
+        return;
+      }
+      if (targetSlideIndex !== null
+          && Math.abs(scrollTop - slides[targetSlideIndex].offsetTop) < 1) {
+        targetSlideIndex = null;
       }
       const nextIndex = Math.min(
         slides.length - 1,
-        Math.max(0, Math.round(scrollTop / slideshowEl.clientHeight))
+        Math.max(0, Math.round((scrollTop - slides[0].offsetTop) / slideshowEl.clientHeight))
       );
       if (nextIndex === index) {
         if (cursorCounterEl && cursorCounterEl.classList.contains('is-visible')) {
@@ -941,17 +992,65 @@
 
     slideshowEl.addEventListener('scroll', syncSlideIndexWithScroll, { passive: true });
 
+    let lastWheelTime = -Infinity;
+    let lastSidebarSlideTime = -Infinity;
+
+    function handleGalleryWheel(event, fromSidebar) {
+      if (projectLoading) {
+        if (!fromSidebar && event.cancelable) event.preventDefault();
+        return;
+      }
+      if (!fromSidebar) targetSlideIndex = null;
+
+      const now = performance.now();
+      const newGesture = now - lastWheelTime > 100;
+      lastWheelTime = now;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? slideshowEl.clientHeight : 1;
+
+      if (fromSidebar) {
+        const intro = slides[index] && slides[index].querySelector('.intro-slide-content.is-scrollable');
+        const introCanScroll = intro && (event.deltaY < 0
+          ? intro.scrollTop > 0
+          : intro.scrollTop < intro.scrollHeight - intro.clientHeight - 1);
+        if (introCanScroll) {
+          intro.scrollBy({ top: event.deltaY * unit, behavior: 'instant' });
+          return;
+        }
+        if (newGesture || now - lastSidebarSlideTime > 650) {
+          lastSidebarSlideTime = now;
+          goTo(index + (event.deltaY > 0 ? 1 : -1));
+        }
+      }
+    }
+
+    slideshowEl.addEventListener('wheel', function(event) {
+      handleGalleryWheel(event, false);
+    }, { passive: false });
+    slideshowEl.addEventListener('site-sidebar-wheel', function(event) {
+      handleGalleryWheel(event.detail, true);
+    });
+
+    slideshowEl.addEventListener('touchstart', function() {
+      targetSlideIndex = null;
+    }, { passive: true });
+
+    slideshowEl.addEventListener('touchmove', function(event) {
+      if (projectLoading && event.cancelable) event.preventDefault();
+    }, { passive: false });
+
     function goBackToSection() {
       window.navigateWithFade(sectionConfig.indexPage);
     }
 
     slideshowEl.addEventListener('click', function(e) {
+      if (e.target.closest('.project-scroll-hint')) {
+        goTo(slides.indexOf(e.target.closest('.slide')) + 1);
+        return;
+      }
       if (e.target.closest('.intro-slide-content.is-scrollable')) return;
-      if (slides.length <= 1) return;
-      const rect = this.getBoundingClientRect();
-      const half = rect.top + rect.height / 2;
-      if (e.clientY > half) goTo(index + 1);
-      else goTo(index - 1);
+      if (slides.length <= 1 && projectOrder.length <= 1) return;
+      const currentIndex = targetSlideIndex === null ? index : targetSlideIndex;
+      goTo(currentIndex + (isInBottomHalf(e.clientY) ? 1 : -1));
     });
 
     slideshowEl.addEventListener('mousemove', function(e) {
@@ -973,13 +1072,13 @@
 
     document.addEventListener('keydown', function(e) {
       if (e.target.closest && e.target.closest('.intro-slide-content.is-scrollable')) return;
-      if (slides.length > 1 && (e.key === 'ArrowDown' || e.key === 'PageDown')) {
+      if ((slides.length > 1 || projectOrder.length > 1) && (e.key === 'ArrowDown' || e.key === 'PageDown')) {
         e.preventDefault();
-        goTo(index + 1);
+        goTo((targetSlideIndex === null ? index : targetSlideIndex) + 1);
       }
-      if (slides.length > 1 && (e.key === 'ArrowUp' || e.key === 'PageUp')) {
+      if ((slides.length > 1 || projectOrder.length > 1) && (e.key === 'ArrowUp' || e.key === 'PageUp')) {
         e.preventDefault();
-        goTo(index - 1);
+        goTo((targetSlideIndex === null ? index : targetSlideIndex) - 1);
       }
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -987,37 +1086,167 @@
       }
     });
 
-    function loadProject(newSlug, entryEdge) {
+    let finishProjectTransition = null;
+
+    function setCurrentProject(newSlug) {
       slug = newSlug;
       project = sectionConfig.projects[slug];
-
-      const newCanonicalHash = '#' + section + '/' + slug;
-      history.replaceState(null, '', window.location.pathname + newCanonicalHash);
+      history.replaceState(null, '', window.location.pathname + '#' + section + '/' + slug);
       window.dispatchEvent(new Event('site-project-change'));
       document.title = project.pageTitle + ' | Matteo Monzali';
       if (projectTitleEl) projectTitleEl.textContent = project.introLabel || project.pageTitle;
       updateAdjacentTitles();
+    }
+
+    function prepareAdjacentProjects() {
+      const currentOrderIndex = projectOrder.indexOf(slug);
+      const baseIndex = currentOrderIndex === -1 ? 0 : currentOrderIndex;
+      const loadId = projectLoadId;
+
+      [-1, 1].forEach(function(direction) {
+        const adjacentSlug = projectOrder[(baseIndex + direction + projectOrder.length) % projectOrder.length];
+        const adjacent = adjacentSlides[direction];
+        adjacent.slug = adjacentSlug;
+
+        buildSlides(sectionConfig.projects[adjacentSlug]).then(function(state) {
+          if (loadId !== projectLoadId || adjacentSlides[direction] !== adjacent) return;
+          const edgeIndex = direction < 0 ? state.slides.length - 1 : 0;
+          const edgeSlide = state.slides[edgeIndex];
+          adjacent.element.className = edgeSlide.className;
+          adjacent.element.classList.remove('active');
+          adjacent.element.replaceChildren(...edgeSlide.childNodes);
+          state.slides[edgeIndex] = adjacent.element;
+          adjacent.state = state;
+          loadSlideImage(adjacent.element);
+          if (adjacent.element.classList.contains('slide--intro')) {
+            updateIntroLayoutForSlide(adjacent.element);
+          }
+          syncSlideIndexWithScroll();
+        }).catch(function(error) {
+          if (loadId !== projectLoadId || adjacentSlides[direction] !== adjacent) return;
+          console.error('Unable to load adjacent project:', adjacentSlug, error);
+          adjacent.element.textContent = 'Unable to load project.';
+        });
+      });
+    }
+
+    function enterAdjacentProject(adjacent, entryEdge) {
+      projectLoading = true;
+      ++projectLoadId;
+      setCurrentProject(adjacent.slug);
+      updateSeoMeta(project, adjacent.state.introText);
+      commitProject(adjacent.state, entryEdge);
+    }
+
+    function commitProject(slideshowState, entryEdge) {
+      slides = slideshowState.slides;
+      hasIntroSlide = slideshowState.hasIntro;
+      totalImagesCount = slideshowState.validImagesCount;
+      adjacentSlides = {};
+      if (projectOrder.length > 1) {
+        [-1, 1].forEach(function(direction) {
+          const element = document.createElement('div');
+          element.className = 'slide';
+          element.textContent = 'Loading project...';
+          element.setAttribute('aria-hidden', 'true');
+          element.inert = true;
+          adjacentSlides[direction] = { element: element, state: null, slug: '' };
+        });
+        slideshowEl.replaceChildren(adjacentSlides[-1].element, ...slides, adjacentSlides[1].element);
+      } else {
+        slideshowEl.replaceChildren(...slides);
+      }
+      slides.forEach(function(slideEl) {
+        slideEl.classList.remove('active');
+        slideEl.removeAttribute('aria-hidden');
+        slideEl.inert = false;
+      });
+      addNextProjectHint();
+      index = entryEdge === 'end' ? slides.length - 1 : 0;
+      targetSlideIndex = null;
+      slides[index].classList.add('active');
+      slideshowEl.scrollTo({ top: slides[index].offsetTop, behavior: 'instant' });
+      slideshowEl.style.setProperty('--gallery-transition-scale', '1');
+      const intro = slides.find(function(slideEl) { return slideEl.classList.contains('slide--intro'); });
+      const introContent = intro && intro.querySelector('.intro-slide-content');
+      if (introContent) {
+        introContent.addEventListener('scroll', function() {
+          updateIntroScrollIndicator(intro);
+        }, { passive: true });
+        updateIntroLayoutForSlide(intro);
+      }
+      prepareNearbySlideImages();
+      projectLoading = false;
+      updateCursorCounterText();
+      if (projectOrder.length > 1) prepareAdjacentProjects();
+    }
+
+    function animateProjectTransition(slideshowState, entryEdge, direction) {
+      const incomingIndex = entryEdge === 'end' ? slideshowState.slides.length - 1 : 0;
+      const incoming = document.adoptNode(slideshowState.slides[incomingIndex]);
+      const outgoing = slides[index];
+      const image = incoming.querySelector('img[data-src]');
+      if (image) {
+        image.loading = 'eager';
+        loadSlideImage(incoming);
+      }
+      const imageReady = image && image.decode
+        ? image.decode().catch(function(error) {
+          console.warn('Unable to decode project image:', image.src, error);
+        })
+        : Promise.resolve();
+
+      return imageReady.then(function() {
+        if (slideshowState.loadId !== projectLoadId) return;
+        slideshowEl.replaceChildren(...(direction > 0 ? [outgoing, incoming] : [incoming, outgoing]));
+        slideshowEl.scrollTo({ top: outgoing.offsetTop, behavior: 'instant' });
+        if (incoming.classList.contains('slide--intro')) updateIntroLayoutForSlide(incoming);
+
+        return new Promise(function(resolve) {
+          let timeout;
+          let frame;
+          function finish() {
+            if (!finishProjectTransition) return;
+            finishProjectTransition = null;
+            clearTimeout(timeout);
+            cancelAnimationFrame(frame);
+            slideshowEl.removeEventListener('scrollend', onScrollEnd);
+            slideshowEl.scrollTo({ top: incoming.offsetTop, behavior: 'instant' });
+            commitProject(slideshowState, entryEdge);
+            resolve();
+          }
+          function onScrollEnd() {
+            if (Math.abs(slideshowEl.scrollTop - incoming.offsetTop) < 2) finish();
+          }
+          finishProjectTransition = finish;
+          slideshowEl.addEventListener('scrollend', onScrollEnd);
+          frame = requestAnimationFrame(function() {
+            frame = requestAnimationFrame(function() {
+              slideshowEl.scrollTo({ top: incoming.offsetTop, behavior: 'smooth' });
+              timeout = setTimeout(finish, 2000);
+            });
+          });
+        });
+      });
+    }
+
+    function loadProject(newSlug, entryEdge, direction) {
+      if (finishProjectTransition) finishProjectTransition();
+      const loadId = ++projectLoadId;
+      projectLoading = true;
+      targetSlideIndex = null;
+      setCurrentProject(newSlug);
       updateSeoMeta(project);
 
       return buildSlides(project).then(function(slideshowState) {
-        slides = Array.from(document.querySelectorAll('.slide'));
-        hasIntroSlide = slideshowState.hasIntro;
-        totalImagesCount = slideshowState.validImagesCount;
-
-        if (slides.length === 0) {
-          index = 0;
-          updateCursorCounterText();
-          if (cursorCounterEl) cursorCounterEl.classList.remove('is-visible');
-          return;
+        if (loadId !== projectLoadId) return;
+        updateSeoMeta(project, slideshowState.introText);
+        if (direction && slides.length > 0
+            && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          slideshowState.loadId = loadId;
+          return animateProjectTransition(slideshowState, entryEdge, direction);
         }
-
-        slides.forEach(function(slideEl) { slideEl.classList.remove('active'); });
-        index = entryEdge === 'end' ? slides.length - 1 : 0;
-        slides[index].classList.add('active');
-        slideshowEl.scrollTop = slides[index].offsetTop;
-        previousSlideScrollTop = slideshowEl.scrollTop;
-        prepareNearbySlideImages();
-        updateCursorCounterText();
+        commitProject(slideshowState, entryEdge);
       });
     }
 

@@ -88,14 +88,14 @@
               <h2 class="bio-section-title">Contacts</h2>
 
               <p class="bio-contact-line"><span class="bio-contact-label">E-mail</span><span class="bio-contact-value"><a class="bio-contact-link" href="mailto:matteo.monzali@gmail.com">matteo.monzali@gmail.com</a></span></p>
-              <p class="bio-contact-line"><span class="bio-contact-label">Phone</span><span class="bio-contact-value"><a class="bio-contact-link" href="https://wa.me/3893429929" target="_blank" rel="noreferrer">+39 389 3429929</a></span></p>
+              <p class="bio-contact-line"><span class="bio-contact-label">Phone</span><span class="bio-contact-value"><a class="bio-contact-link" href="https://wa.me/393893429929" target="_blank" rel="noreferrer">+39 389 3429929</a></span></p>
               <p class="bio-contact-line"><span class="bio-contact-label">VAT</span><span class="bio-contact-value">07418380486</span></p>
             </section>
 
             <section class="bio-section">
               <h2 class="bio-section-title">Social</h2>
               <div class="bio-socials">
-                <a class="bio-social-link" href="https://wa.me/3893429929" target="_blank" rel="noreferrer" aria-label="Whatsapp">
+                <a class="bio-social-link" href="https://wa.me/393893429929" target="_blank" rel="noreferrer" aria-label="Whatsapp">
                   <img src="../images/Res/Phone.png" alt="">
                 </a>
                 <a class="bio-social-link" href="https://www.instagram.com/matte.monza/" target="_blank" rel="noreferrer" aria-label="Instagram">
@@ -149,7 +149,10 @@
       const bioPortraitImage = document.getElementById('bioPortraitImage');
 
       function updateBioScrollHint() {
-        bioScrollHint.hidden = bioShellEl.scrollTop > 20;
+        const isHidden = bioShellEl.scrollTop > 20;
+        bioScrollHint.style.setProperty('--bio-scroll-offset', bioShellEl.scrollTop + 'px');
+        bioScrollHint.classList.toggle('is-hidden', isHidden);
+        bioScrollHint.inert = isHidden;
       }
 
       bioShellEl.addEventListener('scroll', updateBioScrollHint, { passive: true });

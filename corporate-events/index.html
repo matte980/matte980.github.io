@@ -1,6 +1,3 @@
----
-layout: null
----
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,22 +25,63 @@ layout: null
 </head>
 <body class="corporate-page">
   <main class="corporate-gallery">
-    <h1>Corporate &amp; Events</h1>
+    <section class="collab-section" aria-labelledby="collab-title">
+      <h2 id="collab-title" class="collab-title collab-title--centered">I've worked with</h2>
+      <div class="collab-logos-grid">
+        <div class="collab-logo-item"><img src="../images/Logos/INFN%20Firenze.png" alt="INFN Firenze"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Foreste%20Casentinesi.png" alt="Foreste Casentinesi"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Ego%20Virgo.webp" alt="Ego Virgo"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/SIF.png" alt="Società Italiana di Fisica"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/FSM.gif" alt="FSM"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/GD.png" alt="GD - a Coesia company"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/DynamoCamp.png" alt="Dynamo Camp"></div>
+        <div class="collab-logo-break" aria-hidden="true"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Edera.png" alt="Edera Rivista"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Kent.png" alt="Kent State University Florence"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/ISIFlorence.png" alt="International Studies Institute Florence"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/BBS%20pro.jpeg" alt="BBS Pro"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Keenwell.png" alt="Keenwell"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Vinando2026.jpg" alt="Vinando 2026"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Vino%20in%20circolo.jpg" alt="Vino in Circolo"></div>
+        <div class="collab-logo-item"><img src="../images/Logos/Jammin%20Academy.png" alt="Jammin Academy"></div>
+      </div>
+      <div class="collab-featured">
+        <a class="collab-title collab-featured-title" href="https://www.universofoto.it/author/matteo-monzali/">Read the column I write for</a>
+        <a class="collab-featured-logo" href="https://www.universofoto.it/author/matteo-monzali/" aria-label="Universo Foto Firenze">
+          <img src="../images/Logos/Universo%20Foto.png" alt="Universo Foto Firenze">
+        </a>
+      </div>
+    </section>
     <div class="corporate-gallery-images">
-      {% assign has_photographs = false %}
-      {% assign image_extensions = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' %}
-      {% assign files = site.static_files | sort: 'path' %}
-      {% for photo in files %}
-        {% assign extension = photo.extname | downcase %}
-        {% if photo.path contains '/images/Events/' and image_extensions contains extension %}
-          {% assign has_photographs = true %}
-          <img src="{{ photo.path | relative_url | uri_escape | escape }}" alt="Corporate and events photograph" loading="lazy" decoding="async">
-        {% endif %}
-      {% endfor %}
+      <figure class="corporate-gallery-image"><img src="../images/Events/01.jpg" alt="Corporate and events photograph 1" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/02.jpg" alt="Corporate and events photograph 2" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/03.jpg" alt="Corporate and events photograph 3" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/04.jpg" alt="Corporate and events photograph 4" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/05.jpg" alt="Corporate and events photograph 5" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/06.jpg" alt="Corporate and events photograph 6" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/07.jpg" alt="Corporate and events photograph 7" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/08.jpg" alt="Corporate and events photograph 8" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/09.jpg" alt="Corporate and events photograph 9" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/10.jpg" alt="Corporate and events photograph 10" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/11.jpg" alt="Corporate and events photograph 11" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/12.jpg" alt="Corporate and events photograph 12" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/13.jpg" alt="Corporate and events photograph 13" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/14.jpg" alt="Corporate and events photograph 14" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/15.jpg" alt="Corporate and events photograph 15" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/16.jpg" alt="Corporate and events photograph 16" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/17.jpg" alt="Corporate and events photograph 17" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/18.jpg" alt="Corporate and events photograph 18" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/19.jpg" alt="Corporate and events photograph 19" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/20.jpg" alt="Corporate and events photograph 20" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/21.jpg" alt="Corporate and events photograph 21" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/22.jpg" alt="Corporate and events photograph 22" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/23.jpg" alt="Corporate and events photograph 23" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/24.jpg" alt="Corporate and events photograph 24" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/25.jpg" alt="Corporate and events photograph 25" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/26.jpg" alt="Corporate and events photograph 26" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/27.jpg" alt="Corporate and events photograph 27" loading="lazy" decoding="async"></figure>
+      <figure class="corporate-gallery-image"><img src="../images/Events/28.jpg" alt="Corporate and events photograph 28" loading="lazy" decoding="async"></figure>
     </div>
-    {% unless has_photographs %}
-      <p class="corporate-gallery-status">Photographs coming soon.</p>
-    {% endunless %}
   </main>
 </body>
 </html>
