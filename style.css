@@ -1758,7 +1758,6 @@ body.fade-out {
   height: 100%;
   object-fit: cover;
   display: block;
-  cursor: pointer;
 }
 
 .bio-content {
@@ -1772,6 +1771,7 @@ body.fade-out {
 }
 
 .bio-panel {
+  container-type: inline-size;
   width: min(100%, calc(700px + var(--bio-portrait-width) + 2rem));
   color: var(--text);
   opacity: 0;
@@ -1861,9 +1861,36 @@ body.fade-out {
 
 .bio-history {
   display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) var(--bio-portrait-width);
+  grid-template-areas:
+    'exhibitions portrait'
+    'education portrait';
+  column-gap: 2rem;
+  row-gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
   margin-top: clamp(3rem, 6vw, 5rem);
   padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.bio-history-portrait {
+  grid-area: portrait;
+  align-self: center;
+  margin: 0;
+  transform: translate(0, -50px);
+}
+
+.bio-history-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bio-history-section:first-child {
+  grid-area: exhibitions;
+}
+
+.bio-history-section:last-child {
+  grid-area: education;
 }
 
 .bio-history-title {
@@ -1885,11 +1912,26 @@ body.fade-out {
   line-height: 1.7;
 }
 
+.bio-history-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.bio-history-list li > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 .bio-history-list li + li {
   margin-top: 0.7rem;
 }
 
 .bio-history-list strong {
+  min-width: 0;
+  max-width: 50%;
+  overflow-wrap: break-word;
   color: var(--text);
   font-weight: 500;
 }
@@ -1979,6 +2021,10 @@ body.fade-out {
     aspect-ratio: 1.5;
     justify-self: end;
   }
+
+  .bio-history {
+    grid-template-columns: minmax(0, 1fr) clamp(180px, 26vw, 230px);
+  }
 }
 
 @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
@@ -2045,6 +2091,31 @@ body.fade-out {
   .bio-social-link {
     width: 40px;
     height: 40px;
+  }
+}
+
+@container (max-width: 700px) {
+  .bio-sections-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .bio-contact-value {
+    overflow-wrap: anywhere;
+  }
+
+  .bio-history {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'exhibitions'
+      'portrait'
+      'education';
+  }
+
+  .bio-history-portrait {
+    width: min(100%, 22rem);
+    justify-self: center;
+    transform: none;
   }
 }
 
@@ -2297,7 +2368,6 @@ html.has-site-sidebar {
 .site-sidebar-nav a[aria-current="page"],
 .site-sidebar-events[aria-current="page"] {
   font-weight: 600;
-  transform: translateX(3px);
 }
 
 .site-sidebar-nav a:hover,

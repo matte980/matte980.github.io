@@ -77,7 +77,7 @@
             </p>
 
             <figure class="bio-portrait" aria-label="Matteo Monzali portrait">
-              <img id="bioPortraitImage" src="../images/Res/Matteo.jpeg" alt="Portrait of Matteo Monzali" role="button" tabindex="0" aria-label="Change portrait">
+              <img src="../images/Res/Matteo2.jpg" alt="Portrait of Matteo Monzali by the sea">
             </figure>
           </div>
 
@@ -115,22 +115,26 @@
             <section class="bio-history-section" aria-labelledby="bio-exhibitions-title">
               <h2 class="bio-history-title" id="bio-exhibitions-title">Exhibitions &amp; Awards</h2>
               <ol class="bio-history-list">
-                <li><strong>CHANGES</strong> — Exhibition, Opificio delle Pietre Dure and Studio Marangoni; photographic collective book (2026)</li>
-                <li><strong>Mastering Photography</strong> — Exhibition, Studio Marangoni (2026)</li>
-                <li><strong>Artist residency</strong> — Castello di Ama (2026)</li>
-                <li><strong>INFN Physics Photowalk</strong> — 1st place (2025)</li>
-                <li><strong>Global Physics Photowalk</strong> — 2nd place (2025)</li>
-                <li><strong>Arctic</strong> — Personal exhibition, Museo della Festa dell’Uva, Impruneta (Florence) (2025)</li>
+                <li><strong>CHANGES</strong> <span aria-hidden="true">—</span> <span>Exhibition, Opificio delle Pietre Dure and Studio Marangoni;<br>photographic collective book (2026)</span></li>
+                <li><strong>Mastering Photography</strong> <span aria-hidden="true">—</span> <span>Exhibition, Studio Marangoni (2026)</span></li>
+                <li><strong>Artist residency</strong> <span aria-hidden="true">—</span> <span>Castello di Ama (2026)</span></li>
+                <li><strong>INFN Physics Photowalk</strong> <span aria-hidden="true">—</span> <span>1st place (2025)</span></li>
+                <li><strong>Global Physics Photowalk</strong> <span aria-hidden="true">—</span> <span>2nd place (2025)</span></li>
+                <li><strong>ARCTIC</strong> <span aria-hidden="true">—</span> <span>Personal exhibition, Museo della Festa dell’Uva, Impruneta (Florence) (2025)</span></li>
               </ol>
             </section>
+
+            <figure class="bio-history-portrait">
+              <img src="../images/Res/Matteo.jpeg" alt="Portrait of Matteo Monzali outdoors" loading="lazy">
+            </figure>
 
             <section class="bio-history-section" aria-labelledby="bio-education-title">
               <h2 class="bio-history-title" id="bio-education-title">Education</h2>
               <ol class="bio-history-list">
-                <li><strong>Mastering Photography</strong> — Fondazione Studio Marangoni, Florence (2025–2026)</li>
-                <li><strong>HighNorth24 Campaign</strong> — Svalbard (2024)</li>
-                <li><strong>Physics of the Earth System</strong> — Bachelor degrees, University of Bologna (2023)</li>
-                <li><strong>Physics and Astrophysics</strong> — Bachelor degrees, University of Florence (2020)</li>
+                <li><strong>Mastering Photography</strong> <span aria-hidden="true">—</span> <span>Fondazione Studio Marangoni, Florence (2025–2026)</span></li>
+                <li><strong>HighNorth24 Campaign</strong> <span aria-hidden="true">—</span> <span>Svalbard (2024)</span></li>
+                <li><strong>Physics of the Earth System</strong> <span aria-hidden="true">—</span> <span>Bachelor degrees, University of Bologna (2023)</span></li>
+                <li><strong>Physics and Astrophysics</strong> <span aria-hidden="true">—</span> <span>Bachelor degrees, University of Florence (2020)</span></li>
               </ol>
             </section>
           </div>
@@ -146,7 +150,6 @@
     document.addEventListener('DOMContentLoaded', function() {
       const bioShellEl = document.querySelector('.bio-shell');
       const bioScrollHint = document.querySelector('.bio-scroll-hint');
-      const bioPortraitImage = document.getElementById('bioPortraitImage');
 
       function updateBioScrollHint() {
         const isHidden = bioShellEl.scrollTop > 20;
@@ -157,29 +160,6 @@
 
       bioShellEl.addEventListener('scroll', updateBioScrollHint, { passive: true });
       updateBioScrollHint();
-
-      function switchPortrait() {
-        if (!bioPortraitImage) return;
-
-        const showingSecondPortrait = bioPortraitImage.dataset.portrait === 'second';
-        bioPortraitImage.src = showingSecondPortrait
-          ? '../images/Res/Matteo.jpeg'
-          : '../images/Res/Matteo2.jpg';
-        bioPortraitImage.alt = showingSecondPortrait
-          ? 'Portrait of Matteo Monzali'
-          : 'Portrait of Matteo Monzali, alternate image';
-        bioPortraitImage.dataset.portrait = showingSecondPortrait ? 'first' : 'second';
-      }
-
-      if (bioPortraitImage) {
-        bioPortraitImage.addEventListener('click', switchPortrait);
-        bioPortraitImage.addEventListener('keydown', function(event) {
-          if (event.key !== 'Enter' && event.key !== ' ') return;
-          event.preventDefault();
-          switchPortrait();
-        });
-      }
-
     });
   </script>
 
