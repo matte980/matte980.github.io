@@ -20,6 +20,7 @@
 <meta name="twitter:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <link rel="icon" type="image/png" href="../images/Res/website-icon.png">
 <link rel="stylesheet" href="../style.css">
+<script src="../site-data.js"></script>
 <script src="../shared-ui.js"></script>
 <script type="application/ld+json">
 {
@@ -58,7 +59,7 @@
 <body>
 
   <div class="bio-frame">
-    <div class="bio-shell">
+    <div class="bio-shell" role="region" aria-label="Biography" tabindex="0">
       <header class="bio-header">
         <a class="gallery-nav-link gallery-nav-link--left" href="../">←&nbsp;Home</a>
       </header>
@@ -109,15 +110,50 @@
               </div>
             </section>
           </div>
+
+          <div class="bio-history" id="bio-history">
+            <section class="bio-history-section" aria-labelledby="bio-exhibitions-title">
+              <h2 class="bio-history-title" id="bio-exhibitions-title">Exhibitions &amp; Awards</h2>
+              <ol class="bio-history-list">
+                <li><strong>CHANGES</strong> — Exhibition, Opificio delle Pietre Dure and Studio Marangoni; photographic collective book (2026)</li>
+                <li><strong>Mastering Photography</strong> — Exhibition, Studio Marangoni (2026)</li>
+                <li><strong>Artist residency</strong> — Castello di Ama (2026)</li>
+                <li><strong>INFN Physics Photowalk</strong> — 1st place (2025)</li>
+                <li><strong>Global Physics Photowalk</strong> — 2nd place (2025)</li>
+                <li><strong>Arctic</strong> — Personal exhibition, Museo della Festa dell’Uva, Impruneta (Florence) (2025)</li>
+              </ol>
+            </section>
+
+            <section class="bio-history-section" aria-labelledby="bio-education-title">
+              <h2 class="bio-history-title" id="bio-education-title">Education</h2>
+              <ol class="bio-history-list">
+                <li><strong>Mastering Photography</strong> — Fondazione Studio Marangoni, Florence (2025–2026)</li>
+                <li><strong>HighNorth24 Campaign</strong> — Svalbard (2024)</li>
+                <li><strong>Physics of the Earth System</strong> — Bachelor degrees, University of Bologna (2023)</li>
+                <li><strong>Physics and Astrophysics</strong> — Bachelor degrees, University of Florence (2020)</li>
+              </ol>
+            </section>
+          </div>
         </section>
       </main>
     </div>
+    <a class="hero-scroll-hint bio-scroll-hint" href="#bio-history" aria-label="Scroll to exhibitions and education">
+      <span aria-hidden="true">↓</span>
+    </a>
   </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const bioShellEl = document.querySelector('.bio-shell');
+      const bioScrollHint = document.querySelector('.bio-scroll-hint');
       const bioPortraitImage = document.getElementById('bioPortraitImage');
+
+      function updateBioScrollHint() {
+        bioScrollHint.hidden = bioShellEl.scrollTop > 20;
+      }
+
+      bioShellEl.addEventListener('scroll', updateBioScrollHint, { passive: true });
+      updateBioScrollHint();
 
       function switchPortrait() {
         if (!bioPortraitImage) return;
@@ -139,19 +175,6 @@
           event.preventDefault();
           switchPortrait();
         });
-      }
-
-      function updateBioScrollState() {
-        if (!bioShellEl) return;
-        const hasOverflow = bioShellEl.scrollHeight > bioShellEl.clientHeight + 6;
-        bioShellEl.classList.toggle('is-scrollable', hasOverflow);
-      }
-
-      updateBioScrollState();
-      window.addEventListener('resize', updateBioScrollState);
-      window.addEventListener('load', updateBioScrollState);
-      if (document.fonts && typeof document.fonts.ready === 'object') {
-        document.fonts.ready.then(updateBioScrollState);
       }
 
     });

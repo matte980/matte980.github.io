@@ -1682,6 +1682,7 @@ body.fade-out {
 
 .bio-frame {
   --bio-portrait-width: clamp(230px, 30vw, 400px);
+  height: 100dvh;
   min-height: 100dvh;
   margin: 0;
   padding: 0;
@@ -1694,18 +1695,20 @@ body.fade-out {
 .bio-shell {
   position: absolute;
   inset: 0;
-}
-
-.bio-shell {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  overflow-y: hidden;
+  overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
-.bio-shell.is-scrollable {
-  overflow-y: auto;
+.bio-scroll-hint {
+  z-index: 4;
+}
+
+.bio-scroll-hint[hidden] {
+  display: none;
 }
 
 .bio-header {
@@ -1741,7 +1744,7 @@ body.fade-out {
 }
 
 .bio-content {
-  flex: 1;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1836,6 +1839,41 @@ body.fade-out {
 
 .bio-section-title {
   margin-bottom: 1rem;
+}
+
+.bio-history {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.bio-history-title {
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.bio-history-list {
+  list-style: none;
+  max-width: 700px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.bio-history-list li + li {
+  margin-top: 0.7rem;
+}
+
+.bio-history-list strong {
+  color: var(--text);
+  font-weight: 500;
 }
 
 .bio-contact-line {
@@ -2238,6 +2276,7 @@ html.has-site-sidebar {
 }
 
 .site-sidebar-nav a[aria-current="page"] {
+  font-weight: 600;
   transform: translateX(3px);
 }
 
@@ -2776,7 +2815,7 @@ html.has-site-sidebar .project-index-frame {
 
 .project-index-link:hover img,
 .project-index-link:focus-visible img {
-  transform: scale(1.015);
+  transform: scale(1.0125);
   filter: brightness(0.62);
 }
 
