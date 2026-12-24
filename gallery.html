@@ -1073,11 +1073,11 @@
 
     document.addEventListener('keydown', function(e) {
       if (e.target.closest && e.target.closest('.intro-slide-content.is-scrollable')) return;
-      if ((slides.length > 1 || projectOrder.length > 1) && (e.key === 'ArrowDown' || e.key === 'PageDown')) {
+      if ((slides.length > 1 || projectOrder.length > 1) && (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown')) {
         e.preventDefault();
         goTo((targetSlideIndex === null ? index : targetSlideIndex) + 1);
       }
-      if ((slides.length > 1 || projectOrder.length > 1) && (e.key === 'ArrowUp' || e.key === 'PageUp')) {
+      if ((slides.length > 1 || projectOrder.length > 1) && (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp')) {
         e.preventDefault();
         goTo((targetSlideIndex === null ? index : targetSlideIndex) - 1);
       }
