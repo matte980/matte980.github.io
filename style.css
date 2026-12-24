@@ -2890,10 +2890,6 @@ html.has-site-sidebar .text-index-content .science-text-card-subtitle {
   font-size: 0.68rem;
 }
 
-.science-projects-cta {
-  display: none;
-}
-
 .project-index-list {
   width: 100%;
 }
@@ -2997,7 +2993,7 @@ html.has-site-sidebar .project-index-frame {
     padding: max(4.75rem, calc(env(safe-area-inset-top) + 3.5rem)) 1.4rem 4.75rem;
     gap: 1.2rem;
     overflow-y: auto;
-    overscroll-behavior: contain;
+    overscroll-behavior-y: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -3027,25 +3023,6 @@ html.has-site-sidebar .project-index-frame {
     line-height: 1.45;
   }
 
-  html.has-site-sidebar .science-projects-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.65rem 0.95rem;
-    background: rgba(26, 26, 24, 0.025);
-    color: var(--text);
-    font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  html.has-site-sidebar .science-projects-cta span {
-    font-size: 1rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

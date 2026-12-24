@@ -301,7 +301,6 @@
 
     const closeButton = sidebar.querySelector('.site-sidebar-close');
     const mobileQuery = window.matchMedia(MOBILE_QUERY);
-    const openProjectsButton = document.querySelector('[data-open-site-sidebar]');
 
     sidebar.addEventListener('wheel', function(event) {
       if (mobileQuery.matches || event.ctrlKey || event.metaKey || event.shiftKey
@@ -329,18 +328,11 @@
       sidebar.inert = mobileQuery.matches && !mobileOpen;
       toggle.setAttribute('aria-expanded', String(mobileOpen));
       toggle.setAttribute('aria-label', mobileOpen ? 'Close navigation' : 'Open navigation');
-      if (openProjectsButton) openProjectsButton.setAttribute('aria-expanded', String(mobileOpen));
     }
 
     toggle.addEventListener('click', function() {
       setMenuOpen(!root.classList.contains('site-nav-open'));
     });
-    if (openProjectsButton) {
-      openProjectsButton.setAttribute('aria-controls', sidebar.id);
-      openProjectsButton.addEventListener('click', function() {
-        setMenuOpen(true);
-      });
-    }
     closeButton.addEventListener('click', function() {
       setMenuOpen(false);
       toggle.focus();
