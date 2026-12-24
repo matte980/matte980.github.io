@@ -92,16 +92,16 @@
         }
       },
       work: {
-        indexPage: 'science/',
+        indexPage: 'inside-research/',
         indexLabel: SITE_LABELS.work,
-        imageDirectory: 'Science',
-        order: ['lupo', 'infn', 'cern', 'infn-legnaro', 'opd', 'virgo', 'pasturs'],
+        imageDirectory: 'Inside Research',
+        order: ['infn', 'cern', 'opd', 'infn-legnaro', 'virgo', 'pasturs'],
         projects: {
           worknote: {
             pageTitle: 'Work Note',
             altLabel: 'Work Note',
             folder: 'Work Note',
-            basePath: 'images/Science/Work Note',
+            basePath: 'images/Inside Research/Work Note',
             introTextFile: 'IntroWorkNote.txt',
             introTextPath: 'Intro/IntroWorkNote.txt',
             introLabel: 'Work Note',
@@ -138,7 +138,7 @@
             altLabel: 'INFN Legnaro',
             altContext: 'Photograph from the INFN Legnaro particle accelerator laboratories',
             folder: 'INFN Legnaro',
-            basePath: 'images/Science/INFN Legnaro',
+            basePath: 'images/Inside Research/INFN Legnaro',
             introTextFile: 'IntroINFN_Legnaro.txt',
             introTextPath: 'Intro/IntroINFN_Legnaro.txt',
             introLabel: 'INFN Legnaro',
@@ -186,12 +186,19 @@
             zeroPad: 2,
             count: 24
           },
+        }
+      },
+      habitare: {
+        indexPage: 'habitare/',
+        indexLabel: SITE_LABELS.habitare,
+        order: ['lupo', 'afterdark', 'uomo-selvatico', 'proof-of-existence', 'between-the-water-and-us'],
+        projects: {
           lupo: {
             pageTitle: 'The Wolf',
             altLabel: 'The Wolf',
             altContext: 'Photograph from an ongoing project on wolves in Casentino',
             folder: 'The Wolf',
-            basePath: 'images/Science/The Wolf',
+            basePath: 'images/habitare/The Wolf',
             introTextFile: 'IntroLupo.txt',
             introTextPath: 'Intro/IntroLupo.txt',
             introLabel: 'The Wolf',
@@ -222,14 +229,7 @@
               'Lupo_23.jpg',
               'Lupo_24.jpg'
             ]
-          }
-        }
-      },
-      habitare: {
-        indexPage: 'habitare/',
-        indexLabel: SITE_LABELS.habitare,
-        order: ['afterdark', 'uomo-selvatico', 'proof-of-existence', 'between-the-water-and-us'],
-        projects: {
+          },
           afterdark: {
             pageTitle: 'After Dark',
             altLabel: 'After Dark',
@@ -315,6 +315,9 @@
 
     if (parsedSection === 'habitare' && parsedSlug === 'take-me-out') {
       parsedSlug = 'afterdark';
+    }
+    if (parsedSection === 'work' && parsedSlug === 'lupo') {
+      parsedSection = 'habitare';
     }
     if ((parsedSection === 'habitare' || parsedSection === 'research') && parsedSlug === 'stars') {
       parsedSection = 'habitare';
@@ -575,7 +578,7 @@
       };
     }
 
-    function renderIntroSlide(labelValue, textValue, hasImages) {
+    function renderIntroSlide(labelValue, textValue, hasImages, hasProjectDivider) {
       if (!textValue) return '';
 
       const parsed = parseIntroTextContent(textValue);
@@ -586,7 +589,7 @@
       const textMarkup = parsed.text
         ? '<p class="intro-slide-text">' + escapeHtml(parsed.text) + '</p>'
         : '';
-      return '<div class="slide slide--intro active" data-intro-slide="true">'
+      return '<div class="slide slide--intro' + (hasProjectDivider ? ' has-project-divider' : '') + ' active" data-intro-slide="true">'
         + '<div class="intro-slide-content">'
         + '<p class="intro-slide-label">' + label + '</p>'
         + subtitleMarkup
@@ -677,7 +680,12 @@
         const existing = results[0];
         const resolvedIntroText = results[1];
         const validImages = existing.filter(function(item) { return item !== null; });
-        const introSlideMarkup = renderIntroSlide(p.introLabel, resolvedIntroText, validImages.length > 0);
+        const introSlideMarkup = renderIntroSlide(
+          p.introLabel,
+          resolvedIntroText,
+          validImages.length > 0,
+          projectOrder.length > 1
+        );
         const hasIntro = introSlideMarkup !== '';
         if (validImages.length === 0 && !hasIntro) {
           fragments.push('<div class="slide active"><p>No images found.</p></div>');

@@ -44,7 +44,7 @@
     if (typeof ResizeObserver !== 'undefined') {
       const observer = new ResizeObserver(update);
       observer.observe(content);
-      const copy = content.querySelector('.science-text-card-copy');
+      const copy = content.querySelector('.section-intro-copy');
       if (copy) observer.observe(copy);
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
@@ -118,6 +118,16 @@
     });
   }
 
+  function setupImageInteractionGuards() {
+    function preventImageAction(event) {
+      if (!(event.target instanceof Element) || !event.target.closest('img')) return;
+      event.preventDefault();
+    }
+
+    document.addEventListener('contextmenu', preventImageAction, true);
+    document.addEventListener('dragstart', preventImageAction, true);
+  }
+
   function setupScrollHint() {
     const frame = document.querySelector('.work-frame');
     const hint = document.querySelector('.scroll-hint');
@@ -178,25 +188,25 @@
       '<button class="site-sidebar-close" type="button" aria-label="Close navigation">×</button>',
       '<a class="site-sidebar-brand" href="/" aria-label="Matteo Monzali, home"><span class="site-sidebar-brand-first">Matteo</span><span class="site-sidebar-brand-last">Monzali</span></a>',
       '<nav class="site-sidebar-nav" aria-label="Main navigation">',
-      '<div class="site-sidebar-section" data-sidebar-group="science">',
-      '<a href="/science/" data-sidebar-section="science" aria-controls="scienceProjects" aria-expanded="false">Science</a>',
-      '<div class="site-sidebar-projects" id="scienceProjects" role="group" aria-label="Science projects">',
-      '<a href="/gallery.html#work/lupo" data-sidebar-project="work/lupo">The Wolf (ongoing)</a>',
-      '<a href="/gallery.html#work/infn" data-sidebar-project="work/infn">INFN Firenze</a>',
-      '<a href="/gallery.html#work/cern" data-sidebar-project="work/cern">CERN</a>',
-      '<a href="/gallery.html#work/infn-legnaro" data-sidebar-project="work/infn-legnaro">INFN Legnaro</a>',
-      '<a href="/gallery.html#work/opd" data-sidebar-project="work/opd">Opificio delle Pietre Dure</a>',
-      '<a href="/gallery.html#work/virgo" data-sidebar-project="work/virgo">EGO VIRGO</a>',
-      '<a href="/gallery.html#work/pasturs" data-sidebar-project="work/pasturs">PASTURS</a>',
-      '</div>',
-      '</div>',
       '<div class="site-sidebar-section" data-sidebar-group="habitare">',
       '<a href="/habitare/" data-sidebar-section="habitare" aria-controls="habitareProjects" aria-expanded="false">Habitāre</a>',
       '<div class="site-sidebar-projects" id="habitareProjects" role="group" aria-label="Habitāre projects">',
+      '<a href="/gallery.html#habitare/lupo" data-sidebar-project="habitare/lupo">The Wolf (ongoing)</a>',
       '<a href="/gallery.html#habitare/afterdark" data-sidebar-project="habitare/afterdark">After Dark</a>',
       '<a href="/gallery.html#habitare/uomo-selvatico" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
       '<a href="/gallery.html#habitare/proof-of-existence" data-sidebar-project="habitare/proof-of-existence">Proof of Existence</a>',
       '<a href="/gallery.html#habitare/between-the-water-and-us" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
+      '</div>',
+      '</div>',
+      '<div class="site-sidebar-section" data-sidebar-group="inside-research">',
+      '<a href="/inside-research/" data-sidebar-section="inside-research" aria-controls="insideResearchProjects" aria-expanded="false">Inside Research</a>',
+      '<div class="site-sidebar-projects" id="insideResearchProjects" role="group" aria-label="Inside Research projects">',
+      '<a href="/gallery.html#work/infn" data-sidebar-project="work/infn">INFN Firenze</a>',
+      '<a href="/gallery.html#work/cern" data-sidebar-project="work/cern">CERN</a>',
+      '<a href="/gallery.html#work/opd" data-sidebar-project="work/opd">Opificio delle Pietre Dure</a>',
+      '<a href="/gallery.html#work/infn-legnaro" data-sidebar-project="work/infn-legnaro">INFN Legnaro</a>',
+      '<a href="/gallery.html#work/virgo" data-sidebar-project="work/virgo">EGO VIRGO</a>',
+      '<a href="/gallery.html#work/pasturs" data-sidebar-project="work/pasturs">PASTURS</a>',
       '</div>',
       '</div>',
       '<a href="/bio/" data-sidebar-section="bio">Bio</a>',
@@ -254,14 +264,14 @@
       let activeProject = '';
       let isSectionIndex = false;
 
-      if (pathname === '/science/') {
-        activeSection = 'science';
+      if (pathname === '/inside-research/') {
+        activeSection = 'inside-research';
         isSectionIndex = true;
       } else if (pathname === '/habitare/') {
         activeSection = 'habitare';
         isSectionIndex = true;
       } else if (pathname === '/gallery.html' && hashParts.length > 1) {
-        if (hashParts[0] === 'work') activeSection = 'science';
+        if (hashParts[0] === 'work') activeSection = 'inside-research';
         if (hashParts[0] === 'habitare') activeSection = 'habitare';
         activeProject = hashParts[0] + '/' + hashParts[1];
       } else if (pathname === '/bio/') {
@@ -377,12 +387,14 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', setupSiteSidebar);
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
+    document.addEventListener('DOMContentLoaded', setupImageInteractionGuards);
     document.addEventListener('DOMContentLoaded', setupScrollHint);
     document.addEventListener('DOMContentLoaded', setupTextIndexScroll);
     document.addEventListener('DOMContentLoaded', setupProjectImageBounds);
   } else {
     setupSiteSidebar();
     setupFadeNavigation();
+    setupImageInteractionGuards();
     setupScrollHint();
     setupTextIndexScroll();
     setupProjectImageBounds();

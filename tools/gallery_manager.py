@@ -138,7 +138,7 @@ class GalleryManager:
 
     def discover_projects(self):
         roots = [
-            REPO_ROOT / "images" / "Science",
+            REPO_ROOT / "images" / "Inside Research",
             REPO_ROOT / "images" / "habitare",
             REPO_ROOT / "images" / "AI",
             REPO_ROOT / "images",
@@ -159,7 +159,7 @@ class GalleryManager:
 
         personal_root = REPO_ROOT / "images"
         for child in sorted(personal_root.iterdir(), key=lambda item: item.name.lower()):
-            if child.is_dir() and child.name not in {"Res", "Logos", "Hero", "Science", "habitare", "AI", "Commercial"}:
+            if child.is_dir() and child.name not in {"Res", "Logos", "Hero", "Inside Research", "habitare", "AI", "Commercial"}:
                 key = str(child.resolve())
                 if key not in seen:
                     seen.add(key)
