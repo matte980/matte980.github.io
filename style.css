@@ -1882,28 +1882,15 @@ body.fade-out {
 
 .bio-history {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--bio-portrait-width);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'exhibitions portrait'
-    'education portrait';
+    'exhibitions'
+    'education';
   column-gap: 2rem;
   row-gap: clamp(2.5rem, 5vw, 4rem);
   align-items: start;
   margin-top: clamp(3rem, 6vw, 5rem);
   padding-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.bio-history-portrait {
-  grid-area: portrait;
-  align-self: center;
-  margin: 0;
-  transform: translate(0, -50px);
-}
-
-.bio-history-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .bio-history-section:first-child {
@@ -2044,7 +2031,7 @@ body.fade-out {
   }
 
   .bio-history {
-    grid-template-columns: minmax(0, 1fr) clamp(180px, 26vw, 230px);
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2129,14 +2116,7 @@ body.fade-out {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'exhibitions'
-      'portrait'
       'education';
-  }
-
-  .bio-history-portrait {
-    width: min(100%, 22rem);
-    justify-self: center;
-    transform: none;
   }
 }
 
