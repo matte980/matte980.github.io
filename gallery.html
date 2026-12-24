@@ -598,7 +598,8 @@
     }
 
     function renderProjectScrollHint() {
-      return '<button class="hero-scroll-hint project-scroll-hint" type="button" aria-label="Scroll to the next photograph"><span aria-hidden="true">↓</span></button>';
+      return '<button class="hero-scroll-hint project-scroll-hint" type="button" aria-label="Scroll to the next photograph">'
+        + '<span aria-hidden="true">↓</span><span class="project-scroll-hint-text" aria-hidden="true">Tap here or swipe up</span></button>';
     }
 
     function updateIntroScrollIndicator(intro) {
@@ -1165,6 +1166,13 @@
       index = entryEdge === 'end' ? slides.length - 1 : 0;
       targetSlideIndex = null;
       slides[index].classList.add('active');
+      if (entryEdge !== 'end'
+          && window.matchMedia('(max-width: 700px), (max-height: 500px) and (pointer: coarse)').matches
+          && !sessionStorage.getItem('gallery-touch-hint-shown')
+          && slides[index].querySelector('.project-scroll-hint')) {
+        slides[index].classList.add('show-mobile-gallery-hint');
+        sessionStorage.setItem('gallery-touch-hint-shown', 'true');
+      }
       slideshowEl.scrollTo({ top: slides[index].offsetTop, behavior: 'instant' });
       slideshowEl.style.setProperty('--gallery-transition-scale', '1');
       const intro = slides.find(function(slideEl) { return slideEl.classList.contains('slide--intro'); });

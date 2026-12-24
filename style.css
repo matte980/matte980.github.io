@@ -1586,6 +1586,10 @@ body.fade-out {
   cursor: none;
 }
 
+.project-scroll-hint-text {
+  display: none;
+}
+
 .slide:not(.slide--intro) .project-scroll-hint {
   color: #fff;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
@@ -1635,6 +1639,23 @@ body.fade-out {
 @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   .slide--intro {
     padding: 2.2rem 2.2rem calc(1.2rem + 54px + 1rem);
+  }
+
+  .project-scroll-hint {
+    width: max-content;
+    min-width: 2.75rem;
+    height: auto;
+    min-height: 2.75rem;
+    padding: 0.2rem 0.75rem;
+  }
+
+  .show-mobile-gallery-hint .project-scroll-hint-text {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: none;
   }
 }
 
