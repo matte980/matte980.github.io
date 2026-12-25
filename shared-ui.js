@@ -345,12 +345,12 @@
       '<div class="site-sidebar-section" data-sidebar-group="inside-research">',
       '<a href="/inside-research/" data-sidebar-section="inside-research" aria-controls="insideResearchProjects" aria-expanded="false">Inside Research</a>',
       '<div class="site-sidebar-projects" id="insideResearchProjects" role="group" aria-label="Inside Research projects">',
-      '<a href="/gallery.html#work/infn" data-sidebar-project="work/infn">INFN Firenze</a>',
-      '<a href="/gallery.html#work/cern" data-sidebar-project="work/cern">CERN</a>',
-      '<a href="/gallery.html#work/opd" data-sidebar-project="work/opd">Opificio delle Pietre Dure</a>',
-      '<a href="/gallery.html#work/infn-legnaro" data-sidebar-project="work/infn-legnaro">INFN Legnaro</a>',
-      '<a href="/gallery.html#work/virgo" data-sidebar-project="work/virgo">EGO VIRGO</a>',
-      '<a href="/gallery.html#work/pasturs" data-sidebar-project="work/pasturs">PASTURS</a>',
+      '<a href="/gallery.html#inside-research/infn" data-sidebar-project="inside-research/infn">INFN Firenze</a>',
+      '<a href="/gallery.html#inside-research/cern" data-sidebar-project="inside-research/cern">CERN</a>',
+      '<a href="/gallery.html#inside-research/opd" data-sidebar-project="inside-research/opd">Opificio delle Pietre Dure</a>',
+      '<a href="/gallery.html#inside-research/infn-legnaro" data-sidebar-project="inside-research/infn-legnaro">INFN Legnaro</a>',
+      '<a href="/gallery.html#inside-research/virgo" data-sidebar-project="inside-research/virgo">EGO VIRGO</a>',
+      '<a href="/gallery.html#inside-research/pasturs" data-sidebar-project="inside-research/pasturs">PASTURS</a>',
       '</div>',
       '</div>',
       '<a href="/bio/" data-sidebar-section="bio">Bio</a>',
@@ -415,7 +415,7 @@
         activeSection = 'habitare';
         isSectionIndex = true;
       } else if (pathname === '/gallery.html' && hashParts.length > 1) {
-        if (hashParts[0] === 'work') activeSection = 'inside-research';
+        if (hashParts[0] === 'inside-research') activeSection = 'inside-research';
         if (hashParts[0] === 'habitare') activeSection = 'habitare';
         activeProject = hashParts[0] + '/' + hashParts[1];
       } else if (pathname === '/bio/') {

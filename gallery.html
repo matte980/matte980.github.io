@@ -91,9 +91,9 @@
           }
         }
       },
-      work: {
+      'inside-research': {
         indexPage: 'inside-research/',
-        indexLabel: SITE_LABELS.work,
+        indexLabel: SITE_LABELS['inside-research'],
         imageDirectory: 'Inside Research',
         order: ['infn', 'cern', 'opd', 'infn-legnaro', 'virgo', 'pasturs'],
         projects: {
@@ -309,6 +309,9 @@
     if (parsedSection === 'work' && parsedSlug === 'lupo') {
       parsedSection = 'habitare';
     }
+    if (parsedSection === 'work') {
+      parsedSection = 'inside-research';
+    }
     if ((parsedSection === 'habitare' || parsedSection === 'research') && parsedSlug === 'stars') {
       parsedSection = 'habitare';
       parsedSlug = 'proof-of-existence';
@@ -350,7 +353,7 @@
       const title = p.pageTitle + ' | Matteo Monzali';
       const sectionDescriptions = {
         personal: 'Personal documentary and environmental photography by Matteo Monzali.',
-        work: 'Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.',
+        'inside-research': 'Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.',
         habitare: 'Photography projects by Matteo Monzali exploring coexistence between people, animals and landscapes.'
       };
       const sourceDescription = typeof introText === 'string'

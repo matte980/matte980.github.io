@@ -1,7 +1,7 @@
 window.SITE_NAV = {
   brand: 'Matteo Monzali',
   personal: 'Human nature',
-  work: 'Inside Research',
+  'inside-research': 'Inside Research',
   habitare: 'Habitāre'
 };
 
