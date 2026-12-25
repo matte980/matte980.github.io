@@ -2824,6 +2824,18 @@ html.has-site-sidebar .scroll-hint {
     padding: 5rem 1rem 1rem;
   }
 
+  .corporate-gallery-images {
+    gap: 8rem;
+  }
+
+  .corporate-gallery-image {
+    height: auto;
+  }
+
+  .corporate-gallery-images img {
+    max-height: calc(100dvh - 2rem);
+  }
+
   html.has-site-sidebar .hero-image {
     inset: 1rem;
   }
