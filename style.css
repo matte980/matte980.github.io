@@ -113,6 +113,24 @@ body.fade-out {
   animation: heroScrollHint 1.8s ease-in-out infinite;
 }
 
+.section-scroll-hint {
+  width: max-content;
+  height: auto;
+  gap: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+
+.section-scroll-hint-label {
+  font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: none !important;
+}
+
 @keyframes heroScrollHint {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(4px); }
@@ -1673,7 +1691,7 @@ body.fade-out {
   position: fixed;
   z-index: 6;
   pointer-events: none;
-  color: var(--text);
+  color: #fff;
   background: transparent;
   padding: 0;
   font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
@@ -1681,6 +1699,7 @@ body.fade-out {
   font-size: 0.8rem;
   letter-spacing: 0.09em;
   text-shadow: none;
+  mix-blend-mode: difference;
   opacity: 0;
   transform: translateY(-50%);
   transition: opacity 0.16s ease, color 0.14s ease, text-shadow 0.14s ease;
@@ -1688,11 +1707,6 @@ body.fade-out {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-}
-
-.cursor-counter.is-on-image {
-  color: #fff;
-  text-shadow: 0 1px 7px rgba(0, 0, 0, 0.55), 0 0 2px rgba(0, 0, 0, 0.45);
 }
 
 .cursor-counter.is-visible {
@@ -2877,7 +2891,14 @@ html.has-site-sidebar .text-index-frame .gallery-header {
   display: none;
 }
 
-html.has-site-sidebar .text-index-content {
+html.has-site-sidebar .text-index-content.slide--intro {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding-bottom: calc(2.2rem + 3.5rem);
+}
+
+html.has-site-sidebar .text-index-content:not(.slide--intro) {
   display: flex;
   flex: 1;
   align-items: flex-start;
@@ -2889,7 +2910,7 @@ html.has-site-sidebar .text-index-content {
   overflow: hidden;
 }
 
-html.has-site-sidebar .text-index-content .section-intro-copy {
+html.has-site-sidebar .text-index-content:not(.slide--intro) .section-intro-copy {
   width: min(100%, 680px);
   gap: clamp(0.8rem, 2.2vh, 1.4rem);
   font-size: clamp(1rem, 1.3vw, 1.28rem);
@@ -2897,8 +2918,55 @@ html.has-site-sidebar .text-index-content .section-intro-copy {
   text-align: left;
 }
 
-html.has-site-sidebar .text-index-content .section-intro-subtitle {
+html.has-site-sidebar .text-index-content:not(.slide--intro) .section-intro-subtitle {
   font-size: 0.68rem;
+}
+
+.text-index-content.has-two-columns .section-intro-copy {
+  width: min(100%, 1100px);
+  flex-shrink: 0;
+  gap: 0;
+  font-size: clamp(0.84rem, 1.47vw, 1.3rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-align: justify;
+}
+
+.text-index-content.has-two-columns {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: 8.75rem;
+  padding-bottom: 1.5rem;
+  max-height: calc(100dvh - 9rem);
+}
+
+.text-index-content.has-two-columns::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+.text-index-content.has-two-columns .section-intro-subtitle {
+  margin: 0 0 1.5rem;
+}
+
+.text-index-content.has-two-columns .section-intro-text {
+  column-count: 2;
+  column-gap: 3rem;
+  column-fill: balance;
+  column-rule: none;
+}
+
+.section-intro-paragraph {
+  display: block;
+  margin: 0 0 1em;
+}
+
+.section-intro-paragraph:last-child {
+  margin-bottom: 0;
 }
 
 .project-index-list {
@@ -2996,7 +3064,7 @@ html.has-site-sidebar .project-index-frame {
     font-size: 1.25rem;
   }
 
-  html.has-site-sidebar .text-index-content {
+  html.has-site-sidebar .text-index-content:not(.slide--intro) {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -3009,29 +3077,33 @@ html.has-site-sidebar .project-index-frame {
     -webkit-overflow-scrolling: touch;
   }
 
-  html.has-site-sidebar .text-index-content::-webkit-scrollbar {
+  html.has-site-sidebar .text-index-content:not(.slide--intro)::-webkit-scrollbar {
     display: none;
   }
 
-  html.has-site-sidebar .text-index-content > :first-child {
+  html.has-site-sidebar .text-index-content:not(.slide--intro) > :first-child {
     margin-top: auto;
   }
 
-  html.has-site-sidebar .text-index-content > :last-child {
+  html.has-site-sidebar .text-index-content:not(.slide--intro) > :last-child {
     margin-bottom: auto;
   }
 
-  html.has-site-sidebar .text-index-content .section-intro-copy {
+  html.has-site-sidebar .text-index-content:not(.slide--intro) .section-intro-copy {
     flex-shrink: 0;
     gap: 0.85rem;
     font-size: clamp(1.08rem, 4.7vw, 1.3rem);
     line-height: 1.38;
   }
 
-  html.has-site-sidebar .text-index-content .section-intro-subtitle {
+  html.has-site-sidebar .text-index-content:not(.slide--intro) .section-intro-subtitle {
     font-size: 0.68rem;
     letter-spacing: 0.1em;
     line-height: 1.45;
+  }
+
+  html.has-site-sidebar .habitare-index-frame .text-index-content.slide--intro {
+    padding-bottom: calc(1.2rem + 54px + 1rem);
   }
 
 }

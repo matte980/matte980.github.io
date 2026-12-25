@@ -20,6 +20,128 @@
     thumb.style.top = thumbTop + 'px';
   }
 
+  function setupSectionIntroText() {
+    const textElement = document.querySelector('[data-section-intro-text]');
+    const subtitleElement = document.querySelector('[data-section-intro-subtitle]');
+    if (!textElement) return;
+
+    const filePath = textElement.getAttribute('data-section-intro-file');
+    if (!filePath) {
+      setupSectionIntroLayout();
+      return;
+    }
+
+    fetch(filePath, { cache: 'no-store' })
+      .then(function(response) {
+        if (!response.ok) throw new Error('Unable to load section introduction');
+        return response.text();
+      })
+      .then(function(text) {
+        const paragraphs = text.replace(/\r\n?/g, '\n').split(/\n\s*\n/).map(function(part) {
+          return part.trim();
+        }).filter(Boolean);
+        if (!paragraphs.length) return;
+        if (subtitleElement) subtitleElement.innerHTML = formatSectionIntroInline(paragraphs.shift());
+        textElement.innerHTML = formatSectionIntroInline(paragraphs.join('\n\n'));
+        setupSectionIntroLayout();
+      })
+      .catch(function(error) {
+        console.warn('Unable to load section introduction:', filePath, error);
+        setupSectionIntroLayout();
+      });
+  }
+
+  function formatSectionIntroInline(text) {
+    const escaped = String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return escaped
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  function setupSectionIntroLayout() {
+    const frame = document.querySelector('.text-index-frame');
+    const content = frame && frame.querySelector('.text-index-content');
+    const copy = content && (content.querySelector('[data-section-intro-copy]') || content.querySelector('.section-intro-copy'));
+    const text = copy && (copy.querySelector('[data-section-intro-text]') || copy.querySelector('.section-intro-text'));
+    if (!frame || !content || !copy || !text) return;
+
+    content.classList.remove('has-two-columns');
+    content.classList.remove('has-wide-intro');
+    frame.classList.remove('has-two-column-intro');
+    copy.classList.remove('has-two-columns', 'is-scrollable');
+    copy.removeAttribute('tabindex');
+    copy.removeAttribute('role');
+    copy.removeAttribute('aria-label');
+
+    if (copy.classList.contains('intro-slide-content')) {
+      const isDesktop = !window.matchMedia(MOBILE_QUERY).matches;
+      const style = window.getComputedStyle(content);
+      const availableHeight = content.clientHeight
+        - parseFloat(style.paddingTop || 0)
+        - parseFloat(style.paddingBottom || 0);
+      if (availableHeight <= 0 || content.clientWidth <= 0) return;
+
+      if (isDesktop) {
+        content.classList.add('has-wide-intro');
+        const wideStyle = window.getComputedStyle(content);
+        const availableWidth = content.clientWidth
+          - parseFloat(wideStyle.paddingLeft || 0)
+          - parseFloat(wideStyle.paddingRight || 0);
+        if (availableWidth >= 350) {
+          copy.classList.add('has-two-columns');
+        } else {
+          content.classList.remove('has-wide-intro');
+        }
+      } else if (copy.scrollHeight > availableHeight) {
+        content.classList.add('has-wide-intro');
+        const wideStyle = window.getComputedStyle(content);
+        const availableWidth = content.clientWidth
+          - parseFloat(wideStyle.paddingLeft || 0)
+          - parseFloat(wideStyle.paddingRight || 0);
+        if (availableWidth >= 550) {
+          copy.classList.add('has-two-columns');
+        } else {
+          content.classList.remove('has-wide-intro');
+        }
+      }
+
+      if (isDesktop && copy.classList.contains('has-two-columns')) {
+        text.style.removeProperty('font-size');
+        let fontSize = parseFloat(window.getComputedStyle(text).fontSize);
+        while (copy.scrollHeight > availableHeight && fontSize > 7) {
+          fontSize = Math.max(7, fontSize - 0.5);
+          text.style.fontSize = fontSize + 'px';
+        }
+      }
+
+      if (!isDesktop && copy.scrollHeight > availableHeight) {
+        copy.classList.add('is-scrollable');
+        copy.setAttribute('tabindex', '0');
+        copy.setAttribute('role', 'region');
+        copy.setAttribute('aria-label', 'Project introduction');
+      }
+      return;
+    }
+
+    if (window.matchMedia(MOBILE_QUERY).matches) return;
+
+    const textLength = text.textContent.trim().length;
+    const frameStyle = window.getComputedStyle(content);
+    const availableHeight = content.clientHeight
+      - parseFloat(frameStyle.paddingTop || 0)
+      - parseFloat(frameStyle.paddingBottom || 0);
+    const tooTall = copy.scrollHeight > availableHeight;
+    if (textLength >= 650 || tooTall) {
+      content.classList.add('has-two-columns');
+      frame.classList.add('has-two-column-intro');
+    }
+  }
+
   function setupTextIndexScroll() {
     const frame = document.querySelector('.text-index-frame');
     const content = frame && frame.querySelector('.text-index-content');
@@ -27,24 +149,31 @@
     if (!content || !indicator) return;
 
     const mobileQuery = window.matchMedia(MOBILE_QUERY);
+    const copy = content.querySelector('[data-section-intro-copy], .section-intro-copy');
+    let keyboardScrollTarget = null;
     function update() {
-      const scrollable = mobileQuery.matches && content.scrollHeight > content.clientHeight + 1;
+      const scrollTarget = content.querySelector('.intro-slide-content.is-scrollable') || content;
+      const scrollable = mobileQuery.matches && scrollTarget.scrollHeight > scrollTarget.clientHeight + 1;
       frame.classList.toggle('has-scrollable-intro', scrollable);
-      if (scrollable) {
-        content.setAttribute('tabindex', '0');
-        updateScrollIndicator(content, indicator, frame, -12);
-      } else {
-        content.removeAttribute('tabindex');
+      if (keyboardScrollTarget && keyboardScrollTarget !== scrollTarget) {
+        keyboardScrollTarget.removeAttribute('tabindex');
       }
+      if (scrollable) {
+        scrollTarget.setAttribute('tabindex', '0');
+        updateScrollIndicator(scrollTarget, indicator, frame, -12);
+      } else {
+        scrollTarget.removeAttribute('tabindex');
+      }
+      keyboardScrollTarget = scrollable ? scrollTarget : null;
     }
 
     content.addEventListener('scroll', update, { passive: true });
+    if (copy) copy.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     mobileQuery.addEventListener('change', update);
     if (typeof ResizeObserver !== 'undefined') {
       const observer = new ResizeObserver(update);
       observer.observe(content);
-      const copy = content.querySelector('.section-intro-copy');
       if (copy) observer.observe(copy);
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
@@ -389,15 +518,23 @@
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
     document.addEventListener('DOMContentLoaded', setupImageInteractionGuards);
     document.addEventListener('DOMContentLoaded', setupScrollHint);
+    document.addEventListener('DOMContentLoaded', setupSectionIntroText);
     document.addEventListener('DOMContentLoaded', setupTextIndexScroll);
     document.addEventListener('DOMContentLoaded', setupProjectImageBounds);
+    window.addEventListener('resize', setupSectionIntroLayout);
   } else {
     setupSiteSidebar();
     setupFadeNavigation();
     setupImageInteractionGuards();
     setupScrollHint();
+    setupSectionIntroText();
     setupTextIndexScroll();
     setupProjectImageBounds();
+    window.addEventListener('resize', setupSectionIntroLayout);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(setupSectionIntroLayout);
   }
 
   window.navigateWithFade = navigateWithFade;
