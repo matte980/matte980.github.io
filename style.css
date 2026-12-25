@@ -3102,7 +3102,7 @@ html.has-site-sidebar .project-index-frame {
     line-height: 1.45;
   }
 
-  html.has-site-sidebar .habitare-index-frame .text-index-content.slide--intro {
+  html.has-site-sidebar .text-index-frame .text-index-content.slide--intro {
     padding-bottom: calc(1.2rem + 54px + 1rem);
   }
 

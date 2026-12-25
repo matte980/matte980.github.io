@@ -79,6 +79,8 @@
     copy.removeAttribute('aria-label');
 
     if (copy.classList.contains('intro-slide-content')) {
+      copy.style.removeProperty('width');
+      text.style.removeProperty('font-size');
       const isDesktop = !window.matchMedia(MOBILE_QUERY).matches;
       const style = window.getComputedStyle(content);
       const availableHeight = content.clientHeight
@@ -111,7 +113,20 @@
       }
 
       if (isDesktop && copy.classList.contains('has-two-columns')) {
-        text.style.removeProperty('font-size');
+        if (copy.scrollHeight <= availableHeight) {
+          let minWidth = Math.min(900, Math.floor(copy.getBoundingClientRect().width));
+          let maxWidth = Math.floor(copy.getBoundingClientRect().width);
+          while (minWidth < maxWidth) {
+            const width = Math.floor((minWidth + maxWidth) / 2);
+            copy.style.width = width + 'px';
+            if (copy.scrollHeight <= availableHeight) {
+              maxWidth = width;
+            } else {
+              minWidth = width + 1;
+            }
+          }
+          copy.style.width = maxWidth + 'px';
+        }
         let fontSize = parseFloat(window.getComputedStyle(text).fontSize);
         while (copy.scrollHeight > availableHeight && fontSize > 7) {
           fontSize = Math.max(7, fontSize - 0.5);
