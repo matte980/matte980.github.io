@@ -360,6 +360,7 @@
       '<div class="bio-socials site-sidebar-socials">',
       '<a class="bio-social-link" href="https://www.instagram.com/matte.monza/" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="/images/Res/Instagram.png" alt=""></a>',
       '<a class="bio-social-link" href="https://www.linkedin.com/in/matteo-monzali/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="/images/Res/Linkedin.svg" alt=""></a>',
+      '<a class="bio-social-link" href="https://www.youtube.com/@MatteMonza" target="_blank" rel="noreferrer" aria-label="YouTube"><img src="/images/Res/Youtube.png" alt=""></a>',
       '</div>',
       '<div class="site-sidebar-contacts">',
       '<a href="tel:+393893429929">+39 389 3429929</a>',
