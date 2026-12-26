@@ -2563,25 +2563,35 @@ html.has-site-sidebar .corporate-gallery {
 .corporate-gallery h1 {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 300;
-  font-size: clamp(22px, 3.5vw, 38px);
+  font-size: clamp(20px, 2.8vw, 32px);
   margin-bottom: 1.25rem;
   color: var(--text);
   line-height: 1.25;
 }
 
 .corporate-intro {
-  max-width: 760px;
+  max-width: 1100px;
   margin: 0 0 clamp(2.5rem, 6vw, 5rem);
   color: var(--text-soft);
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(0.84rem, 1.47vw, 1.3rem);
+  font-size: clamp(0.78rem, 1.15vw, 1.08rem);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.45;
   text-align: left;
+}
+
+.corporate-copy {
+  column-count: 2;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  column-fill: balance;
 }
 
 .corporate-intro p {
   margin-bottom: 1rem;
+}
+
+.corporate-copy p {
+  break-inside: avoid-column;
 }
 
 .corporate-intro a {
@@ -2594,10 +2604,31 @@ html.has-site-sidebar .corporate-gallery {
   font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif;
   margin-bottom: 0.75rem !important;
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.5rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.corporate-scroll-hint {
+  position: fixed;
+  left: clamp(1.25rem, 3vw, 3rem);
+  bottom: clamp(1.25rem, 3vw, 3rem);
+  transform: none;
+  justify-items: start;
+  z-index: 6;
+  opacity: 1;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.corporate-scroll-hint.is-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+html.has-site-sidebar .corporate-scroll-hint {
+  left: calc(var(--site-sidebar-width) + clamp(1.25rem, 3vw, 3rem));
 }
 
 .corporate-gallery .collab-section {
@@ -2608,6 +2639,12 @@ html.has-site-sidebar .corporate-gallery {
   display: flex;
   flex-direction: column;
   gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+@media (max-width: 700px) {
+  .corporate-copy {
+    column-count: 1;
+  }
 }
 
 .corporate-gallery-image {
@@ -2899,6 +2936,11 @@ html.has-site-sidebar .scroll-hint {
 
   html.has-site-sidebar .scroll-hint {
     left: 50%;
+  }
+
+  html.has-site-sidebar .corporate-scroll-hint {
+    left: 1rem;
+    bottom: 1rem;
   }
 }
 
