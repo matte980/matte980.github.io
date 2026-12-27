@@ -2,6 +2,10 @@
   const OPEN_MENU_KEY = 'open-sidebar-on-page:';
   const MOBILE_QUERY = '(max-width: 700px), (max-height: 500px) and (pointer: coarse)';
   const root = document.documentElement;
+  const italian = root.lang === 'it';
+  const routes = italian
+    ? { home: '/it/', habitare: '/it/habitare/', research: '/it/dentro-la-ricerca/', bio: '/it/biografia/', corporate: '/it/aziende-eventi/', gallery: '/it/gallery.html' }
+    : { home: '/', habitare: '/habitare/', research: '/inside-research/', bio: '/bio/', corporate: '/corporate-events/', gallery: '/gallery.html' };
   root.classList.add('has-site-sidebar');
 
   function updateScrollIndicator(content, indicator, container, offset) {
@@ -128,17 +132,18 @@
           copy.style.width = maxWidth + 'px';
         }
         let fontSize = parseFloat(window.getComputedStyle(text).fontSize);
-        while (copy.scrollHeight > availableHeight && fontSize > 7) {
-          fontSize = Math.max(7, fontSize - 0.5);
+        const minimumFontSize = italian ? 13 : 7;
+        while (copy.scrollHeight > availableHeight && fontSize > minimumFontSize) {
+          fontSize = Math.max(minimumFontSize, fontSize - 0.5);
           text.style.fontSize = fontSize + 'px';
         }
       }
 
-      if (!isDesktop && copy.scrollHeight > availableHeight) {
+      if ((!isDesktop || italian) && copy.scrollHeight > availableHeight) {
         copy.classList.add('is-scrollable');
         copy.setAttribute('tabindex', '0');
         copy.setAttribute('role', 'region');
-        copy.setAttribute('aria-label', 'Project introduction');
+        copy.setAttribute('aria-label', italian ? 'Introduzione al progetto' : 'Project introduction');
       }
       return;
     }
@@ -168,7 +173,7 @@
     let keyboardScrollTarget = null;
     function update() {
       const scrollTarget = content.querySelector('.intro-slide-content.is-scrollable') || content;
-      const scrollable = mobileQuery.matches && scrollTarget.scrollHeight > scrollTarget.clientHeight + 1;
+      const scrollable = (mobileQuery.matches || italian) && scrollTarget.scrollHeight > scrollTarget.clientHeight + 1;
       frame.classList.toggle('has-scrollable-intro', scrollable);
       if (keyboardScrollTarget && keyboardScrollTarget !== scrollTarget) {
         keyboardScrollTarget.removeAttribute('tabindex');
@@ -244,7 +249,7 @@
       const url = new URL(href, window.location.href);
       if (url.origin !== window.location.origin) return;
 
-      if (link.matches('[data-sidebar-project]') && url.pathname === '/gallery.html') {
+      if (link.matches('[data-sidebar-project]') && url.pathname === routes.gallery && window.location.pathname === routes.gallery) {
         const targetParts = link.getAttribute('data-sidebar-project').split('/');
         const currentParts = window.location.hash.replace(/^#\/?/, '').split('/');
         if (targetParts.length === 2 && targetParts[0] === currentParts[0]) {
@@ -327,7 +332,7 @@
     const sidebar = document.createElement('aside');
     sidebar.className = 'site-sidebar';
     sidebar.id = 'siteSidebar';
-    sidebar.setAttribute('aria-label', 'Site navigation');
+    sidebar.setAttribute('aria-label', italian ? 'Navigazione del sito' : 'Site navigation');
     sidebar.innerHTML = [
       '<button class="site-sidebar-close" type="button" aria-label="Close navigation">×</button>',
       '<a class="site-sidebar-brand" href="/" aria-label="Matteo Monzali, home"><span class="site-sidebar-brand-first">Matteo</span><span class="site-sidebar-brand-last">Monzali</span></a>',
@@ -370,13 +375,31 @@
       '<p class="site-sidebar-copyright">© 2026</p>',
       '</footer>'
     ].join('');
+    sidebar.querySelector('.site-sidebar-brand').href = routes.home;
+    sidebar.querySelector('[data-sidebar-section="habitare"]').href = routes.habitare;
+    sidebar.querySelector('[data-sidebar-section="inside-research"]').href = routes.research;
+    sidebar.querySelector('[data-sidebar-section="inside-research"]').textContent = window.SITE_NAV['inside-research'];
+    sidebar.querySelector('[data-sidebar-section="bio"]').href = routes.bio;
+    sidebar.querySelector('[data-sidebar-section="bio"]').textContent = italian ? 'Biografia' : 'Bio';
+    sidebar.querySelector('.site-sidebar-events').href = routes.corporate;
+    sidebar.querySelector('.site-sidebar-events').textContent = italian ? 'Aziende ed eventi' : 'Corporate & Events';
+    sidebar.querySelectorAll('[data-sidebar-project]').forEach(function(link) {
+      link.href = routes.gallery + '#' + link.getAttribute('data-sidebar-project');
+    });
+    if (italian) {
+      sidebar.querySelector('.site-sidebar-close').setAttribute('aria-label', 'Chiudi navigazione');
+      sidebar.querySelector('.site-sidebar-nav').setAttribute('aria-label', 'Navigazione principale');
+      sidebar.querySelector('#habitareProjects').setAttribute('aria-label', 'Progetti Habitāre');
+      sidebar.querySelector('#insideResearchProjects').setAttribute('aria-label', 'Progetti Dentro la ricerca');
+      sidebar.querySelector('[data-sidebar-project="habitare/lupo"]').textContent = 'The Wolf (in corso)';
+    }
 
     const toggle = document.createElement('button');
     toggle.className = 'site-sidebar-toggle';
     toggle.type = 'button';
     toggle.setAttribute('aria-controls', sidebar.id);
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation');
+    toggle.setAttribute('aria-label', italian ? 'Apri navigazione' : 'Open navigation');
     toggle.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
 
     const mobileHeader = document.createElement('header');
@@ -384,7 +407,7 @@
 
     const mobileBrand = document.createElement('a');
     mobileBrand.className = 'site-mobile-brand';
-    mobileBrand.href = '/';
+    mobileBrand.href = routes.home;
     const mobileBrandParts = window.SITE_NAV.brand.split(' ');
     const mobileBrandFirst = document.createElement('span');
     mobileBrandFirst.className = 'site-mobile-brand-first';
@@ -398,7 +421,7 @@
     const backdrop = document.createElement('button');
     backdrop.className = 'site-sidebar-backdrop';
     backdrop.type = 'button';
-    backdrop.setAttribute('aria-label', 'Close navigation');
+    backdrop.setAttribute('aria-label', italian ? 'Chiudi navigazione' : 'Close navigation');
 
     document.body.prepend(backdrop, sidebar, mobileHeader);
 
@@ -409,17 +432,17 @@
       let activeProject = '';
       let isSectionIndex = false;
 
-      if (pathname === '/inside-research/') {
+      if (pathname === routes.research) {
         activeSection = 'inside-research';
         isSectionIndex = true;
-      } else if (pathname === '/habitare/') {
+      } else if (pathname === routes.habitare) {
         activeSection = 'habitare';
         isSectionIndex = true;
-      } else if (pathname === '/gallery.html' && hashParts.length > 1) {
+      } else if (pathname === routes.gallery && hashParts.length > 1) {
         if (hashParts[0] === 'inside-research') activeSection = 'inside-research';
         if (hashParts[0] === 'habitare') activeSection = 'habitare';
         activeProject = hashParts[0] + '/' + hashParts[1];
-      } else if (pathname === '/bio/') {
+      } else if (pathname === routes.bio) {
         activeSection = 'bio';
       }
 
@@ -441,7 +464,7 @@
 
       const corporateLink = sidebar.querySelector('.site-sidebar-events');
       corporateLink.removeAttribute('aria-current');
-      if (pathname === '/corporate-events/') corporateLink.setAttribute('aria-current', 'page');
+      if (pathname === routes.corporate) corporateLink.setAttribute('aria-current', 'page');
 
       sidebar.querySelectorAll('[data-sidebar-project]').forEach(function(link) {
         link.removeAttribute('aria-current');
@@ -482,7 +505,9 @@
       sidebar.setAttribute('aria-hidden', String(mobileQuery.matches && !mobileOpen));
       sidebar.inert = mobileQuery.matches && !mobileOpen;
       toggle.setAttribute('aria-expanded', String(mobileOpen));
-      toggle.setAttribute('aria-label', mobileOpen ? 'Close navigation' : 'Open navigation');
+      toggle.setAttribute('aria-label', mobileOpen
+        ? (italian ? 'Chiudi navigazione' : 'Close navigation')
+        : (italian ? 'Apri navigazione' : 'Open navigation'));
     }
 
     toggle.addEventListener('click', function() {

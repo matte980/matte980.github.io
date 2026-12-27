@@ -7,6 +7,9 @@
 <meta name="description" content="Scientific photography by Matteo Monzali in Florence and Italy, documenting researchers, laboratories, research facilities and fieldwork for institutions and organisations.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://matteomonzali.com/inside-research/">
+<link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/">
+<link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/dentro-la-ricerca/">
+<link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matteo Monzali">
@@ -19,9 +22,9 @@
 <meta name="twitter:description" content="Scientific photography by Matteo Monzali in Florence and Italy, documenting researchers, laboratories, research facilities and fieldwork for institutions and organisations.">
 <meta name="twitter:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <link rel="icon" type="image/png" href="../images/Res/website-icon.png">
-<link rel="stylesheet" href="../style.css">
-<script src="../site-data.js"></script>
-<script src="../shared-ui.js"></script>
+<link rel="stylesheet" href="../style.css?v=2">
+<script src="../site-data.js?v=2"></script>
+<script src="../shared-ui.js?v=4"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,22 +49,25 @@
 </script>
 </head>
 <body>
+  <nav class="language-switch" aria-label="Language"><a href="/inside-research/" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true"> / </span><a href="/it/dentro-la-ricerca/" hreflang="it" lang="it">IT</a></nav>
 
   <div class="gallery-frame work-frame text-index-frame">
     <div class="gallery-header">
       <a class="gallery-nav-link gallery-nav-link--left" href="../">←&nbsp;Home</a>
-      <h1 class="gallery-title" data-site-label="inside-research"></h1>
+      <span class="gallery-title" data-site-label="inside-research" aria-hidden="true">Inside Research</span>
       <div class="gallery-nav-combo gallery-nav-link--right">
-        <a class="gallery-nav-link" href="../habitare/" data-site-label="habitare"></a>
+        <a class="gallery-nav-link" href="../habitare/" data-site-label="habitare">Habitāre</a>
         <span class="gallery-nav-separator" aria-hidden="true">&nbsp;&mdash;&nbsp;</span>
         <a class="gallery-nav-link" href="../bio/">Bio</a>
       </div>
     </div>
 
+    <h1 class="visually-hidden">Inside Research</h1>
     <main class="text-index-content slide--intro" aria-label="Inside Research introduction">
       <div class="intro-slide-content" data-section-intro-copy>
         <p class="intro-slide-subtitle" data-section-intro-subtitle>After my academic career, I have retained a passion for science and research, that I want to communicate through stories and images.</p>
-        <p class="intro-slide-text" data-section-intro-text data-section-intro-file="../Intro/Intro-Insideresearch.txt">I document scientific research, researchers, laboratories, research facilities and fieldwork through an approach shaped by my background in physics and photography.<br><br>Based in Florence, I work throughout Tuscany, Italy and internationally, photographing projects in particle physics, accelerator laboratories, environmental research and scientific institutions including INFN, CERN and EGO-Virgo.<br><br>My aim is to show research through visual storytelling: the work of scientists, the environments in which it happens and the questions it explores.</p>
+        <!-- Keep this static fallback in sync with Intro/Intro-Insideresearch.txt. -->
+        <p class="intro-slide-text" data-section-intro-text data-section-intro-file="../Intro/Intro-Insideresearch.txt">Coming from a background in physics, I have always been drawn to scientific research and the technologies we develop to investigate the world around us. From particle accelerators and laboratories to research stations and natural environments, these are places where human curiosity meets the complexity of nature, where we build tools to observe, measure and understand phenomena that often lie beyond our direct perception.<br><br><em>Inside Research</em> brings together photographic reportage from scientific, technological and environmental contexts. The focus is primarily on the places, instruments and infrastructures that make research possible, alongside the people who work within them. Whether documenting a particle physics laboratory or a project in a national park, I approach these environments through photography, combining documentary observation with my own visual interpretation.<br><br>These works grow out of a genuine interest in science, technology and the natural world, as well as a curiosity about the spaces and tools through which we investigate them. They offer a visual glimpse into worlds that are often unfamiliar or inaccessible, making visible some of the people, places and technologies involved in the ongoing attempt to understand our surroundings.</p>
       </div>
     </main>
     <a class="hero-scroll-hint section-scroll-hint" href="#projects-start" aria-label="Scroll down to explore">
@@ -74,14 +80,14 @@
   <section class="project-index-list" aria-label="Inside Research projects">
     <div class="border-frame project-index-frame" id="projects-start">
       <a class="hero-image project-index-link" href="../gallery.html#inside-research/infn">
-        <img src="../images/Inside Research/INFN Firenze/INFN0.jpg" alt="Researchers and equipment in the INFN Firenze physics laboratories" loading="lazy" decoding="async">
+        <img src="../images/Inside Research/INFN Firenze/INFN0.jpg" alt="Laboratory equipment seen under a microscope at INFN Firenze" loading="lazy" decoding="async">
         <span class="project-index-label">INFN Firenze</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <div class="border-frame project-index-frame">
       <a class="hero-image project-index-link" href="../gallery.html#inside-research/cern">
-        <img src="../images/Inside Research/CERN/CERN_01.jpg" alt="Scientific photography from CERN in Geneva" loading="lazy" decoding="async">
+        <img src="../images/Inside Research/CERN/CERN_01.jpg" alt="A silhouette looking into a display at CERN" loading="lazy" decoding="async">
         <span class="project-index-label">CERN</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>
@@ -109,7 +115,7 @@
     </div>
     <div class="border-frame project-index-frame">
       <a class="hero-image project-index-link" href="../gallery.html#inside-research/pasturs">
-        <img src="../images/Inside Research/PASTURS/PASTURS1.jpg" alt="Shepherding and environmental research in Foreste Casentinesi National Park" loading="lazy" decoding="async">
+        <img src="../images/Inside Research/PASTURS/PASTURS1.jpg" alt="Cattle grazing on a mountain pasture, from PASTURS" loading="lazy" decoding="async">
         <span class="project-index-label">PASTURS</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>

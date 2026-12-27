@@ -1,33 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://matteomonzali.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://matteomonzali.com/bio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/bio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/biografia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/bio/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matteomonzali.com/inside-research/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/dentro-la-ricerca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/"/>
+    <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/INFN%20Firenze/INFN0.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/CERN/CERN_01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/Opificio%20delle%20Pietre%20Dure/OPD_08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/INFN%20Legnaro/INFN_Legnaro_06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/EGO%20VIRGO/Virgo1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/PASTURS/PASTURS1.jpg</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://matteomonzali.com/habitare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/"/>
+    <image:image><image:loc>https://matteomonzali.com/images/habitare/The%20Wolf/Lupo_01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/habitare/AfterDark/Ama_01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/habitare/UomoSelvatico/UomoSelvatico_01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/AI/ProofOfExistence/ProofOfExistence_01.png</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/habitare/Between%20the%20Water%20and%20Us/Arno_01.jpg</image:loc></image:image>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matteomonzali.com/corporate-events/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/corporate-events/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/aziende-eventi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/corporate-events/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://matteomonzali.com/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/gallery.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/biografia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/bio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/biografia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/bio/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/dentro-la-ricerca/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/dentro-la-ricerca/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/habitare/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/aziende-eventi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/corporate-events/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/aziende-eventi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/corporate-events/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/gallery.html"/>
   </url>
 </urlset>

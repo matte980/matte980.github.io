@@ -1,7 +1,7 @@
 window.SITE_NAV = {
   brand: 'Matteo Monzali',
-  personal: 'Human nature',
-  'inside-research': 'Inside Research',
+  personal: document.documentElement.lang === 'it' ? 'Natura umana' : 'Human nature',
+  'inside-research': document.documentElement.lang === 'it' ? 'Dentro la ricerca' : 'Inside Research',
   habitare: 'Habitāre'
 };
 
@@ -35,4 +35,13 @@ window.SITE_NAV = {
   }
 
   window.applySiteLabels = applySiteLabels;
+
+  function updateLanguageLinks() {
+    if (!/\/(?:it\/)?gallery\.html$/.test(window.location.pathname)) return;
+    document.querySelectorAll('.language-switch a').forEach(function(link) {
+      link.hash = window.location.hash;
+    });
+  }
+  updateLanguageLinks();
+  window.addEventListener('site-project-change', updateLanguageLinks);
 })();

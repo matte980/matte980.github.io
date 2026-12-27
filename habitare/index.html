@@ -7,6 +7,9 @@
 <meta name="description" content="Documentary and environmental photography by Matteo Monzali, exploring human relationships with nature, wildlife and landscapes in Italy and abroad.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://matteomonzali.com/habitare/">
+<link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/">
+<link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/">
+<link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matteo Monzali">
@@ -19,9 +22,9 @@
 <meta name="twitter:description" content="Documentary and environmental photography by Matteo Monzali, exploring human relationships with nature, wildlife and landscapes in Italy and abroad.">
 <meta name="twitter:image" content="https://matteomonzali.com/images/Res/DescriptionImage.jpg">
 <link rel="icon" type="image/png" href="../images/Res/website-icon.png">
-<link rel="stylesheet" href="../style.css">
-<script src="../site-data.js"></script>
-<script src="../shared-ui.js"></script>
+<link rel="stylesheet" href="../style.css?v=2">
+<script src="../site-data.js?v=2"></script>
+<script src="../shared-ui.js?v=4"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,11 +67,12 @@
 </script>
 </head>
 <body>
+  <nav class="language-switch" aria-label="Language"><a href="/habitare/" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true"> / </span><a href="/it/habitare/" hreflang="it" lang="it">IT</a></nav>
 
   <div class="gallery-frame work-frame text-index-frame habitare-index-frame">
     <div class="gallery-header">
       <a class="gallery-nav-link gallery-nav-link--left" href="../">←&nbsp;Home</a>
-      <h1 class="gallery-title" data-site-label="habitare"></h1>
+      <span class="gallery-title" data-site-label="habitare" aria-hidden="true">Habitāre</span>
       <div class="gallery-nav-combo gallery-nav-link--right">
         <a class="gallery-nav-link" href="../inside-research/">Inside Research</a>
         <span class="gallery-nav-separator" aria-hidden="true">&nbsp;&mdash;&nbsp;</span>
@@ -76,10 +80,12 @@
       </div>
     </div>
 
+    <h1 class="visually-hidden">Habitāre</h1>
     <main class="text-index-content slide--intro" aria-label="Habitāre introduction">
       <div class="intro-slide-content" data-section-intro-copy>
         <p class="intro-slide-subtitle" data-section-intro-subtitle>Notes on (co)habitation</p>
-        <p class="intro-slide-text" data-section-intro-text data-section-intro-file="../Intro/Intro-Habitare.txt">Habitāre is the Latin word for "to live", "to reside", "to occupy a place". From it comes the Italian verb abitare, and also the word habitat, which we use for the specific environment in which a living being lives.<br><br>A landscape, after all, is never empty. It is inhabited by people, animals and plants, and by the culture and legends that have gathered there over time.<br><br>These projects explore the relationship between humans and nature as a form of coexistence, whether silent, conflictual or symbiotic, that runs through past, present and future.</p>
+        <!-- Keep this static fallback in sync with Intro/Intro-Habitare.txt. -->
+        <p class="intro-slide-text" data-section-intro-text data-section-intro-file="../Intro/Intro-Habitare.txt"><em>Habitāre</em> is the Latin word for "to live", "to reside", "to occupy a place". From it comes the Italian verb <em>abitare</em>, and also the word <em>habitat</em>, which we use for the specific environment in which a living being lives.<br><br>A landscape, after all, is never empty. It is inhabited by people, animals and plants, and by the cultures, stories and legends that have gathered there over time. Every place carries its own history, character and invisible layers of meaning: what is often referred to as its <em>genius loci</em>, or spirit of place. What we perceive as a place is only one part of a much larger and more complex web of relationships, shaped by different forms of life, processes and histories, many of which exist beyond our awareness.<br><br>These projects stem from an interest in exploring the ways in which we inhabit and relate to the world around us. They look at the relationships between humans and other living beings, nature and culture, the known and the unknown, questioning the boundaries we draw between them. They are also an attempt to reconsider the position we assign to ourselves within this broader context: the ways we observe, interpret and make sense of the world, and the assumptions that shape our understanding of it.<br><br>In this sense, coexistence is not necessarily peaceful or balanced. It can be silent, conflictual, fragile or symbiotic. It involves encounters and tensions between different forms of life, but also between human intentions and processes that do not depend on us. It reminds us that the world is not something we inhabit alone, nor something that exists exclusively through our perception of it.<br><br>The projects gathered here do not follow a single subject or medium. They emerge from different interests, questions and curiosities, taking shape through whatever form of expression seems most appropriate to each exploration. Photography is the main of these tools, alongside camera traps, artificial intelligence, physical objects and other visual forms. Sometimes these are simply ways of observing and telling a story; at other times, the tools themselves become part of the reflection, revealing something about our relationship with technology, nature and the ways we construct our understanding of reality.<br><br>Rather than offering answers, these works are attempts to look at familiar things from a different position, to question what we take for granted and to make room for perspectives that are not necessarily our own. They are ongoing notes on what it means to inhabit a world that we share with others, and that will always remain larger than our understanding of it.</p>
       </div>
     </main>
     <a class="hero-scroll-hint section-scroll-hint" href="#projects-start" aria-label="Scroll down to explore">
@@ -92,35 +98,35 @@
   <section class="project-index-list" aria-label="Habitāre projects">
     <div class="border-frame project-index-frame" id="projects-start">
       <a class="hero-image project-index-link" href="../gallery.html#habitare/lupo">
-        <img src="../images/habitare/The Wolf/Lupo_01.jpg" alt="Wolf documented in the forests of the Casentino" loading="lazy" decoding="async">
+        <img src="../images/habitare/The Wolf/Lupo_01.jpg" alt="A person looking into a forest at night, from The Wolf" loading="lazy" decoding="async">
         <span class="project-index-label">The Wolf (ongoing)</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <div class="border-frame project-index-frame">
       <a class="hero-image project-index-link" href="../gallery.html#habitare/afterdark">
-        <img src="../images/habitare/AfterDark/Ama_01.jpg" alt="Nocturnal landscape and wildlife from the After Dark project" loading="lazy" decoding="async">
+        <img src="../images/habitare/AfterDark/Ama_01.jpg" alt="A person in a nocturnal camera-trap image, from After Dark" loading="lazy" decoding="async">
         <span class="project-index-label">After Dark</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <div class="border-frame project-index-frame">
       <a class="hero-image project-index-link" href="../gallery.html#habitare/uomo-selvatico">
-        <img src="../images/habitare/UomoSelvatico/UomoSelvatico_01.jpg" alt="Documentary photograph from L'è un òmen saivâdegh in the Tuscan-Emilian Apennines" loading="lazy" decoding="async">
+        <img src="../images/habitare/UomoSelvatico/UomoSelvatico_01.jpg" alt="Illustrated map from L'è un òmen saivâdegh" loading="lazy" decoding="async">
         <span class="project-index-label">L'è un òmen saivâdegh</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <div class="border-frame project-index-frame">
       <a class="hero-image project-index-link" href="../gallery.html#habitare/proof-of-existence">
-        <img src="../images/AI/ProofOfExistence/ProofOfExistence_01.png" alt="Reconstructed archival image from Proof of Existence" loading="lazy" decoding="async">
+        <img src="../images/AI/ProofOfExistence/ProofOfExistence_01.png" alt="A box containing a constructed archive, from Proof of Existence" loading="lazy" decoding="async">
         <span class="project-index-label">Proof of Existence</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>
     </div>
     <div class="border-frame project-index-frame">
       <a class="hero-image project-index-link" href="../gallery.html#habitare/between-the-water-and-us">
-        <img src="../images/habitare/Between the Water and Us/Arno_01.jpg" alt="Human relationship with the Arno riverbank in Florence" loading="lazy" decoding="async">
+        <img src="../images/habitare/Between the Water and Us/Arno_01.jpg" alt="The surface of the Arno, from Between the Water and Us" loading="lazy" decoding="async">
         <span class="project-index-label">Between the Water and Us</span>
         <span class="project-index-arrow" aria-hidden="true">→</span>
       </a>
