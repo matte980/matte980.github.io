@@ -226,15 +226,44 @@ if (italian) {
   CATALOG['inside-research'].projects.pasturs.pageTitle = 'Progetto PASTURS';
 }
 
+function imageAlt(p, name, number) {
+  const specific = {
+    'INFN0.jpg': ["Laboratory equipment seen under a microscope at INFN Firenze", "Strumentazione osservata al microscopio all'INFN di Firenze"],
+    'CERN_01.jpg': ['A silhouette looking into a display at CERN', 'Una figura in controluce osserva uno schermo al CERN'],
+    'OPD_08.jpg': ["A restorer at work at Florence's Opificio delle Pietre Dure", "Una restauratrice al lavoro all'Opificio delle Pietre Dure"],
+    'INFN_Legnaro_06.jpg': ['Equipment at the INFN Legnaro laboratories', "Strumentazione nei laboratori dell'INFN di Legnaro"],
+    'Virgo1.jpg': ['Equipment at the Virgo observatory near Pisa', "Strumentazione dell'osservatorio Virgo vicino a Pisa"],
+    'PASTURS1.jpg': ['Cattle grazing on a mountain pasture, from PASTURS', 'Bovini al pascolo in montagna, dal progetto PASTURS'],
+    'Lupo_01.jpg': ['A person looking into a forest at night, from The Wolf', 'Una persona osserva il bosco di notte, da The Wolf'],
+    'Ama_01.jpg': ['A person in a nocturnal camera-trap image, from After Dark', "Una persona in un'immagine notturna da fototrappola, da After Dark"],
+    'UomoSelvatico_01.jpg': ["Illustrated map from L'è un òmen saivâdegh", "Mappa illustrata da L'è un òmen saivâdegh"],
+    'ProofOfExistence_01.png': ['A box containing a constructed archive, from Proof of Existence', 'Una scatola con un archivio costruito, da Proof of Existence'],
+    'Arno_01.jpg': ['The surface of the Arno, from Between the Water and Us', "La superficie dell'Arno, da Between the Water and Us"]
+  };
+  if (specific[name]) return specific[name][italian ? 1 : 0];
+  return (p.altContext || p.altLabel + (italian ? ', progetto' : ' project'))
+    + (italian ? ', fotografia ' : ', photograph ') + number;
+}
+
 function initializeGallery() {
 const params = new URLSearchParams(window.location.search);
 const hashRoute = window.location.hash.replace(/^#\/?/, '');
 const hashParts = hashRoute.split('/').filter(Boolean);
+const galleryPage = /\/(?:it\/)?gallery\.html$/.test(window.location.pathname);
+const pathParts = window.location.pathname.replace(/^\/(?:it\/)?/, '').replace(/\/index\.html$/, '/').split('/').filter(Boolean);
+
+if (galleryPage && !hashRoute && !params.has('section') && !params.has('slug')) return;
 
 let parsedSection = 'inside-research';
 let parsedSlug = 'infn';
 
-if (hashRoute) {
+if (!galleryPage && pathParts.length === 2) {
+  parsedSection = pathParts[0].toLowerCase();
+  parsedSlug = pathParts[1].toLowerCase();
+} else if (!galleryPage) {
+  window.location.replace(italian ? '/it/' : '/');
+  return;
+} else if (hashRoute) {
   if (hashParts.length !== 2) {
     window.location.replace(italian ? '/it/' : '/');
     return;
@@ -271,15 +300,18 @@ if (!Object.prototype.hasOwnProperty.call(CATALOG, parsedSection)
   return;
 }
 
+const projectPath = function(sectionName, projectSlug) {
+  return (italian ? '/it/' : '/') + sectionName + '/' + projectSlug + '/';
+};
+if (galleryPage) {
+  window.location.replace(projectPath(parsedSection, parsedSlug));
+  return;
+}
+
 const section = parsedSection;
 const sectionConfig = CATALOG[section];
 let slug = parsedSlug;
 let project = sectionConfig.projects[slug];
-
-const canonicalHash = '#' + section + '/' + slug;
-if (window.location.hash !== canonicalHash || window.location.search) {
-  history.replaceState(null, '', window.location.pathname + canonicalHash);
-}
 
 document.title = project.pageTitle + ' | Matteo Monzali';
 
@@ -324,11 +356,15 @@ function updateSeoMeta(p, introText) {
     description = (lastSpace > 0 ? excerpt.slice(0, lastSpace) : excerpt) + '…';
   }
   const preview = resolveCandidates(p)[0];
-  const fallbackUrl = absoluteUrl(window.location.pathname.replace(/^\//, ''));
-  const pageUrl = window.location.hash ? fallbackUrl + window.location.hash : fallbackUrl;
+  const pageUrl = absoluteUrl(projectPath(section, slug));
   const previewUrl = preview ? absoluteUrl(preview.src) : absoluteUrl('images/Res/DescriptionImage.jpg');
 
-  setCanonical(fallbackUrl);
+  setCanonical(pageUrl);
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(link) {
+    const language = link.getAttribute('hreflang');
+    const prefix = language === 'it' ? '/it/' : '/';
+    link.href = absoluteUrl(prefix + section + '/' + slug + '/');
+  });
   setMeta('meta-description', description);
   setMeta('meta-og-title', title);
   setMeta('meta-og-description', description);
@@ -417,25 +453,6 @@ function formatMarkdownInline(text) {
 
 function getImageBasePath(p) {
   return '/' + (p.basePath || ('images/' + (sectionConfig.imageDirectory || section) + '/' + p.folder));
-}
-
-function imageAlt(p, name, number) {
-  const specific = {
-    'INFN0.jpg': ["Laboratory equipment seen under a microscope at INFN Firenze", "Strumentazione osservata al microscopio all'INFN di Firenze"],
-    'CERN_01.jpg': ['A silhouette looking into a display at CERN', 'Una figura in controluce osserva uno schermo al CERN'],
-    'OPD_08.jpg': ["A restorer at work at Florence's Opificio delle Pietre Dure", "Una restauratrice al lavoro all'Opificio delle Pietre Dure"],
-    'INFN_Legnaro_06.jpg': ['Equipment at the INFN Legnaro laboratories', "Strumentazione nei laboratori dell'INFN di Legnaro"],
-    'Virgo1.jpg': ['Equipment at the Virgo observatory near Pisa', "Strumentazione dell'osservatorio Virgo vicino a Pisa"],
-    'PASTURS1.jpg': ['Cattle grazing on a mountain pasture, from PASTURS', 'Bovini al pascolo in montagna, dal progetto PASTURS'],
-    'Lupo_01.jpg': ['A person looking into a forest at night, from The Wolf', 'Una persona osserva il bosco di notte, da The Wolf'],
-    'Ama_01.jpg': ['A person in a nocturnal camera-trap image, from After Dark', "Una persona in un'immagine notturna da fototrappola, da After Dark"],
-    'UomoSelvatico_01.jpg': ["Illustrated map from L'è un òmen saivâdegh", "Mappa illustrata da L'è un òmen saivâdegh"],
-    'ProofOfExistence_01.png': ['A box containing a constructed archive, from Proof of Existence', 'Una scatola con un archivio costruito, da Proof of Existence'],
-    'Arno_01.jpg': ['The surface of the Arno, from Between the Water and Us', "La superficie dell'Arno, da Between the Water and Us"]
-  };
-  if (specific[name]) return specific[name][italian ? 1 : 0];
-  return (p.altContext || p.altLabel + (italian ? ', progetto' : ' project'))
-    + (italian ? ', fotografia ' : ', photograph ') + number;
 }
 
 function resolveCandidates(p) {
@@ -995,7 +1012,7 @@ let finishProjectTransition = null;
 function setCurrentProject(newSlug) {
   slug = newSlug;
   project = sectionConfig.projects[slug];
-  history.replaceState(null, '', window.location.pathname + '#' + section + '/' + slug);
+  history.replaceState(null, '', projectPath(section, slug));
   window.dispatchEvent(new Event('site-project-change'));
   document.title = project.pageTitle + ' | Matteo Monzali';
   if (projectTitleEl) projectTitleEl.textContent = project.introLabel || project.pageTitle;
@@ -1168,4 +1185,8 @@ window.addEventListener('hashchange', function() {
 });
 }
 
-initializeGallery();
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { CATALOG: CATALOG, imageAlt: imageAlt };
+} else {
+  initializeGallery();
+}

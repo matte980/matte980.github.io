@@ -36,9 +36,11 @@ window.SITE_NAV = {
   window.applySiteLabels = applySiteLabels;
 
   function updateLanguageLinks() {
-    if (!/\/(?:it\/)?gallery\.html$/.test(window.location.pathname)) return;
+    const match = window.location.pathname.match(/^\/(?:it\/)?(inside-research|habitare)\/([^/]+)\/$/);
+    if (!match) return;
     document.querySelectorAll('.language-switch a').forEach(function(link) {
-      link.hash = window.location.hash;
+      const prefix = link.hreflang === 'it' ? '/it/' : '/';
+      link.href = prefix + match[1] + '/' + match[2] + '/';
     });
   }
   updateLanguageLinks();

@@ -249,10 +249,10 @@
       const url = new URL(href, window.location.href);
       if (url.origin !== window.location.origin) return;
 
-      if (link.matches('[data-sidebar-project]') && url.pathname === routes.gallery && window.location.pathname === routes.gallery) {
+      if (link.matches('[data-sidebar-project]')) {
         const targetParts = link.getAttribute('data-sidebar-project').split('/');
-        const currentParts = window.location.hash.replace(/^#\/?/, '').split('/');
-        if (targetParts.length === 2 && targetParts[0] === currentParts[0]) {
+        const currentParts = window.location.pathname.replace(/^\/(?:it\/)?/, '').split('/').filter(Boolean);
+        if (targetParts.length === 2 && currentParts.length === 2 && targetParts[0] === currentParts[0]) {
           event.preventDefault();
           window.dispatchEvent(new CustomEvent('site-project-request', {
             detail: { slug: targetParts[1] }
@@ -340,22 +340,22 @@
       '<div class="site-sidebar-section" data-sidebar-group="habitare">',
       '<a href="/habitare/" data-sidebar-section="habitare" aria-controls="habitareProjects" aria-expanded="false">Habitāre</a>',
       '<div class="site-sidebar-projects" id="habitareProjects" role="group" aria-label="Habitāre projects">',
-      '<a href="/gallery.html#habitare/lupo" data-sidebar-project="habitare/lupo">The Wolf (ongoing)</a>',
-      '<a href="/gallery.html#habitare/afterdark" data-sidebar-project="habitare/afterdark">After Dark</a>',
-      '<a href="/gallery.html#habitare/uomo-selvatico" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
-      '<a href="/gallery.html#habitare/proof-of-existence" data-sidebar-project="habitare/proof-of-existence">Proof of Existence</a>',
-      '<a href="/gallery.html#habitare/between-the-water-and-us" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
+      '<a href="/habitare/lupo/" data-sidebar-project="habitare/lupo">The Wolf (ongoing)</a>',
+      '<a href="/habitare/afterdark/" data-sidebar-project="habitare/afterdark">After Dark</a>',
+      '<a href="/habitare/uomo-selvatico/" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
+      '<a href="/habitare/proof-of-existence/" data-sidebar-project="habitare/proof-of-existence">Proof of Existence</a>',
+      '<a href="/habitare/between-the-water-and-us/" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
       '</div>',
       '</div>',
       '<div class="site-sidebar-section" data-sidebar-group="inside-research">',
       '<a href="/inside-research/" data-sidebar-section="inside-research" aria-controls="insideResearchProjects" aria-expanded="false">Inside Research</a>',
       '<div class="site-sidebar-projects" id="insideResearchProjects" role="group" aria-label="Inside Research projects">',
-      '<a href="/gallery.html#inside-research/infn" data-sidebar-project="inside-research/infn">INFN Firenze</a>',
-      '<a href="/gallery.html#inside-research/cern" data-sidebar-project="inside-research/cern">CERN</a>',
-      '<a href="/gallery.html#inside-research/opd" data-sidebar-project="inside-research/opd">Opificio delle Pietre Dure</a>',
-      '<a href="/gallery.html#inside-research/infn-legnaro" data-sidebar-project="inside-research/infn-legnaro">INFN Legnaro</a>',
-      '<a href="/gallery.html#inside-research/virgo" data-sidebar-project="inside-research/virgo">EGO VIRGO</a>',
-      '<a href="/gallery.html#inside-research/pasturs" data-sidebar-project="inside-research/pasturs">PASTURS</a>',
+      '<a href="/inside-research/infn/" data-sidebar-project="inside-research/infn">INFN Firenze</a>',
+      '<a href="/inside-research/cern/" data-sidebar-project="inside-research/cern">CERN</a>',
+      '<a href="/inside-research/opd/" data-sidebar-project="inside-research/opd">Opificio delle Pietre Dure</a>',
+      '<a href="/inside-research/infn-legnaro/" data-sidebar-project="inside-research/infn-legnaro">INFN Legnaro</a>',
+      '<a href="/inside-research/virgo/" data-sidebar-project="inside-research/virgo">EGO VIRGO</a>',
+      '<a href="/inside-research/pasturs/" data-sidebar-project="inside-research/pasturs">PASTURS</a>',
       '</div>',
       '</div>',
       '<a href="/bio/" data-sidebar-section="bio">Bio</a>',
@@ -384,7 +384,7 @@
     sidebar.querySelector('.site-sidebar-events').href = routes.corporate;
     sidebar.querySelector('.site-sidebar-events').textContent = italian ? 'Aziende ed eventi' : 'Corporate & Events';
     sidebar.querySelectorAll('[data-sidebar-project]').forEach(function(link) {
-      link.href = routes.gallery + '#' + link.getAttribute('data-sidebar-project');
+      link.href = (italian ? '/it/' : '/') + link.getAttribute('data-sidebar-project') + '/';
     });
     if (italian) {
       sidebar.querySelector('.site-sidebar-close').setAttribute('aria-label', 'Chiudi navigazione');
@@ -427,7 +427,7 @@
 
     function updateSidebarSelection() {
       const pathname = window.location.pathname.replace(/\/+$/, '/') || '/';
-      const hashParts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+      const pathParts = pathname.replace(/^\/(?:it\/)?/, '').split('/').filter(Boolean);
       let activeSection = '';
       let activeProject = '';
       let isSectionIndex = false;
@@ -438,10 +438,9 @@
       } else if (pathname === routes.habitare) {
         activeSection = 'habitare';
         isSectionIndex = true;
-      } else if (pathname === routes.gallery && hashParts.length > 1) {
-        if (hashParts[0] === 'inside-research') activeSection = 'inside-research';
-        if (hashParts[0] === 'habitare') activeSection = 'habitare';
-        activeProject = hashParts[0] + '/' + hashParts[1];
+      } else if (pathParts.length === 2 && (pathParts[0] === 'inside-research' || pathParts[0] === 'habitare')) {
+        activeSection = pathParts[0];
+        activeProject = pathParts[0] + '/' + pathParts[1];
       } else if (pathname === routes.bio) {
         activeSection = 'bio';
       }

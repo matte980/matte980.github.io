@@ -95,4 +95,138 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/gallery.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/gallery.html"/>
   </url>
+  <!-- Project pages start -->
+  <url>
+    <loc>https://matteomonzali.com/inside-research/infn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/infn/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/infn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/infn/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/inside-research/cern/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/cern/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/cern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/cern/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/inside-research/opd/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/opd/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/opd/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/opd/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/inside-research/infn-legnaro/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/infn-legnaro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/infn-legnaro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/infn-legnaro/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/inside-research/virgo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/virgo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/virgo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/virgo/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/inside-research/pasturs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/pasturs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/pasturs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/pasturs/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/habitare/lupo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/lupo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/lupo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/lupo/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/habitare/afterdark/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/afterdark/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/afterdark/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/afterdark/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/habitare/uomo-selvatico/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/uomo-selvatico/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/uomo-selvatico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/uomo-selvatico/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/habitare/proof-of-existence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/proof-of-existence/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/proof-of-existence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/proof-of-existence/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/habitare/between-the-water-and-us/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/between-the-water-and-us/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/between-the-water-and-us/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/between-the-water-and-us/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/inside-research/infn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/infn/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/infn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/infn/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/inside-research/cern/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/cern/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/cern/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/cern/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/inside-research/opd/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/opd/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/opd/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/opd/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/inside-research/infn-legnaro/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/infn-legnaro/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/infn-legnaro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/infn-legnaro/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/inside-research/virgo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/virgo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/virgo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/virgo/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/inside-research/pasturs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/pasturs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/pasturs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/pasturs/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/habitare/lupo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/lupo/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/lupo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/lupo/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/habitare/afterdark/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/afterdark/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/afterdark/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/afterdark/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/habitare/uomo-selvatico/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/uomo-selvatico/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/uomo-selvatico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/uomo-selvatico/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/habitare/proof-of-existence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/proof-of-existence/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/proof-of-existence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/proof-of-existence/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/habitare/between-the-water-and-us/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/between-the-water-and-us/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/between-the-water-and-us/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/between-the-water-and-us/"/>
+  </url>
+  <!-- Project pages end -->
 </urlset>
