@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const italian = root.lang === 'it';
   const routes = italian
-    ? { home: '/it/', habitare: '/it/habitare/', research: '/it/dentro-la-ricerca/', bio: '/it/biografia/', corporate: '/it/aziende-eventi/', gallery: '/it/gallery.html' }
+    ? { home: '/it/', habitare: '/it/habitare/', research: '/it/inside-research/', bio: '/it/bio/', corporate: '/it/aziende-eventi/', gallery: '/it/gallery.html' }
     : { home: '/', habitare: '/habitare/', research: '/inside-research/', bio: '/bio/', corporate: '/corporate-events/', gallery: '/gallery.html' };
   root.classList.add('has-site-sidebar');
 
@@ -380,7 +380,7 @@
     sidebar.querySelector('[data-sidebar-section="inside-research"]').href = routes.research;
     sidebar.querySelector('[data-sidebar-section="inside-research"]').textContent = window.SITE_NAV['inside-research'];
     sidebar.querySelector('[data-sidebar-section="bio"]').href = routes.bio;
-    sidebar.querySelector('[data-sidebar-section="bio"]').textContent = italian ? 'Biografia' : 'Bio';
+    sidebar.querySelector('[data-sidebar-section="bio"]').textContent = 'Bio';
     sidebar.querySelector('.site-sidebar-events').href = routes.corporate;
     sidebar.querySelector('.site-sidebar-events').textContent = italian ? 'Aziende ed eventi' : 'Corporate & Events';
     sidebar.querySelectorAll('[data-sidebar-project]').forEach(function(link) {
@@ -390,7 +390,7 @@
       sidebar.querySelector('.site-sidebar-close').setAttribute('aria-label', 'Chiudi navigazione');
       sidebar.querySelector('.site-sidebar-nav').setAttribute('aria-label', 'Navigazione principale');
       sidebar.querySelector('#habitareProjects').setAttribute('aria-label', 'Progetti Habitāre');
-      sidebar.querySelector('#insideResearchProjects').setAttribute('aria-label', 'Progetti Dentro la ricerca');
+      sidebar.querySelector('#insideResearchProjects').setAttribute('aria-label', 'Progetti Inside Research');
       sidebar.querySelector('[data-sidebar-project="habitare/lupo"]').textContent = 'The Wolf (in corso)';
     }
 

@@ -11,7 +11,7 @@
   <url>
     <loc>https://matteomonzali.com/bio/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/bio/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/biografia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/bio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/bio/"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -19,7 +19,7 @@
   <url>
     <loc>https://matteomonzali.com/inside-research/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/dentro-la-ricerca/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/"/>
     <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/INFN%20Firenze/INFN0.jpg</image:loc></image:image>
     <image:image><image:loc>https://matteomonzali.com/images/Inside%20Research/CERN/CERN_01.jpg</image:loc></image:image>
@@ -66,15 +66,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/"/>
   </url>
   <url>
-    <loc>https://matteomonzali.com/it/biografia/</loc>
+    <loc>https://matteomonzali.com/it/bio/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/bio/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/biografia/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/bio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/bio/"/>
   </url>
   <url>
-    <loc>https://matteomonzali.com/it/dentro-la-ricerca/</loc>
+    <loc>https://matteomonzali.com/it/inside-research/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/dentro-la-ricerca/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/"/>
   </url>
   <url>

@@ -200,7 +200,7 @@ const CATALOG = {
 };
 
 if (italian) {
-  CATALOG['inside-research'].indexPage = '/it/dentro-la-ricerca/';
+  CATALOG['inside-research'].indexPage = '/it/inside-research/';
   CATALOG.habitare.indexPage = '/it/habitare/';
   const contexts = {
     infn: 'Immagine dai laboratori INFN di Firenze',

@@ -4,3 +4,8 @@ description: Documentary, environmental and scientific photography portfolio by 
 url: "https://matteomonzali.com"
 baseurl: ""
 lang: en-US
+exclude:
+  - tools
+  - images/Events/01.jpg
+  - images/Events/02.jpg
+  - images/Events/03.jpg

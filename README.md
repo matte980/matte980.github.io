@@ -20,3 +20,6 @@ GitHub Pages usa una sola pagina 404: senza JavaScript vengono mostrati entrambi
 i messaggi e i link alle rispettive homepage. GitHub Pages non offre regole
 server-side per redirect HTTP 301; eventuali redirect richiedono un servizio
 esterno o un hosting che li supporti.
+
+Gli strumenti in `tools/` restano disponibili localmente e sono esclusi dalla
+pubblicazione tramite la configurazione Jekyll.
