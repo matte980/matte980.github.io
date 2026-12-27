@@ -1,6 +1,5 @@
 window.SITE_NAV = {
   brand: 'Matteo Monzali',
-  personal: document.documentElement.lang === 'it' ? 'Natura umana' : 'Human nature',
   'inside-research': document.documentElement.lang === 'it' ? 'Dentro la ricerca' : 'Inside Research',
   habitare: 'Habitāre'
 };

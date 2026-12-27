@@ -13,3 +13,10 @@ progetti sono in `Intro/` per l'inglese e in `it/intro/` per l'italiano;
 Le introduzioni delle sezioni italiane sono direttamente nelle rispettive
 pagine HTML. Per le sezioni inglesi, mantenere il testo HTML statico coerente
 con i file `Intro/Intro-Habitare.txt` e `Intro/Intro-Insideresearch.txt`.
+
+Con JavaScript attivo, gli URL di galleria non validi rimandano alla homepage
+della lingua corrente; senza JavaScript la galleria mostra i link alle raccolte.
+GitHub Pages usa una sola pagina 404: senza JavaScript vengono mostrati entrambi
+i messaggi e i link alle rispettive homepage. GitHub Pages non offre regole
+server-side per redirect HTTP 301; eventuali redirect richiedono un servizio
+esterno o un hosting che li supporti.

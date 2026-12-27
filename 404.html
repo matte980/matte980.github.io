@@ -1,18 +1,52 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pagina non trovata · Matteo Monzali</title>
-  <meta name="description" content="La pagina che stai cercando non è disponibile. Torna al portfolio di Matteo Monzali.">
+  <title>Page not found · Matteo Monzali</title>
+  <meta name="description" content="The page you are looking for is unavailable. Return to Matteo Monzali's portfolio.">
   <meta name="robots" content="noindex,follow">
+  <script>
+    (function() {
+      var italian = /^\/it(?:\/|$)/.test(window.location.pathname);
+      document.documentElement.lang = italian ? 'it' : 'en';
+      document.documentElement.classList.add('not-found-localized');
+      if (italian) {
+        document.title = 'Pagina non trovata · Matteo Monzali';
+        document.querySelector('meta[name="description"]').setAttribute('content', 'La pagina che stai cercando non è disponibile. Torna al portfolio di Matteo Monzali.');
+      }
+    })();
+  </script>
+  <style>
+    html.not-found-localized[lang="it"] .not-found-en,
+    html.not-found-localized[lang="en"] .not-found-it {
+      display: none;
+    }
+    html:not(.not-found-localized) .not-found-content h1 span,
+    html:not(.not-found-localized) .not-found-description span {
+      display: block;
+    }
+    html:not(.not-found-localized) .not-found-home {
+      margin: 0.25rem;
+    }
+    html:not(.not-found-localized) .not-found-page {
+      height: auto;
+      overflow-y: auto;
+    }
+    html:not(.not-found-localized) .not-found-frame,
+    html:not(.not-found-localized) .not-found-overlay {
+      position: relative;
+      height: auto;
+      min-height: 100dvh;
+    }
+  </style>
   <link rel="icon" type="image/png" href="/images/Res/website-icon.png">
   <link rel="stylesheet" href="/style.css?v=2">
   <script src="/site-data.js?v=2"></script>
   <script src="/shared-ui.js?v=4"></script>
 </head>
 <body class="not-found-page">
-  <nav class="language-switch" aria-label="Lingua"><a href="/" hreflang="en" lang="en">EN</a><span aria-hidden="true"> / </span><a href="/it/" hreflang="it" lang="it" aria-current="page">IT</a></nav>
+  <nav class="language-switch" aria-label="Language / Lingua"><a href="/" hreflang="en" lang="en">EN</a><span aria-hidden="true"> / </span><a href="/it/" hreflang="it" lang="it">IT</a></nav>
   <div class="not-found-frame">
     <div class="not-found-background" aria-hidden="true">
       <img src="/images/Hero/Hero_0.jpg" alt="">
@@ -23,11 +57,12 @@
       </header>
 
       <main class="not-found-content">
-        <p class="not-found-eyebrow">404 <span aria-hidden="true">—</span>PAGINA NON TROVATA</p>
+        <p class="not-found-eyebrow">404 <span aria-hidden="true">—</span> <span class="not-found-en" lang="en">PAGE NOT FOUND</span> <span class="not-found-it" lang="it">PAGINA NON TROVATA</span></p>
         <p class="not-found-number" aria-hidden="true">404</p>
-        <h1>Questa pagina non l'ho ancora creata.</h1>
-        <p class="not-found-description">Il link potrebbe essere cambiato, oppure la pagina non è mai esistita.</p>
-        <a class="not-found-home" href="/">Torna alla home</a>
+        <h1><span class="not-found-en" lang="en">I haven't created this page yet.</span> <span class="not-found-it" lang="it">Questa pagina non l'ho ancora creata.</span></h1>
+        <p class="not-found-description"><span class="not-found-en" lang="en">The link may have changed, or the page may never have existed.</span> <span class="not-found-it" lang="it">Il link potrebbe essere cambiato, oppure la pagina non è mai esistita.</span></p>
+        <a class="not-found-home not-found-en" href="/" lang="en">Back to home</a>
+        <a class="not-found-home not-found-it" href="/it/" lang="it">Torna alla home</a>
       </main>
 
       <footer class="not-found-footer">
@@ -38,14 +73,9 @@
   </div>
   <script>
     (function() {
-      var path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
-      var destinations = {
-        '/habitat': '/habitare/',
-        '/foundarchives': '/gallery.html#habitare/proof-of-existence',
-        '/commercial': '/'
-      };
-      var destination = destinations[path];
-      if (destination) window.location.replace(destination);
+      if (document.documentElement.lang === 'it') {
+        document.querySelector('.not-found-brand').href = '/it/';
+      }
     })();
   </script>
 </body>

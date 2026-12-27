@@ -2,47 +2,6 @@ const SITE_LABELS = window.SITE_NAV;
 const italian = document.documentElement.lang === 'it';
 
 const CATALOG = {
-  personal: {
-    indexPage: './',
-    indexLabel: SITE_LABELS.personal,
-    projects: {
-      mare: {
-        pageTitle: 'Seaside',
-        altLabel: 'Mare',
-        folder: 'Mare',
-        prefix: 'Mare',
-        count: 13
-      },
-      oslo: {
-        pageTitle: 'Oslo 2025',
-        altLabel: 'Oslo',
-        folder: 'Oslo',
-        prefix: 'Oslo',
-        count: 18
-      },
-      secchieta: {
-        pageTitle: 'Secchieta 2025',
-        altLabel: 'Secchieta',
-        folder: 'Secchieta',
-        prefix: 'Secchieta',
-        count: 20
-      },
-      wales: {
-        pageTitle: 'Wales 2025',
-        altLabel: 'Wales',
-        folder: 'Wales',
-        prefix: 'Wales',
-        count: 27
-      },
-      ai: {
-        pageTitle: 'AI',
-        altLabel: 'AI',
-        basePath: 'images/ai',
-        prefix: 'AI',
-        count: 1
-      }
-    }
-  },
   'inside-research': {
     indexPage: 'inside-research/',
     indexLabel: SITE_LABELS['inside-research'],
@@ -241,7 +200,6 @@ const CATALOG = {
 };
 
 if (italian) {
-  CATALOG.personal.indexPage = '/it/';
   CATALOG['inside-research'].indexPage = '/it/dentro-la-ricerca/';
   CATALOG.habitare.indexPage = '/it/habitare/';
   const contexts = {
@@ -265,20 +223,26 @@ if (italian) {
     });
   });
   CATALOG['inside-research'].projects.pasturs.introLabel = 'PROGETTO PASTURS';
+  CATALOG['inside-research'].projects.pasturs.pageTitle = 'Progetto PASTURS';
 }
 
+function initializeGallery() {
 const params = new URLSearchParams(window.location.search);
 const hashRoute = window.location.hash.replace(/^#\/?/, '');
 const hashParts = hashRoute.split('/').filter(Boolean);
 
 let parsedSection = 'inside-research';
-let parsedSlug = '';
+let parsedSlug = 'infn';
 
-if (hashParts.length >= 2) {
+if (hashRoute) {
+  if (hashParts.length !== 2) {
+    window.location.replace(italian ? '/it/' : '/');
+    return;
+  }
   parsedSection = hashParts[0].toLowerCase();
   parsedSlug = hashParts[1].toLowerCase();
-} else {
-  parsedSection = (params.get('section') || (params.has('slug') ? 'personal' : 'inside-research')).toLowerCase();
+} else if (params.has('section') || params.has('slug')) {
+  parsedSection = (params.get('section') || '').toLowerCase();
   parsedSlug = (params.get('slug') || '').toLowerCase();
 }
 
@@ -296,10 +260,20 @@ if ((parsedSection === 'habitare' || parsedSection === 'research') && parsedSlug
   parsedSlug = 'proof-of-existence';
 }
 
-const section = CATALOG[parsedSection] ? parsedSection : 'personal';
+if (!hashRoute && params.has('section') && !params.has('slug')
+    && Object.prototype.hasOwnProperty.call(CATALOG, parsedSection)) {
+  parsedSlug = CATALOG[parsedSection].order[0];
+}
+
+if (!Object.prototype.hasOwnProperty.call(CATALOG, parsedSection)
+    || !Object.prototype.hasOwnProperty.call(CATALOG[parsedSection].projects, parsedSlug)) {
+  window.location.replace(italian ? '/it/' : '/');
+  return;
+}
+
+const section = parsedSection;
 const sectionConfig = CATALOG[section];
-const defaultProjectSlug = Object.keys(sectionConfig.projects)[0];
-let slug = sectionConfig.projects[parsedSlug] ? parsedSlug : defaultProjectSlug;
+let slug = parsedSlug;
 let project = sectionConfig.projects[slug];
 
 const canonicalHash = '#' + section + '/' + slug;
@@ -333,11 +307,9 @@ function setCanonical(value) {
 function updateSeoMeta(p, introText) {
   const title = p.pageTitle + ' | Matteo Monzali';
   const sectionDescriptions = italian ? {
-    personal: 'Fotografia documentaria e ambientale di Matteo Monzali.',
     'inside-research': 'Fotografia scientifica e documentaria, dai laboratori alla ricerca sul campo.',
     habitare: 'Progetti sulla coesistenza tra persone, altri esseri viventi e paesaggi.'
   } : {
-    personal: 'Personal documentary and environmental photography by Matteo Monzali.',
     'inside-research': 'Scientific and documentary photography by Matteo Monzali, from particle physics laboratories to environmental fieldwork.',
     habitare: 'Photography projects by Matteo Monzali exploring coexistence between people, animals and landscapes.'
   };
@@ -1191,3 +1163,9 @@ function loadProject(newSlug, entryEdge, direction) {
 }
 
 loadProject(slug, 'start');
+window.addEventListener('hashchange', function() {
+  window.location.reload();
+});
+}
+
+initializeGallery();
