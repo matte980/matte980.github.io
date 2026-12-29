@@ -133,6 +133,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/pasturs/"/>
   </url>
   <url>
+    <loc>https://matteomonzali.com/habitare/the-snow-bridge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/the-snow-bridge/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/the-snow-bridge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/the-snow-bridge/"/>
+  </url>
+  <url>
     <loc>https://matteomonzali.com/habitare/traking-wolves/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/traking-wolves/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/traking-wolves/"/>
@@ -197,6 +203,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/inside-research/pasturs/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/inside-research/pasturs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/pasturs/"/>
+  </url>
+  <url>
+    <loc>https://matteomonzali.com/it/habitare/the-snow-bridge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/the-snow-bridge/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/the-snow-bridge/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/the-snow-bridge/"/>
   </url>
   <url>
     <loc>https://matteomonzali.com/it/habitare/traking-wolves/</loc>

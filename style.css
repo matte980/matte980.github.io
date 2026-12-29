@@ -1341,6 +1341,88 @@ html.has-site-sidebar .home-intro {
   overflow: hidden;
 }
 
+.video-project-main {
+  --video-text-size: clamp(1rem, 1.47vw, 1.3rem);
+  --video-description-top: 2.5rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.video-project-frame {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.video-project-player-section {
+  height: max(0px, calc(100% - var(--video-description-top) - var(--video-text-size) * 2.7));
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  padding: 2.5rem 2rem 0.5rem;
+  background: var(--bg);
+}
+
+.video-project-player {
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+
+.video-project-description {
+  width: 70%;
+  margin: 0;
+  padding: var(--video-description-top) 0 6rem 2rem;
+  text-align: left;
+  color: var(--text);
+}
+
+.video-theme-scroll-hint {
+  position: fixed;
+  left: auto;
+  right: clamp(1.25rem, 3vw, 3rem);
+  bottom: clamp(1.25rem, 3vw, 3rem);
+  transform: none;
+  width: max-content;
+  height: auto;
+  z-index: 20;
+  gap: 0.15rem;
+  padding-bottom: 0.15rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.video-project-description p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--video-text-size);
+  line-height: 1.35;
+  margin: 0 0 1.5rem;
+}
+
+.video-project-description a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .video-project-main {
+    --video-description-top: 3rem;
+  }
+
+  .video-project-player-section {
+    padding: 2rem 1.2rem 0.5rem;
+  }
+
+  .video-project-description {
+    width: calc(100% - 2.4rem);
+    padding: var(--video-description-top) 0 5rem 1.2rem;
+  }
+}
+
 .project-header {
   padding: 0.9rem 2rem;
   display: grid;

@@ -290,6 +290,22 @@
     updateScrollHint();
   }
 
+  function setupVideoScrollHint() {
+    const frame = document.querySelector('.video-project-main');
+    const hint = frame && frame.querySelector('.video-theme-scroll-hint');
+    if (!frame || !hint) return;
+
+    function updateVideoScrollHint() {
+      const opacity = Math.max(0, 1 - frame.scrollTop / 160);
+      hint.style.opacity = opacity;
+      hint.style.pointerEvents = opacity === 0 ? 'none' : '';
+      hint.tabIndex = opacity === 0 ? -1 : 0;
+    }
+
+    frame.addEventListener('scroll', updateVideoScrollHint, { passive: true });
+    updateVideoScrollHint();
+  }
+
   function setupProjectImageBounds() {
     const cards = Array.from(document.querySelectorAll('.project-index-link, .home-page .hero-image'));
     if (!cards.length) return;
@@ -345,6 +361,7 @@
       '<a href="/habitare/uomo-selvatico/" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
       '<a href="/habitare/proof-of-existence/" data-sidebar-project="habitare/proof-of-existence">Proof of Existence</a>',
       '<a href="/habitare/between-the-water-and-us/" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
+      '<a href="/habitare/the-snow-bridge/" data-sidebar-project="habitare/the-snow-bridge">VIDEO - The Snow Bridge</a>',
       '</div>',
       '</div>',
       '<div class="site-sidebar-section" data-sidebar-group="inside-research">',
@@ -558,6 +575,7 @@
     document.addEventListener('DOMContentLoaded', setupFadeNavigation);
     document.addEventListener('DOMContentLoaded', setupImageInteractionGuards);
     document.addEventListener('DOMContentLoaded', setupScrollHint);
+    document.addEventListener('DOMContentLoaded', setupVideoScrollHint);
     document.addEventListener('DOMContentLoaded', setupSectionIntroText);
     document.addEventListener('DOMContentLoaded', setupTextIndexScroll);
     document.addEventListener('DOMContentLoaded', setupProjectImageBounds);
@@ -567,6 +585,7 @@
     setupFadeNavigation();
     setupImageInteractionGuards();
     setupScrollHint();
+    setupVideoScrollHint();
     setupSectionIntroText();
     setupTextIndexScroll();
     setupProjectImageBounds();
