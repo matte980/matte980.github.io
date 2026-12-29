@@ -340,7 +340,7 @@
       '<div class="site-sidebar-section" data-sidebar-group="habitare">',
       '<a href="/habitare/" data-sidebar-section="habitare" aria-controls="habitareProjects" aria-expanded="false">Habitāre</a>',
       '<div class="site-sidebar-projects" id="habitareProjects" role="group" aria-label="Habitāre projects">',
-      '<a href="/habitare/lupo/" data-sidebar-project="habitare/lupo">The Wolf (ongoing)</a>',
+      '<a href="/habitare/traking-wolves/" data-sidebar-project="habitare/traking-wolves">Traking Wolves (ongoing)</a>',
       '<a href="/habitare/afterdark/" data-sidebar-project="habitare/afterdark">After Dark</a>',
       '<a href="/habitare/uomo-selvatico/" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
       '<a href="/habitare/proof-of-existence/" data-sidebar-project="habitare/proof-of-existence">Proof of Existence</a>',
@@ -391,7 +391,7 @@
       sidebar.querySelector('.site-sidebar-nav').setAttribute('aria-label', 'Navigazione principale');
       sidebar.querySelector('#habitareProjects').setAttribute('aria-label', 'Progetti Habitāre');
       sidebar.querySelector('#insideResearchProjects').setAttribute('aria-label', 'Progetti Inside Research');
-      sidebar.querySelector('[data-sidebar-project="habitare/lupo"]').textContent = 'The Wolf (in corso)';
+      sidebar.querySelector('[data-sidebar-project="habitare/traking-wolves"]').textContent = 'Traking Wolves (in corso)';
     }
 
     const toggle = document.createElement('button');

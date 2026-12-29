@@ -35,7 +35,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/"/>
-    <image:image><image:loc>https://matteomonzali.com/images/habitare/The%20Wolf/Lupo_01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://matteomonzali.com/images/habitare/Traking%20Wolves/TrakingWolves_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://matteomonzali.com/images/habitare/AfterDark/Ama_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://matteomonzali.com/images/habitare/UomoSelvatico/UomoSelvatico_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://matteomonzali.com/images/AI/ProofOfExistence/ProofOfExistence_01.png</image:loc></image:image>
@@ -133,10 +133,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/pasturs/"/>
   </url>
   <url>
-    <loc>https://matteomonzali.com/habitare/lupo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/lupo/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/lupo/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/lupo/"/>
+    <loc>https://matteomonzali.com/habitare/traking-wolves/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/traking-wolves/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/traking-wolves/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/traking-wolves/"/>
   </url>
   <url>
     <loc>https://matteomonzali.com/habitare/afterdark/</loc>
@@ -199,10 +199,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/inside-research/pasturs/"/>
   </url>
   <url>
-    <loc>https://matteomonzali.com/it/habitare/lupo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/lupo/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/lupo/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/lupo/"/>
+    <loc>https://matteomonzali.com/it/habitare/traking-wolves/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://matteomonzali.com/habitare/traking-wolves/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://matteomonzali.com/it/habitare/traking-wolves/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://matteomonzali.com/habitare/traking-wolves/"/>
   </url>
   <url>
     <loc>https://matteomonzali.com/it/habitare/afterdark/</loc>

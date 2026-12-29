@@ -92,43 +92,43 @@ const CATALOG = {
   habitare: {
     indexPage: 'habitare/',
     indexLabel: SITE_LABELS.habitare,
-    order: ['lupo', 'afterdark', 'uomo-selvatico', 'proof-of-existence', 'between-the-water-and-us'],
+    order: ['traking-wolves', 'afterdark', 'uomo-selvatico', 'proof-of-existence', 'between-the-water-and-us'],
     projects: {
-      lupo: {
-        pageTitle: 'The Wolf',
-        altLabel: 'The Wolf',
+      'traking-wolves': {
+        pageTitle: 'Traking Wolves',
+        altLabel: 'Traking Wolves',
         altContext: 'Photograph from an ongoing project on wolves in Casentino',
-        folder: 'The Wolf',
-        basePath: 'images/habitare/The Wolf',
-        introTextFile: 'Intro-Lupo.txt',
-        introTextPath: 'Intro/Intro-Lupo.txt',
-        introLabel: 'The Wolf',
+        folder: 'Traking Wolves',
+        basePath: 'images/habitare/Traking Wolves',
+        introTextFile: 'Intro-TrakingWolves.txt',
+        introTextPath: 'Intro/Intro-TrakingWolves.txt',
+        introLabel: 'Traking Wolves',
         locationCreated: 'Foreste Casentinesi National Park, Casentino, Italy',
         files: [
-          'Lupo_01.jpg',
-          'Lupo_02.jpg',
-          'Lupo_03.jpg',
-          'Lupo_04.jpg',
-          'Lupo_05.jpg',
-          'Lupo_06.jpg',
-          'Lupo_07.jpg',
-          'Lupo_08.jpg',
-          'Lupo_09.jpg',
-          'Lupo_10.jpg',
-          'Lupo_11.jpg',
-          'Lupo_12.jpg',
-          'Lupo_13.jpg',
-          'Lupo_14.jpg',
-          'Lupo_15.jpg',
-          'Lupo_16.jpg',
-          'Lupo_17.jpg',
-          'Lupo_18.jpg',
-          'Lupo_19.jpg',
-          'Lupo_20.jpg',
-          'Lupo_21.jpg',
-          'Lupo_22.jpg',
-          'Lupo_23.jpg',
-          'Lupo_24.jpg'
+          'TrakingWolves_01.jpg',
+          'TrakingWolves_02.jpg',
+          'TrakingWolves_03.jpg',
+          'TrakingWolves_04.jpg',
+          'TrakingWolves_05.jpg',
+          'TrakingWolves_06.jpg',
+          'TrakingWolves_07.jpg',
+          'TrakingWolves_08.jpg',
+          'TrakingWolves_09.jpg',
+          'TrakingWolves_10.jpg',
+          'TrakingWolves_11.jpg',
+          'TrakingWolves_12.jpg',
+          'TrakingWolves_13.jpg',
+          'TrakingWolves_14.jpg',
+          'TrakingWolves_15.jpg',
+          'TrakingWolves_16.jpg',
+          'TrakingWolves_17.jpg',
+          'TrakingWolves_18.jpg',
+          'TrakingWolves_19.jpg',
+          'TrakingWolves_20.jpg',
+          'TrakingWolves_21.jpg',
+          'TrakingWolves_22.jpg',
+          'TrakingWolves_23.jpg',
+          'TrakingWolves_24.jpg'
         ]
       },
       afterdark: {
@@ -209,7 +209,7 @@ if (italian) {
     pasturs: 'Immagine dal progetto PASTURS nelle Foreste Casentinesi',
     virgo: "Immagine dall'osservatorio Virgo",
     opd: "Immagine dall'Opificio delle Pietre Dure di Firenze",
-    lupo: 'Immagine dal progetto The Wolf in Casentino',
+    'traking-wolves': 'Immagine dal progetto Traking Wolves in Casentino',
     afterdark: 'Immagine dal progetto notturno After Dark',
     'uomo-selvatico': "Immagine dal progetto sull'Uomo Selvatico a Lizzano in Belvedere",
     'proof-of-existence': "Immagine dall'archivio costruito di Proof of Existence",
@@ -234,7 +234,7 @@ function imageAlt(p, name, number) {
     'INFN_Legnaro_06.jpg': ['Equipment at the INFN Legnaro laboratories', "Strumentazione nei laboratori dell'INFN di Legnaro"],
     'Virgo1.jpg': ['Equipment at the Virgo observatory near Pisa', "Strumentazione dell'osservatorio Virgo vicino a Pisa"],
     'PASTURS1.jpg': ['Cattle grazing on a mountain pasture, from PASTURS', 'Bovini al pascolo in montagna, dal progetto PASTURS'],
-    'Lupo_01.jpg': ['A person looking into a forest at night, from The Wolf', 'Una persona osserva il bosco di notte, da The Wolf'],
+    'TrakingWolves_01.jpg': ['A person looking into a forest at night, from Traking Wolves', 'Una persona osserva il bosco di notte, da Traking Wolves'],
     'Ama_01.jpg': ['A person in a nocturnal camera-trap image, from After Dark', "Una persona in un'immagine notturna da fototrappola, da After Dark"],
     'UomoSelvatico_01.jpg': ["Illustrated map from L'è un òmen saivâdegh", "Mappa illustrata da L'è un òmen saivâdegh"],
     'ProofOfExistence_01.png': ['A box containing a constructed archive, from Proof of Existence', 'Una scatola con un archivio costruito, da Proof of Existence'],
@@ -278,7 +278,7 @@ if (!galleryPage && pathParts.length === 2) {
 if (parsedSection === 'habitare' && parsedSlug === 'take-me-out') {
   parsedSlug = 'afterdark';
 }
-if (parsedSection === 'work' && parsedSlug === 'lupo') {
+if (parsedSection === 'work' && parsedSlug === 'traking-wolves') {
   parsedSection = 'habitare';
 }
 if (parsedSection === 'work') {
