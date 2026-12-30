@@ -915,17 +915,23 @@ slideshowEl.addEventListener('scroll', syncSlideIndexWithScroll, { passive: true
 
 let lastWheelTime = -Infinity;
 let lastSidebarSlideTime = -Infinity;
+let wheelTransitionLocked = false;
 
 function handleGalleryWheel(event, fromSidebar) {
+  const now = performance.now();
+  const newGesture = now - lastWheelTime > 200;
+  if (newGesture) wheelTransitionLocked = false;
+  lastWheelTime = now;
+  if (wheelTransitionLocked) {
+    if (!fromSidebar && event.cancelable) event.preventDefault();
+    return;
+  }
   if (projectLoading) {
     if (!fromSidebar && event.cancelable) event.preventDefault();
     return;
   }
   if (!fromSidebar) targetSlideIndex = null;
 
-  const now = performance.now();
-  const newGesture = now - lastWheelTime > 100;
-  lastWheelTime = now;
   const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? slideshowEl.clientHeight : 1;
 
   if (fromSidebar) {
@@ -1053,6 +1059,7 @@ function prepareAdjacentProjects() {
 }
 
 function enterAdjacentProject(adjacent, entryEdge) {
+  wheelTransitionLocked = true;
   projectLoading = true;
   ++projectLoadId;
   setCurrentProject(adjacent.slug);

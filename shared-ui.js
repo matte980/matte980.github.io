@@ -249,7 +249,7 @@
       const url = new URL(href, window.location.href);
       if (url.origin !== window.location.origin) return;
 
-      if (link.matches('[data-sidebar-project]')) {
+      if (document.querySelector('.work-frame') && link.matches('[data-sidebar-project]')) {
         const targetParts = link.getAttribute('data-sidebar-project').split('/');
         const currentParts = window.location.pathname.replace(/^\/(?:it\/)?/, '').split('/').filter(Boolean);
         if (targetParts.length === 2 && currentParts.length === 2 && targetParts[0] === currentParts[0]) {
