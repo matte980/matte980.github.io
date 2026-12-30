@@ -2628,6 +2628,16 @@ html.has-site-sidebar {
   margin-bottom: 1rem;
 }
 
+.site-sidebar-socials .bio-social-link {
+  width: 38px;
+  height: 38px;
+}
+
+.site-sidebar-socials .bio-social-link img {
+  width: 14px;
+  height: 14px;
+}
+
 .site-sidebar-contacts a {
   max-width: 100%;
   color: inherit;

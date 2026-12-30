@@ -360,6 +360,7 @@
       '<a href="/habitare/afterdark/" data-sidebar-project="habitare/afterdark">After Dark</a>',
       '<a href="/habitare/uomo-selvatico/" data-sidebar-project="habitare/uomo-selvatico">L\'è un òmen saivâdegh</a>',
       '<a href="/habitare/proof-of-existence/" data-sidebar-project="habitare/proof-of-existence">Proof of Existence</a>',
+      '<a href="/habitare/where-is-everybody/" data-sidebar-project="habitare/where-is-everybody">Where Is Everybody?</a>',
       '<a href="/habitare/between-the-water-and-us/" data-sidebar-project="habitare/between-the-water-and-us">Between the Water and Us</a>',
       '<a href="/habitare/the-snow-bridge/" data-sidebar-project="habitare/the-snow-bridge">VIDEO - The Snow Bridge</a>',
       '</div>',

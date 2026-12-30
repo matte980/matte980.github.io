@@ -92,7 +92,7 @@ const CATALOG = {
   habitare: {
     indexPage: 'habitare/',
     indexLabel: SITE_LABELS.habitare,
-    order: ['traking-wolves', 'afterdark', 'uomo-selvatico', 'proof-of-existence', 'between-the-water-and-us'],
+    order: ['traking-wolves', 'afterdark', 'uomo-selvatico', 'proof-of-existence', 'where-is-everybody', 'between-the-water-and-us'],
     projects: {
       'traking-wolves': {
         pageTitle: 'Traking Wolves',
@@ -183,6 +183,15 @@ const CATALOG = {
           'ProofOfExistence_18.png'
         ]
       },
+      'where-is-everybody': {
+        pageTitle: 'Where Is Everybody?',
+        altLabel: 'Where Is Everybody?',
+        altContext: 'Photograph from Where Is Everybody?',
+        folder: 'WhereIsEverybody',
+        basePath: 'images/habitare/WhereIsEverybody',
+        introTextPath: 'Intro/Intro-WhereIsEverybody.txt',
+        introLabel: 'Where Is Everybody?'
+      },
       'between-the-water-and-us': {
         pageTitle: 'Between the Water and Us',
         altLabel: 'Between the Water and Us',
@@ -213,6 +222,7 @@ if (italian) {
     afterdark: 'Immagine dal progetto notturno After Dark',
     'uomo-selvatico': "Immagine dal progetto sull'Uomo Selvatico a Lizzano in Belvedere",
     'proof-of-existence': "Immagine dall'archivio costruito di Proof of Existence",
+    'where-is-everybody': 'Immagine dal progetto Where Is Everybody?',
     'between-the-water-and-us': "Immagine dal progetto sulle rive dell'Arno a Firenze"
   };
   ['inside-research', 'habitare'].forEach(function(sectionName) {
@@ -238,6 +248,7 @@ function imageAlt(p, name, number) {
     'Ama_01.jpg': ['A person in a nocturnal camera-trap image, from After Dark', "Una persona in un'immagine notturna da fototrappola, da After Dark"],
     'UomoSelvatico_01.jpg': ["Illustrated map from L'è un òmen saivâdegh", "Mappa illustrata da L'è un òmen saivâdegh"],
     'ProofOfExistence_01.png': ['A box containing a constructed archive, from Proof of Existence', 'Una scatola con un archivio costruito, da Proof of Existence'],
+    'WIE-1.jpg': ['Photograph from Where Is Everybody?', 'Fotografia da Where Is Everybody?'],
     'Arno_01.jpg': ['The surface of the Arno, from Between the Water and Us', "La superficie dell'Arno, da Between the Water and Us"]
   };
   if (specific[name]) return specific[name][italian ? 1 : 0];
