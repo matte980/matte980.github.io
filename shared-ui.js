@@ -386,7 +386,7 @@
       '<a class="bio-social-link" href="https://www.youtube.com/@MatteMonza" target="_blank" rel="noreferrer" aria-label="YouTube"><img src="/images/Res/Youtube.png" alt=""></a>',
       '</div>',
       '<div class="site-sidebar-contacts">',
-      '<a href="tel:+393893429929">+39 389 3429929</a>',
+      '<a href="tel:+393893429929">+39 389 3429929</a> ',
       '<a href="mailto:matteo.monzali@gmail.com">matteo.monzali@gmail.com</a>',
       '</div>',
       '<p class="site-sidebar-vat">P. IVA 07418380486</p>',
